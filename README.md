@@ -24,8 +24,8 @@
 - **Cadena de vídeos sueltos (fases 1, 4, 5, 6 y 7 en código)**: `cola`, `registro` (con las reglas
   de variedad de la sección 14), `pendientes`, `publicar`, `toca-hoy`, `marcar-publicada`,
   `resumen`, `scripts/guion.mjs` (encargo de guion y de alargar), `scripts/direccion.mjs`,
-  `preparar.mjs` / `preparar-todo.sh` y el workflow, que solo publica. Skills `guion-para-la-cola`, `preparar-videos` y
-  `set-nuevo`. Sets: `biblioteca.mjs set nuevo|revisar|guardar`; `revisar` comprueba el set y
+  el workflow, que solo publica, y **`./hacer-video.sh`** (un vídeo cada vez: 3 guiones
+  propuestos, eliges uno, se hace y se sube; sección 15). Skill `set-nuevo`. Sets: `biblioteca.mjs set nuevo|revisar|guardar`; `revisar` comprueba el set y
   renderiza en unos 20 s su pase de revisión (cada cámara, cenital y cada luz, con gente de pie
   y sentada). Los carteles ajustan el texto a su tamaño. Marcas
   `soloMirar` para puntos a los que se mira (el monitor) y donde nadie se pone.
@@ -123,7 +123,7 @@ solo para subtítulos, audio y rótulos; el respaldo de Actions seguiría en thr
 
 - macOS 13 Ventura o posterior (lo exige Blender 4.5 en Intel).
 - **Node 22**, `git`, **`gh`** (`gh auth login` una vez) y la CLI de **Claude Code** (`claude`,
-  iniciada con la suscripción, como para `preparar-todo.sh`).
+  iniciada con la suscripción, para `./hacer-video.sh`).
 - **Blender 4.5 LTS**. No instalar Blender 5: ya no tiene versión para Mac Intel.
 - **MPFB2** (la extensión de MakeHuman para Blender), instalada desde Blender → Preferencias →
   Get Extensions, con sus assets del sistema.
@@ -204,7 +204,7 @@ tts-tv-3d/
 ├── voces.json                 el narrador
 ├── famosos.md                 reglas para famosos (sección 13)
 ├── ESTADO.md                  publicados y preparados (lo escribe resumen.mjs)
-├── preparar-todo.sh
+├── hacer-video.sh             hace un vídeo: propuestas, elección, voz, dirección, render y subida
 ├── assets/
 │   ├── 3d/
 │   │   ├── catalogo.json      todos los archivos 3D con fuente y licencia
@@ -222,7 +222,7 @@ tts-tv-3d/
 │   └── <id>/guion.json        cada guion (en cola, preparado o publicado)
 ├── scripts/                   como en tts-tv-ttt (sección 6) + biblioteca.mjs
 ├── src/                       plantilla 3D (sección 8)
-└── .claude/skills/            guion-para-la-cola, preparar-videos, set-nuevo
+└── .claude/skills/            set-nuevo
 ```
 
 ---
@@ -640,27 +640,26 @@ Decisión: **solo cuando la gracia lo pida, no en todos los vídeos.**
 
 ## 15. Flujo de producción
 
-1. **Guiones (local, sin API)**. Skill `guion-para-la-cola`:
-   1. `node --env-file=.env scripts/cola.mjs encargo [--tema <id>]` deja en `salida/encargo/`
-      `prompt.md` (tema, si puede llevar famoso, sets disponibles y en descanso, catálogo de actores,
-      vestuarios, objetos y animaciones con descripciones, registro reciente), `schema.json` y el
-      contexto.
-   2. Claude Code escribe `salida/encargo/guion.json`; `cola.mjs guion` lo valida y enseña palabras y
-      duración estimada.
-   3. Si al guion le vendría muy bien un set que no existe, skill `set-nuevo` (punto 2). Si no, se
-      usa uno del catálogo.
-   4. `cola.mjs guardar` lo encola en `videos/<id>/`. Commit y push de `videos/` y `assets/`.
+1. **Hacer un vídeo (local, sin API)**: `./hacer-video.sh`, en una terminal (decidido el
+   2-12-2026: un vídeo cada vez, elegido por ti, en vez de tandas de 3 al día).
+   1. Claude Code (`claude -p`, con la suscripción) escribe **3 guiones** de temas distintos (y
+      distintos del último vídeo), en paralelo, con el prompt, el schema y las validaciones de
+      `scripts/guion.mjs` y las reglas de variedad. De cada uno se enseña un resumen de 4 líneas:
+      título, tema, duración estimada y sets; de qué va, remate incluido (campo `resumen` del
+      guion); cómo empieza; y quién sale.
+   2. Eliges con su número. Puedes añadir cambios en la misma línea («2, que el jefe sea una
+      mujer»): Claude Code lo reescribe, ves el resumen nuevo y lo aceptas con Enter o pides más
+      cambios. «otros» pide 3 nuevos (de temas que aún no salieron); «salir» lo deja.
+   3. El elegido se guarda en `videos/<id>/guion.json` (commit y push). Después, sin preguntar más:
+      voz con ElevenLabs; si se queda corto, Claude Code lo alarga; Claude Code lo dirige
+      (`direccion.json`); render con la GPU; subida a `pendientes` y copia en `preparados/`; commit
+      y push.
+   4. Si algo falla a medias, al volver a ejecutarlo ofrece terminar ese vídeo (o descartarlo).
 2. **Sets nuevos (solo local)**. Skill `set-nuevo`: `biblioteca.mjs set nuevo <id>` deja un esqueleto;
    Claude Code coloca piezas, marcas y cámaras; `biblioteca.mjs set revisar <id>` valida y renderiza
    los fotogramas, que Claude Code mira con el Read; repetir hasta que se vea bien; `set guardar`.
-3. **Preparar vídeos (local)**. Como ahora:
-   - `npm run preparar -- plan N`: coge los N siguientes de la cola, genera el audio (ElevenLabs) y
-     deja los encargos (`direccion` y, si hace falta, `alargar`) en `salida/preparar/`.
-   - Claude Code responde los encargos; `npm run preparar -- seguir` los valida, renderiza con la GPU
-     y sube cada vídeo a `pendientes` en cuanto está.
-   - `./preparar-todo.sh <días>` lo hace todo sin intervención con `claude -p` (suscripción, sin API):
-     prepara `días × 3` vídeos contando los que ya hay y, si la cola se acaba, escribe guiones nuevos
-     con la skill `guion-para-la-cola` (sin crear sets: usa los del catálogo).
+3. **Cola**: un guion elegido espera en `videos/<id>/` (`queued`) hasta que se publica. Los vídeos
+   de `pendientes` salen por orden, uno por franja.
 4. **Publicar (Actions)**. Igual que ahora: en cada franja, el más antiguo de `pendientes` → artefacto
    → Telegram → registro → `ESTADO.md` → commit → se borra de la release. Aviso por Telegram cuando
    quede menos de un día preparado.
@@ -972,8 +971,8 @@ nuevo, en una rama `prueba-3d`).
 
 ### Fase 4. Guion
 
-- `temas.md`, `famosos.md`, `scripts/guion.mjs` (prompt y llamada a la API), schemas desde los
-  catálogos, validaciones, `cola.mjs` y la skill `guion-para-la-cola`.
+- `temas.md`, `famosos.md`, `scripts/guion.mjs` (prompt), schemas desde los catálogos y
+  validaciones. Los guiones los escribe Claude Code desde `./hacer-video.sh`.
 - **Hecho cuando**: 5 guiones de temas distintos en la cola, que validan, y uno de ellos con famoso.
 
 ### Fase 5. Audio y dirección
@@ -984,10 +983,9 @@ nuevo, en una rama `prueba-3d`).
 
 ### Fase 6. Preparar en local
 
-- `preparar.mjs`, `preparar-todo.sh`, subida a `pendientes`, copia en `preparados/`, skill
-  `preparar-videos`.
-- **Hecho cuando**: `./preparar-todo.sh 3` deja 9 vídeos subidos sin intervención (escribiendo
-  guiones si la cola se acaba) y el workflow los va publicando.
+- `./hacer-video.sh` (sustituye a `preparar.mjs`, `preparar-todo.sh` y `cola.mjs`): 3 guiones
+  propuestos, eliges uno, voz, dirección, render, subida a `pendientes` y copia en `preparados/`.
+- **Hecho cuando**: un vídeo elegido así llega a `pendientes` y el workflow lo publica.
 
 ### Fase 7. Respaldo en Actions (descartada)
 
@@ -1023,9 +1021,8 @@ Copiados (sección 6) y nuevos:
 
 ## 23. Skills (`.claude/skills/`)
 
-- `guion-para-la-cola`: crear guiones en local sin la API (sección 15, punto 1). Para varios, uno
-  detrás de otro: cada encargo cuenta los que ya están en la cola.
-- `preparar-videos`: lo de ahora, sin partes.
+Los guiones y los vídeos ya no van por skills: los hace `./hacer-video.sh` (sección 15).
+
 - `set-nuevo`: crear un set con piezas del catálogo, revisar sus fotogramas y guardarlo.
 
 ---
@@ -1048,8 +1045,8 @@ Todo se hace en local; Actions solo publica (gratis: el repo es público).
 
 | Riesgo | Qué hacer |
 |---|---|
-| Se acaban los vídeos preparados | Actions avisa al quedar menos de un día y en cada franja sin vídeo; `./preparar-todo.sh <días>` |
-| Mac Intel lento con 3D | Fase 0 lo mide. Menos sombras, sin profundidad de campo, concurrencia ajustada; `preparar-todo.sh` de noche con `caffeinate` |
+| Se acaban los vídeos preparados | Actions avisa al quedar menos de un día y en cada franja sin vídeo; `./hacer-video.sh` |
+| Mac Intel lento con 3D | Fase 0 lo mide. Menos sombras, sin profundidad de campo, concurrencia ajustada; `hacer-video.sh` usa `caffeinate` |
 | Blender 5 no funciona en Intel | Usar Blender 4.5 LTS (soporte hasta julio de 2027). Solo se usa para preparar la biblioteca |
 | Retargeting con artefactos | Se prueba en la fase 0 con tres métodos; las animaciones malas no entran al catálogo |
 | Personajes «raros» | Caras neutras como la referencia, cortes rápidos, planos variados |

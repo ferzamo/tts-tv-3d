@@ -1,4 +1,4 @@
-// Publica el vídeo preparado en local más antiguo (ver scripts/preparar.mjs y lib/pendientes.mjs).
+// Publica el vídeo preparado en local más antiguo (ver scripts/hacer-video.mjs y lib/pendientes.mjs).
 // Lo ejecuta el workflow en cada franja. Actions nunca genera vídeos (ni llama a la API de Claude
 // ni a ElevenLabs): todos se hacen en local. Si no queda ninguno preparado, solo avisa.
 //
@@ -20,7 +20,7 @@ import { estaPublicado, guardarRegistro, leerRegistro } from "./lib/registro.mjs
 import { DESCRIPCION, DIR_SALIDA, ESTADO, PUBLICAR, VIDEO, esPrincipal, rutaGuion } from "./lib/rutas.mjs";
 import { avisar } from "./lib/telegram.mjs";
 
-const COMANDO = "<code>./preparar-todo.sh 3</code>";
+const COMANDO = "<code>./hacer-video.sh</code>";
 
 const salidas = async (valores) => {
   const texto = Object.entries(valores).map(([k, v]) => `${k}=${v}\n`).join("");

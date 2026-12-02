@@ -1,6 +1,6 @@
 // Guiones (README, sección 19): el prompt, el schema (sale de los catálogos), el encargo con las
-// reglas de variedad y la comprobación. Los escribe Claude Code en local (scripts/cola.mjs
-// encargo → guion → guardar, o ./preparar-todo.sh): nada llama a la API de Claude.
+// reglas de variedad y la comprobación. Los escribe Claude Code en local (`claude -p`, desde
+// ./hacer-video.sh): nada llama a la API de Claude.
 import fs from "node:fs/promises";
 import { leerJSON } from "./lib/archivos.mjs";
 import { cargarBiblioteca } from "./lib/catalogo3d.mjs";
@@ -28,6 +28,7 @@ export const esquemaGuion = (bib, musica) => {
   return objeto({
     titulo: texto("Título del vídeo, como lo diría el narrador («Cómo tirarte un pedo sin que te echen la culpa»)"),
     premisa: texto("La idea en una frase"),
+    resumen: texto("De qué va el vídeo de principio a fin, remate incluido, en 2 o 3 frases: lo lee quien elige entre varios guiones sin leerlos enteros"),
     famosos: lista(objeto({ nombre: texto(), porQue: texto("Por qué la gracia sale de quién es") }), "0 o 1 famosos"),
     datos: lista(objeto({ afirmacion: texto(), fuente: texto("Dónde se puede comprobar") }), "Solo en temas con datos; si no, []"),
     hook: texto(`Primera frase, la que sale en grande (como mucho ${HOOK_MAX_PALABRAS} palabras)`),
@@ -186,7 +187,7 @@ export const comprobarGuion = async (datos, encargo, { registro, cola }) => {
 export const leerGuion = (ruta) => leerJSON(ruta);
 
 /** Lo que se le enseña a Claude de un guion ya escrito (sin los campos de la cola). */
-const paraClaude = ({ id, tema, created, queued, status, ...resto }) => resto;
+export const paraClaude = ({ id, tema, created, queued, status, ...resto }) => resto;
 
 /**
  * Encargo para alargar un guion encolado que se queda corto (de palabras o de audio): el mismo

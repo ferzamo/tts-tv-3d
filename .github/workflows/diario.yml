@@ -58,7 +58,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-  # El vídeo preparado en local más antiguo (scripts/preparar.mjs): se descarga de la release
+  # El vídeo preparado en local más antiguo (./hacer-video.sh): se descarga de la release
   # borrador "pendientes", se manda y se marca. Tarda segundos: sin npm ci y sin render. Si no
   # queda ninguno, avisa por Telegram (una vez por franja) y la franja se queda sin vídeo.
   publicar:

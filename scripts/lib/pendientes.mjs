@@ -58,7 +58,7 @@ export const releasePendientes = async (gh, { crear = false } = {}) => {
       tag_name: TAG_PENDIENTES,
       name: "Vídeos preparados (no publicar esta release)",
       body:
-        "Vídeos renderizados en local que esperan su franja. Los sube `npm run preparar` y el workflow " +
+        "Vídeos renderizados en local que esperan su franja. Los sube ./hacer-video.sh y el workflow " +
         "del vídeo diario publica el más antiguo en cada franja y lo borra de aquí. Es un borrador a propósito: " +
         "así no es pública y no se crea la etiqueta.",
       draft: true,

@@ -13,7 +13,7 @@ export type PropsVideo3D = { datos: DatosVideo | null };
 
 export const SinDatos: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#111", color: "#fff", fontFamily: MONTSERRAT, fontSize: 48, padding: 80, justifyContent: "center", textAlign: "center" }}>
-    No hay datos que previsualizar: prepara antes salida/props.json (scripts/voz.mjs o preparar.mjs).
+    No hay datos que previsualizar: prepara antes salida/props.json (scripts/voz.mjs o hacer-video.mjs).
   </AbsoluteFill>
 );
 

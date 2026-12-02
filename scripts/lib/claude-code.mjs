@@ -1,6 +1,5 @@
-// Claude Code sin interfaz (`claude -p`), para que ./preparar-todo.sh haga sin intervención lo que
-// si no harías tú en una sesión de Claude Code: responder los encargos de los vídeos y escribir
-// guiones para la cola. Gasta de la suscripción con la que está iniciada la CLI de
+// Claude Code sin interfaz (`claude -p`), para que ./hacer-video.sh escriba los guiones que te
+// propone y responda los encargos del vídeo (alargar y dirigir). Gasta de la suscripción con la que está iniciada la CLI de
 // Claude, no de la API: por eso a `claude` nunca le llega ANTHROPIC_API_KEY (con ella en el
 // entorno cobraría por la API).
 import { spawn } from "node:child_process";

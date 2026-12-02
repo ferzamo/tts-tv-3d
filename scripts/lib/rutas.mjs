@@ -52,9 +52,9 @@ export const ESTADO = path.join(DIR_SALIDA, "estado.json");
 export const VIDEO = path.join(DIR_SALIDA, "video.mp4");
 export const DESCRIPCION = path.join(DIR_SALIDA, "descripcion.txt");
 export const DIR_REVISION = path.join(DIR_SALIDA, "revision");
-/** Guion que se está preparando en local para la cola (scripts/cola.mjs). */
+/** Las propuestas de guion de ./hacer-video.sh y los cambios que se piden. */
 export const DIR_ENCARGO = path.join(DIR_SALIDA, "encargo");
-/** Plan y encargos de los vídeos que se están preparando en local (scripts/preparar.mjs). */
+/** Encargos del vídeo que se está haciendo (alargar y dirigir) y su JSON antes de subirlo. */
 export const DIR_PREPARAR = path.join(DIR_SALIDA, "preparar");
 /**
  * Copia de los vídeos preparados en local, para verlos antes de que se publiquen. Fuera de

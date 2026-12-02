@@ -19,7 +19,7 @@ export const ESTADOS = {
   telegram: "✅ Publicado · en Telegram",
   sinTelegram: "✅ Publicado · no llegó a Telegram",
   preparado: "📦 Vídeo hecho, esperando en Releases",
-  guion: "📝 Solo guion, en la cola",
+  guion: "📝 Guion elegido, sin vídeo todavía",
 };
 
 const franja = (p) => `${p.date}${p.hora === null || p.hora === undefined ? "" : ` ${String(p.hora).padStart(2, "0")}:00`}`;

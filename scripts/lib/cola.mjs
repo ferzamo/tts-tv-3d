@@ -1,5 +1,6 @@
-// Cola de guiones (scripts/cola.mjs): esperan su turno en videos/<id>/guion.json con `queued` (el
-// instante en que se encolaron) y sin publicar. Sale primero el más antiguo. Un guion con
+// Cola de guiones: los elegidos en ./hacer-video.sh esperan en videos/<id>/guion.json con `queued`
+// (el instante en que se eligieron) hasta que se publican; sale primero el más antiguo. Uno
+// encolado que aún no tiene vídeo en "pendientes" se quedó a medias. Un guion con
 // `status: "cancelled"` sale de la cola sin borrarse.
 import fs from "node:fs/promises";
 import { existe, leerJSON } from "./archivos.mjs";

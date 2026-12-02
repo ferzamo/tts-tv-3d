@@ -1,5 +1,5 @@
 // Dirección (README, sección 20): un encargo por vídeo, después del audio, con la duración real de
-// cada frase, que responde Claude Code en local (scripts/preparar.mjs). Devuelve un plano por
+// cada frase, que responde Claude Code en local (scripts/hacer-video.mjs). Devuelve un plano por
 // frase (y a veces un segundo plano dentro de la frase). Las frases sin plano se montan solas
 // (src/montaje.ts).
 import { cargarBiblioteca } from "./lib/catalogo3d.mjs";

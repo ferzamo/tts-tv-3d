@@ -8,7 +8,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "preparar": "node --env-file=.env scripts/preparar.mjs",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "biblioteca": "node scripts/biblioteca.mjs",
