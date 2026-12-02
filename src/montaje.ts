@@ -192,6 +192,30 @@ export const pistas = (planos: PlanoMontado[]) => {
   return res;
 };
 
+/**
+ * En qué set está cada actor a lo largo del vídeo: en el del último plano en el que ha salido (y,
+ * antes de salir por primera vez, en el de su primer plano). Así quien va de un set a otro no se
+ * queda también en el anterior, ni aparece en un set antes de llegar a él.
+ */
+export const presencias = (planos: PlanoMontado[]) => {
+  const res: Record<string, { t0: number; set: string }[]> = {};
+  for (const p of planos) {
+    for (const a of p.actores) {
+      const lista = (res[a.id] ??= []);
+      if (lista[lista.length - 1]?.set !== p.set) lista.push({ t0: p.t0, set: p.set });
+    }
+  }
+  return res;
+};
+
+/** El set en el que está un actor en el instante t (null si no sale en ningún plano). */
+export const setDelActor = (lista: { t0: number; set: string }[] | undefined, t: number) => {
+  if (!lista?.length) return null;
+  let set = lista[0].set;
+  for (const x of lista) if (x.t0 <= t) set = x.set;
+  return set;
+};
+
 /** El tramo vigente de un actor en un instante, y el anterior (para fundir las animaciones). */
 export const tramoEn = (lista: Tramo[], t: number): { actual: Tramo; previo: Tramo | null } => {
   let i = 0;

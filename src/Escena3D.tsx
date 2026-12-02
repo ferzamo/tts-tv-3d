@@ -25,7 +25,7 @@ import { Actor, type ActorVivo, type EstadoActor } from "./Actor";
 import { useGlb } from "./biblioteca";
 import { tomaDe, type InfoActor } from "./camara";
 import { ProveedorRegistro, useNuevoRegistro, type Registro } from "./contexto3d";
-import { estadoMecanismo, pistas, planoEn, tiempoAnimacion, type PlanoMontado } from "./montaje";
+import { estadoMecanismo, pistas, planoEn, presencias, setDelActor, tiempoAnimacion, type PlanoMontado } from "./montaje";
 import { SetEscena } from "./Set";
 import type { DatosVideo, Luz, SetDatos } from "./tipos";
 
@@ -116,6 +116,9 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
   const animaciones = useGlb("animaciones/animaciones.glb");
   const origenes = useMemo(() => origenesSets(datos), [datos]);
   const porSet = useMemo(() => pistas(planos), [planos]);
+  const presencia = useMemo(() => presencias(planos), [planos]);
+  /** Si el actor está en ese set en el instante t (solo en el de su último plano). */
+  const estaEn = (setId: string, actorId: string, t: number) => setDelActor(presencia[actorId], t) === setId;
   const gruposLuz = useRef(new Map<string, THREE.Group>());
   const frameRef = useRef(frame);
   frameRef.current = frame;
@@ -199,11 +202,11 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
     efectos.bloom.luminanceMaterial.threshold = luz.bloom.umbral;
   };
 
-  const mostrarSolo = (setId: string) => {
+  const mostrarSolo = (setId: string, t: number) => {
     for (const o of scene.children) {
       const n = o.name;
       if (n.startsWith("set:")) o.visible = n === `set:${setId}`;
-      if (n.startsWith("actor:")) o.visible = n.startsWith(`actor:${setId}:`);
+      if (n.startsWith("actor:")) o.visible = n.startsWith(`actor:${setId}:`) && estaEn(setId, n.slice(`actor:${setId}:`.length), t);
     }
     for (const [id, g] of gruposLuz.current) g.visible = id === setId;
   };
@@ -237,7 +240,7 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
     });
   };
 
-  const actoresDe = (setId: string): ActorVivo[] => [...registro.actores.values()].filter((a) => a.set === setId);
+  const actoresDe = (setId: string, t: number): ActorVivo[] => [...registro.actores.values()].filter((a) => a.set === setId && estaEn(setId, a.id, t));
 
   useFrame(() => {
     const f = frameRef.current;
@@ -258,7 +261,7 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
     const estados = new Map<ActorVivo, EstadoActor>();
     for (const a of registro.actores.values()) estados.set(a, a.estado(tSet(a.set)));
     const info = (setId: string, tt: number | null): Record<string, InfoActor> =>
-      Object.fromEntries(actoresDe(setId).map((a) => [a.id, { estado: tt === null ? estados.get(a)! : a.estado(tt), alturaOjos: a.alturaOjos }]));
+      Object.fromEntries(actoresDe(setId, tt ?? t).map((a) => [a.id, { estado: tt === null ? estados.get(a)! : a.estado(tt), alturaOjos: a.alturaOjos }]));
 
     // 3. Cámara del plano.
     const toma = tomaDe(plano, t, set, origen, info(plano.set, null), info(plano.set, plano.t0 + 0.01), datos.semilla);
@@ -314,7 +317,7 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
       camaraFeed.lookAt(destino);
       camaraFeed.updateProjectionMatrix();
       camaraFeed.updateMatrixWorld(true);
-      mostrarSolo(setFeed.id);
+      mostrarSolo(setFeed.id, t);
       aplicarLuz(luzDeSet(setFeed.id, t), setFeed.id);
       ocultar(setFeed.id, camaraFeed.position, [destino]);
       malla.visible = false;
@@ -328,14 +331,14 @@ const Contenido: React.FC<PropsEscena & { registro: Registro }> = ({ datos, plan
     }
 
     // 6. Lo que se ve: solo el set del plano, sin las paredes que tapan.
-    mostrarSolo(plano.set);
+    mostrarSolo(plano.set, t);
     aplicarLuz(datos.luces[plano.luz] ?? LUZ_POR_DEFECTO, plano.set);
     const sujeto = plano.sujeto ? registro.actores.get(`${plano.set}/${plano.sujeto}`) : undefined;
     const puntos = [toma.mira, toma.mira.clone().add(new THREE.Vector3(0, -0.7, 0))];
     if (sujeto) puntos.push(estados.get(sujeto)!.pos.clone().add(new THREE.Vector3(0, sujeto.alturaOjos * 0.6, 0)));
     // En los planos abiertos, nada tapa a nadie: corte de casa de muñecas.
     if (["general", "camara-set", "cenital"].includes(plano.plano)) {
-      for (const a of actoresDe(plano.set)) puntos.push(estados.get(a)!.pos.clone().add(new THREE.Vector3(0, a.alturaOjos * 0.75, 0)));
+      for (const a of actoresDe(plano.set, t)) puntos.push(estados.get(a)!.pos.clone().add(new THREE.Vector3(0, a.alturaOjos * 0.75, 0)));
     }
     ocultar(plano.set, cam.position, puntos);
 

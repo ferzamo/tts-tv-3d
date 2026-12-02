@@ -1,1010 +1,1072 @@
 [
-  {
-    "frase": 0,
-    "plano": "general",
-    "sujeto": "secuestrado",
-    "camara": null,
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "secuestrado",
-        "marca": "silla",
-        "animacion": "levantarse",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 9,
-      "plano": "primer-plano",
-      "sujeto": "secuestrado",
-      "camara": null,
-      "movimiento": "fija",
-      "efecto": "golpe-zoom",
-      "sonido": null,
-      "rotulo": "PRIMER ERROR",
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "secuestrado",
-          "marca": "junto-silla",
-          "animacion": "quieto-nervioso",
-          "destino": null,
-          "miraA": null,
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 1,
-    "plano": "medio",
-    "sujeto": "secuestrado",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "secuestrado",
-        "marca": "silla",
-        "animacion": "levantarse",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 3,
-      "plano": "picado",
-      "sujeto": "secuestrado",
-      "camara": null,
-      "movimiento": "temblor",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "secuestrado",
-          "marca": "junto-silla",
-          "animacion": "quieto-nervioso",
-          "destino": null,
-          "miraA": null,
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 2,
-    "plano": "contrapicado",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "levantarse-del-suelo",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "quieto-nervioso",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 3,
-    "plano": "medio",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "trotar",
-        "destino": "delante-centro",
-        "miraA": null,
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "rigido",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 4,
-    "plano": "camara-set",
-    "sujeto": "organizador",
-    "camara": "mesa-a",
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "organizador",
-        "marca": "mesa-a",
-        "animacion": "sentado-hablar",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 4,
-      "plano": "primer-plano",
-      "sujeto": "organizador",
-      "camara": null,
-      "movimiento": "acercarse",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null
-    }
-  },
-  {
-    "frase": 5,
-    "plano": "seguimiento",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": {
-      "donde": "tele",
-      "muestra": "mesa-a",
-      "set": "oficina"
-    },
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "delante-centro",
-        "animacion": "andar",
-        "destino": "tele",
-        "miraA": "pantalla-tele",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "rigido",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 3,
-      "plano": "medio",
-      "sujeto": "cristiano",
-      "camara": null,
-      "movimiento": "fija",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": {
-        "donde": "tele",
-        "muestra": "mesa-a",
-        "set": "oficina"
-      },
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "cristiano",
-          "marca": "tele",
-          "animacion": "señalar",
-          "destino": null,
-          "miraA": "pantalla-tele",
-          "objeto": null
-        },
-        {
-          "id": "secuestrado",
-          "marca": "junto-silla",
-          "animacion": "rigido",
-          "destino": null,
-          "miraA": "cristiano",
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 6,
-    "plano": "camara-set",
-    "sujeto": "cristiano",
-    "camara": "mesa",
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "PRUEBA 1",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "mesa",
-        "animacion": "coger-objeto",
-        "destino": null,
-        "miraA": "mesa",
-        "objeto": "pizza"
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 7,
-      "plano": "detalle",
-      "sujeto": "cristiano",
-      "camara": null,
-      "movimiento": "acercarse",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "cristiano",
-          "marca": "mesa",
-          "animacion": "quieto",
-          "destino": null,
-          "miraA": "abajo",
-          "objeto": "pizza"
-        },
-        {
-          "id": "secuestrado",
-          "marca": "junto-silla",
-          "animacion": "quieto",
-          "destino": null,
-          "miraA": "cristiano",
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 7,
-    "plano": "primer-plano",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "mesa",
-        "animacion": "negar-cabeza",
-        "destino": null,
-        "miraA": "abajo",
-        "objeto": "pizza"
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 8,
-    "plano": "medio",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "mesa",
-        "animacion": "brazos-cruzados",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 9,
-    "plano": "medio",
-    "sujeto": "secuestrado",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "secuestrado",
-        "marca": "mesa-lado",
-        "animacion": "comer",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      },
-      {
-        "id": "cristiano",
-        "marca": "mesa",
-        "animacion": "negar-cabeza",
-        "destino": null,
-        "miraA": "secuestrado",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 6,
-      "plano": "primer-plano",
-      "sujeto": "cristiano",
-      "camara": null,
-      "movimiento": "acercarse",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null
-    }
-  },
-  {
-    "frase": 10,
-    "plano": "seguimiento",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "PRUEBA 2",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "mesa",
-        "animacion": "andar-elegante",
-        "destino": "espejo",
-        "miraA": "espejo",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "mesa-lado",
-        "animacion": "comer",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 4,
-      "plano": "primer-plano",
-      "sujeto": "cristiano",
-      "camara": null,
-      "movimiento": "orbita",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "cristiano",
-          "marca": "espejo",
-          "animacion": "quieto",
-          "destino": null,
-          "miraA": "espejo",
-          "objeto": null
-        },
-        {
-          "id": "secuestrado",
-          "marca": "mesa-lado",
-          "animacion": "quieto",
-          "destino": null,
-          "miraA": "cristiano",
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 11,
-    "plano": "medio",
-    "sujeto": "organizador",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": "grillos",
-    "rotulo": "40 MINUTOS",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "organizador",
-        "marca": "mesa-a",
-        "animacion": "facepalm",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 12,
-    "plano": "camara-set",
-    "sujeto": "cristiano",
-    "camara": "general",
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": {
-      "donde": "tele",
-      "muestra": "mesa-a",
-      "set": "oficina"
-    },
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "espejo",
-        "animacion": "andar",
-        "destino": "tele",
-        "miraA": "pantalla-tele",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "centro",
-        "animacion": "encogerse-hombros",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 5,
-      "plano": "primer-plano",
-      "sujeto": "cristiano",
-      "camara": null,
-      "movimiento": "acercarse",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": {
-        "donde": "tele",
-        "muestra": "mesa-a",
-        "set": "oficina"
-      },
-      "mecanismos": null,
-      "repite": null,
-      "actores": [
-        {
-          "id": "cristiano",
-          "marca": "tele",
-          "animacion": "quieto",
-          "destino": null,
-          "miraA": "pantalla-tele",
-          "objeto": null
-        },
-        {
-          "id": "secuestrado",
-          "marca": "centro",
-          "animacion": "encogerse-hombros",
-          "destino": null,
-          "miraA": "cristiano",
-          "objeto": null
-        }
-      ]
-    }
-  },
-  {
-    "frase": 13,
-    "plano": "camara-set",
-    "sujeto": "cristiano",
-    "camara": "penalti",
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "PRUEBA 3",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "porteria",
-        "objeto": "balon"
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "quieto-nervioso",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 5,
-      "plano": "medio",
-      "sujeto": "secuestrado",
-      "camara": null,
-      "movimiento": "acercarse",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null
-    }
-  },
-  {
-    "frase": 14,
-    "plano": "primer-plano",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "quieto-nervioso",
-        "destino": null,
-        "miraA": null,
-        "objeto": "balon"
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "quieto-nervioso",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 15,
-    "plano": "contrapicado",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "temblor",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "rigido",
-        "destino": null,
-        "miraA": "porteria",
-        "objeto": "balon"
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "quieto-nervioso",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 16,
-    "plano": "camara-set",
-    "sujeto": null,
-    "camara": "penalti",
-    "movimiento": "fija",
-    "efecto": "camara-lenta",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "lanzar",
-        "destino": null,
-        "miraA": "porteria",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "caerse",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 17,
-    "plano": "contrapicado",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "orbita",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "saltar",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 18,
-    "plano": "primer-plano",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": null,
-    "rotulo": "SIUU",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 19,
-    "plano": "camara-set",
-    "sujeto": "organizador",
-    "camara": "general",
-    "movimiento": "temblor",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "organizador",
-        "marca": "mesa-a",
-        "animacion": "salir-despedido",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 20,
-    "plano": "seguimiento",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "SUPERADO",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "centro",
-        "animacion": "andar",
-        "destino": "puerta",
-        "miraA": "puerta",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "levantarse-del-suelo",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 21,
-    "plano": "medio",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": "disco-rayado",
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "puerta",
-        "animacion": "brazos-cruzados",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 22,
-    "plano": "camara-set",
-    "sujeto": "cristiano",
-    "camara": "tele",
-    "movimiento": "fija",
-    "efecto": "golpe-zoom",
-    "sonido": null,
-    "rotulo": "REVANCHA",
-    "pantalla": {
-      "donde": "tele",
-      "muestra": "mesa-a",
-      "set": "oficina"
-    },
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "tele",
-        "animacion": "señalar",
-        "destino": null,
-        "miraA": "pantalla-tele",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "porteria",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 23,
-    "plano": "camara-set",
-    "sujeto": null,
-    "camara": "general",
-    "movimiento": "acercarse",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "7 DÍAS DESPUÉS",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "organizador",
-        "marca": "centro",
-        "animacion": "trotar",
-        "destino": "centro",
-        "miraA": "cristiano",
-        "objeto": null
-      },
-      {
-        "id": "cristiano",
-        "marca": "delante-centro",
-        "animacion": "hablar",
-        "destino": null,
-        "miraA": "organizador",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "quieto",
-        "destino": null,
-        "miraA": "organizador",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": {
-      "desdePalabra": 3,
-      "plano": "medio",
-      "sujeto": "organizador",
-      "camara": null,
-      "movimiento": "fija",
-      "efecto": "ninguno",
-      "sonido": null,
-      "rotulo": null,
-      "pantalla": null,
-      "mecanismos": null,
-      "repite": null
-    }
-  },
-  {
-    "frase": 24,
-    "plano": "camara-set",
-    "sujeto": null,
-    "camara": "rincon",
-    "movimiento": "fija",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": null,
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "organizador",
-        "marca": "centro",
-        "animacion": "saltar",
-        "destino": null,
-        "miraA": "cristiano",
-        "objeto": null
-      },
-      {
-        "id": "cristiano",
-        "marca": "delante-centro",
-        "animacion": "señalar",
-        "destino": null,
-        "miraA": "organizador",
-        "objeto": null
-      },
-      {
-        "id": "secuestrado",
-        "marca": "junto-silla",
-        "animacion": "andar-sigiloso",
-        "destino": "puerta",
-        "miraA": "puerta",
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
-  },
-  {
-    "frase": 25,
-    "plano": "contrapicado",
-    "sujeto": "cristiano",
-    "camara": null,
-    "movimiento": "orbita",
-    "efecto": "ninguno",
-    "sonido": null,
-    "rotulo": "PRETEMPORADA",
-    "pantalla": null,
-    "mecanismos": null,
-    "repite": null,
-    "actores": [
-      {
-        "id": "cristiano",
-        "marca": "delante-centro",
-        "animacion": "brazos-cruzados",
-        "destino": null,
-        "miraA": "camara",
-        "objeto": null
-      },
-      {
-        "id": "organizador",
-        "marca": "centro",
-        "animacion": "caerse",
-        "destino": null,
-        "miraA": null,
-        "objeto": null
-      }
-    ],
-    "segundoPlano": null
+ {
+  "frase": 0,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "general",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "secuestrado",
+    "marca": "silla",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 9,
+   "plano": "camara-set",
+   "sujeto": null,
+   "camara": "penalti",
+   "movimiento": "fija",
+   "efecto": "golpe-zoom",
+   "sonido": null,
+   "rotulo": "PRIMER ERROR",
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
   }
+ },
+ {
+  "frase": 1,
+  "plano": "camara-set",
+  "sujeto": "secuestrado",
+  "camara": "rincon",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "secuestrado",
+    "marca": "silla",
+    "animacion": "levantarse",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 3,
+   "plano": "primer-plano",
+   "sujeto": "secuestrado",
+   "camara": null,
+   "movimiento": "temblor",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "secuestrado",
+     "marca": "junto-silla",
+     "animacion": "quieto-nervioso",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 2,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "frente",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "centro",
+    "animacion": "levantarse-del-suelo",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 3,
+  "plano": "medio",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "centro",
+    "animacion": "saltar",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 4,
+  "plano": "camara-set",
+  "sujeto": "organizador",
+  "camara": "pasillo",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "organizador",
+    "marca": "pasillo",
+    "animacion": "hablar",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "primer-plano",
+   "sujeto": "organizador",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 5,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "tele",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": {
+   "donde": "tele",
+   "muestra": "pasillo",
+   "set": "oficina"
+  },
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "centro",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "pantalla-tele",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": "pantalla-tele",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 3,
+   "plano": "medio",
+   "sujeto": "cristiano",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "cristiano",
+     "marca": "centro",
+     "animacion": "llamar-a-alguien",
+     "destino": null,
+     "miraA": "camara",
+     "objeto": null
+    },
+    {
+     "id": "secuestrado",
+     "marca": "junto-silla",
+     "animacion": "quieto-nervioso",
+     "destino": null,
+     "miraA": "pantalla-tele",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 6,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "general",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PRUEBA 1",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "centro",
+    "animacion": "andar",
+    "destino": "mesa",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 7,
+   "plano": "camara-set",
+   "sujeto": "cristiano",
+   "camara": "mesa",
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "cristiano",
+     "marca": "mesa",
+     "animacion": "coger-objeto",
+     "destino": null,
+     "miraA": null,
+     "objeto": "pizza"
+    },
+    {
+     "id": "secuestrado",
+     "marca": "junto-silla",
+     "animacion": "quieto",
+     "destino": null,
+     "miraA": "cristiano",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 7,
+  "plano": "medio",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "mesa",
+    "animacion": "negar-cabeza",
+    "destino": null,
+    "miraA": null,
+    "objeto": "pizza"
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 8,
+  "plano": "primer-plano",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "mesa",
+    "animacion": "brazos-cruzados",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "junto-silla",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 9,
+  "plano": "medio",
+  "sujeto": "secuestrado",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "secuestrado",
+    "marca": "mesa-lado",
+    "animacion": "coger-objeto",
+    "destino": null,
+    "miraA": null,
+    "objeto": "pizza"
+   },
+   {
+    "id": "cristiano",
+    "marca": "mesa",
+    "animacion": "negar-cabeza",
+    "destino": null,
+    "miraA": "secuestrado",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 6,
+   "plano": "camara-set",
+   "sujeto": "cristiano",
+   "camara": "mesa",
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "secuestrado",
+     "marca": "mesa-lado",
+     "animacion": "comer",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "cristiano",
+     "marca": "mesa",
+     "animacion": "negar-cabeza",
+     "destino": null,
+     "miraA": "secuestrado",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 10,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "general",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PRUEBA 2",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "mesa",
+    "animacion": "andar-elegante",
+    "destino": "espejo",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "silla",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "camara-set",
+   "sujeto": "cristiano",
+   "camara": "rincon",
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "cristiano",
+     "marca": "espejo",
+     "animacion": "quieto",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "secuestrado",
+     "marca": "silla",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "cristiano",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 11,
+  "plano": "medio",
+  "sujeto": "organizador",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": "40 MINUTOS",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "organizador",
+    "marca": "pasillo",
+    "animacion": "facepalm",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 12,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "general",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "espejo",
+    "animacion": "andar",
+    "destino": "tele",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "puerta",
+    "animacion": "encogerse-hombros",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 5,
+   "plano": "camara-set",
+   "sujeto": "cristiano",
+   "camara": "tele-contra",
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "cristiano",
+     "marca": "tele",
+     "animacion": "quieto",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "secuestrado",
+     "marca": "puerta",
+     "animacion": "quieto",
+     "destino": null,
+     "miraA": "cristiano",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 13,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "penalti",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PRUEBA 3",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "porteria",
+    "objeto": "balon"
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 5,
+   "plano": "primer-plano",
+   "sujeto": "secuestrado",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 14,
+  "plano": "primer-plano",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": null,
+    "objeto": "balon"
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 15,
+  "plano": "contrapicado",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "temblor",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "porteria",
+    "objeto": "balon"
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "quieto-nervioso",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 16,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "penalti",
+  "movimiento": "fija",
+  "efecto": "camara-lenta",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "lanzar",
+    "destino": null,
+    "miraA": "porteria",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "caerse",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 17,
+  "plano": "contrapicado",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "orbita",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "saltar",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "caerse",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 18,
+  "plano": "primer-plano",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": "SIUU",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "caerse",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 19,
+  "plano": "camara-set",
+  "sujeto": "organizador",
+  "camara": "general",
+  "movimiento": "temblor",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "organizador",
+    "marca": "pasillo",
+    "animacion": "salir-despedido",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 20,
+  "plano": "seguimiento",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "SUPERADO",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "penalti",
+    "animacion": "andar",
+    "destino": "puerta",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "levantarse-del-suelo",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 21,
+  "plano": "medio",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "puerta",
+    "animacion": "brazos-cruzados",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 22,
+  "plano": "camara-set",
+  "sujeto": "cristiano",
+  "camara": "tele",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "REVANCHA",
+  "pantalla": {
+   "donde": "tele",
+   "muestra": "pasillo",
+   "set": "oficina"
+  },
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "tele",
+    "animacion": "señalar",
+    "destino": null,
+    "miraA": "pantalla-tele",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "porteria",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "cristiano",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 23,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "general",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "7 DÍAS DESPUÉS",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "organizador",
+    "marca": "delante-centro",
+    "animacion": "saltar",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "cristiano",
+    "marca": "junto-silla",
+    "animacion": "hablar",
+    "destino": null,
+    "miraA": "organizador",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "silla",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 3,
+   "plano": "primer-plano",
+   "sujeto": "organizador",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "organizador",
+     "marca": "delante-centro",
+     "animacion": "quieto-nervioso",
+     "destino": null,
+     "miraA": "camara",
+     "objeto": null
+    },
+    {
+     "id": "cristiano",
+     "marca": "junto-silla",
+     "animacion": "hablar",
+     "destino": null,
+     "miraA": "organizador",
+     "objeto": null
+    },
+    {
+     "id": "secuestrado",
+     "marca": "silla",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 24,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "frente",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "organizador",
+    "marca": "delante-centro",
+    "animacion": "saltar",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "cristiano",
+    "marca": "junto-silla",
+    "animacion": "señalar",
+    "destino": null,
+    "miraA": "organizador",
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "silla",
+    "animacion": "andar-sigiloso",
+    "destino": "puerta",
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 25,
+  "plano": "contrapicado",
+  "sujeto": "cristiano",
+  "camara": null,
+  "movimiento": "orbita",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PRETEMPORADA",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "cristiano",
+    "marca": "junto-silla",
+    "animacion": "brazos-cruzados",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": null
+   },
+   {
+    "id": "organizador",
+    "marca": "delante-centro",
+    "animacion": "caerse",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "secuestrado",
+    "marca": "puerta",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ }
 ]
