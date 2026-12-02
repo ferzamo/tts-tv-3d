@@ -2,6 +2,7 @@
 // de problemas en español, para enseñárselos a Claude y que lo arregle (o para un test).
 import { ETIQUETA_VALIDA, etiquetasDe } from "./etiquetas.mjs";
 import { FRASES_MAX, FRASES_MIN, PALABRAS_MAX, PALABRAS_MIN, contarPalabras, contarPalabrasTexto } from "./guion.mjs";
+import { conNuevos } from "./nuevos.mjs";
 
 export const HOOK_MAX_PALABRAS = 12;
 export const FRASE_MAX_PALABRAS = 16;
@@ -74,18 +75,22 @@ export const validarGuion = (g, ctx) => {
   }
   if (LLAMADAS_A_INTERACTUAR.test(g.caption)) err.push("el caption pide interactuar al espectador; está prohibido");
 
+  // Sets y actores nuevos: se validan y el resto del guion los ve como si ya estuvieran en el catálogo.
+  const nuevos = conNuevos(g, bib);
+  err.push(...nuevos.errores);
+
   // Tema, música, sets.
   if (ctx.temas && !ctx.temas.some((t) => t.id === g.tema)) err.push(`el tema "${g.tema}" no existe`);
   if (ctx.musica && g.musica && !ctx.musica.some((m) => m.id === g.musica)) err.push(`la música "${g.musica}" no está en el catálogo`);
   const sets = g.sets ?? [];
   if (!sets.length || sets.length > SETS_MAX) err.push(`usa ${sets.length} sets y deben ser entre 1 y ${SETS_MAX}`);
-  for (const s of sets) if (!bib.sets[s]) err.push(`el set "${s}" no existe`);
+  for (const s of sets) if (!nuevos.sets[s]) err.push(`el set "${s}" no existe (si hace falta uno nuevo, va en setsNuevos)`);
   frases.forEach((f, i) => {
     const donde = `frase ${i + 1}`;
     const n = contarPalabrasTexto(f.texto ?? "");
     if (n < 1 || n > FRASE_MAX_PALABRAS) err.push(`${donde}: tiene ${n} palabras (de 1 a ${FRASE_MAX_PALABRAS})`);
     if (!sets.includes(f.set)) err.push(`${donde}: el set "${f.set}" no está en sets del guion`);
-    else if (bib.sets[f.set] && !bib.sets[f.set].luces.includes(f.luz)) err.push(`${donde}: el set ${f.set} no tiene la luz "${f.luz}" (tiene ${bib.sets[f.set].luces.join(", ")})`);
+    else if (nuevos.sets[f.set] && !nuevos.sets[f.set].luces?.includes(f.luz)) err.push(`${donde}: el set ${f.set} no tiene la luz "${f.luz}" (tiene ${(nuevos.sets[f.set].luces ?? []).join(", ")})`);
     if (!f.queSeVe?.trim()) err.push(`${donde}: falta queSeVe`);
   });
 
@@ -98,9 +103,9 @@ export const validarGuion = (g, ctx) => {
     if (!/^[a-z][a-z0-9-]*$/.test(r.id ?? "")) err.push(`${donde}: id no válido`);
     if (ids.has(r.id)) err.push(`${donde}: id repetido`);
     ids.add(r.id);
-    const actor = bib.actores.actores.find((a) => a.id === r.actor);
+    const actor = nuevos.actores.find((a) => a.id === r.actor);
     if (!actor) {
-      err.push(`${donde}: el actor "${r.actor}" no existe`);
+      err.push(`${donde}: el actor "${r.actor}" no existe (si hace falta uno nuevo, va en actoresNuevos)`);
       continue;
     }
     if (r.vestuario && !bib.actores.vestuarios[r.vestuario]) err.push(`${donde}: el vestuario "${r.vestuario}" no existe`);

@@ -24,27 +24,34 @@
   "pelos": {
     "pelo-recogido": {
       "archivo": "actores/pelo/pelo-recogido.glb",
-      "descripcion": "Dos moños altos"
+      "descripcion": "Dos moños altos",
+      "genero": "mujer"
     },
     "pelo-raya": {
       "archivo": "actores/pelo/pelo-raya.glb",
-      "descripcion": "Corto con raya"
+      "descripcion": "Corto con raya",
+      "genero": "hombre"
     },
     "pelo-largo": {
       "archivo": "actores/pelo/pelo-largo.glb",
-      "descripcion": "Melena larga suelta"
+      "descripcion": "Melena larga suelta",
+      "genero": "mujer"
     },
     "pelo-rapado-mujer": {
       "archivo": "actores/pelo/pelo-rapado-mujer.glb",
-      "descripcion": "Muy corto, de mujer"
+      "descripcion": "Muy corto, de mujer",
+      "genero": "mujer"
     },
     "pelo-rapado": {
       "archivo": "actores/pelo/pelo-rapado.glb",
-      "descripcion": "Rapado al uno"
+      "descripcion": "Rapado al uno",
+      "genero": "hombre"
     },
     "barba": {
       "archivo": "actores/pelo/barba.glb",
-      "descripcion": "Barba cuidada"
+      "descripcion": "Barba cuidada",
+      "genero": "hombre",
+      "barba": true
     }
   },
   "vestuarios": {

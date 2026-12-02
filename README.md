@@ -30,11 +30,10 @@
   y sentada). Los carteles ajustan el texto a su tamaño. Marcas
   `soloMirar` para puntos a los que se mira (el monitor) y donde nadie se pone.
 - **Pendiente**:
-  - El cronjob de cron-job.org (sección 17) y probar una publicación de punta a punta: el vídeo
-    del pedo ya está en `pendientes`.
-  - Más sets: hay 3 (`ascensor`, `cuarto-seguridad` y `oficina`, este ya con `set-nuevo`); con
-    tan pocos, la regla de descanso deja casi siempre uno solo. Para otros sitios (calle, casa,
-    medieval) faltan piezas: de kits CC0 (Kenney, Quaternius) o propias en `src/piezas.ts`.
+  - Más sets: hay 3 (`ascensor`, `cuarto-seguridad` y `oficina`). Desde el 2-12-2026 los guiones
+    piden uno nuevo cuando la historia lo necesita y `./hacer-video.sh` lo construye (con piezas
+    propias sencillas si faltan), así que el catálogo crecerá con los vídeos. Exteriores con más
+    detalle (calle, medieval) seguirían necesitando kits CC0 (Kenney, Quaternius).
   - Script de la composición `Galeria`.
   - Investigar por qué el último render tardó 13,6 min (antes, 4,4).
 
@@ -309,8 +308,21 @@ ahora.
 
 ## 9. Biblioteca 3D
 
-Se crea en desarrollo y crece en local. **Los vídeos nunca crean assets**: al escribir un guion,
-Claude solo puede elegir lo que hay en el catálogo (enums del schema).
+Se crea en desarrollo y crece en local, también con los vídeos (decidido el 2-12-2026): un guion
+usa los sets y actores del catálogo cuando encajan y, si la historia necesita un sitio o un
+personaje que no hay, los declara en `setsNuevos` y `actoresNuevos` (sección 19.1).
+`./hacer-video.sh` los crea antes de rodar y se quedan en el catálogo para reutilizarlos:
+
+- **Actor nuevo**: es solo parámetros (cuerpo, piel, pelo y barba del género del cuerpo, color de
+  pelo, complexión, altura, encorvado, vestuario y colores), así que se añade a `actores.json` tal
+  cual, validado contra los límites de `scripts/lib/nuevos.mjs`. Como mucho 3 por vídeo.
+- **Set nuevo**: Claude Code (`claude -p` con herramientas, sin API) lo construye con la skill
+  `set-nuevo`: piezas del catálogo y, si faltan, piezas nuevas sencillas por código en
+  `src/piezas.ts`; marcas con los ids de los sitios que pide el guion; revisa sus fotogramas y lo
+  guarda. Si no lo consigue en 2 intentos, el vídeo se para y se reintenta al volver a ejecutar.
+  Como mucho 1 por vídeo.
+
+Música, animaciones, objetos, vestuarios y luces siguen siendo solo los del catálogo.
 
 ### 9.1 Actores
 
@@ -420,7 +432,8 @@ fondos SVG.
   `salon-casa`, `cocina`, `gimnasio`, `supermercado`, `bar`, `campo-futbol`, `plaza-medieval` y
   `salon-castillo`. Cada uno con 4-8 marcas y 3-5 cámaras.
 - **Rotación**: un set usado descansa los 4 vídeos siguientes salvo que no quede otro que encaje
-  (`lib/rotacion`, como los fondos de ahora). Se crea un set nuevo cada 2-3 guiones en local.
+  (`lib/registro`). Si la historia pide un sitio que no está o el que encaja descansa, el guion
+  inventa uno nuevo (nunca uno casi igual a los que descansan).
 
 ### 9.5 Objetos
 
@@ -651,13 +664,17 @@ Decisión: **solo cuando la gracia lo pida, no en todos los vídeos.**
       mujer»): Claude Code lo reescribe, ves el resumen nuevo y lo aceptas con Enter o pides más
       cambios. «otros» pide 3 nuevos (de temas que aún no salieron); «salir» lo deja.
    3. El elegido se guarda en `videos/<id>/guion.json` (commit y push). Después, sin preguntar más:
-      voz con ElevenLabs; si se queda corto, Claude Code lo alarga; Claude Code lo dirige
+      si pide actores nuevos, se añaden a `actores.json`; si pide un set nuevo, Claude Code lo
+      construye (unos minutos más; sus fotogramas quedan en `salida/revision/set-<id>/`) y se
+      commitea con sus piezas; voz con ElevenLabs; si se queda corto, Claude Code lo alarga; Claude Code lo dirige
       (`direccion.json`); render con la GPU; subida a `pendientes` y copia en `preparados/`; commit
       y push.
    4. Si algo falla a medias, al volver a ejecutarlo ofrece terminar ese vídeo (o descartarlo).
-2. **Sets nuevos (solo local)**. Skill `set-nuevo`: `biblioteca.mjs set nuevo <id>` deja un esqueleto;
-   Claude Code coloca piezas, marcas y cámaras; `biblioteca.mjs set revisar <id>` valida y renderiza
-   los fotogramas, que Claude Code mira con el Read; repetir hasta que se vea bien; `set guardar`.
+2. **Sets nuevos (solo local)**. Los crea `./hacer-video.sh` cuando un guion los pide, o tú a mano
+   con la skill `set-nuevo` en una sesión de Claude Code: `biblioteca.mjs set nuevo <id>` deja un
+   esqueleto; Claude Code coloca piezas (y hace las que falten), marcas y cámaras;
+   `biblioteca.mjs set revisar <id>` valida y renderiza los fotogramas, que Claude Code mira con el
+   Read; repetir hasta que se vea bien; `set guardar`.
 3. **Cola**: un guion elegido espera en `videos/<id>/` (`queued`) hasta que se publica. Los vídeos
    de `pendientes` salen por orden, uno por franja.
 4. **Publicar (Actions)**. Igual que ahora: en cada franja, el más antiguo de `pendientes` → artefacto
@@ -783,8 +800,13 @@ de [cron-job.org](https://cron-job.org):
 - `queSeVe`: qué se ve en esa frase, en palabras, usando solo actores del reparto, el set de la
   frase, objetos y acciones que existen en el catálogo. Lo convierte en valores concretos la dirección.
 - `reparto`: 1-5 personajes. `nombre` es cómo los llama el narrador («la señora del perfume»), o
-  `null` para «tú». El vestuario tiene que existir para ese actor.
-- `sets`: 1-3 del catálogo (en local, más los creados para este guion).
+  `null` para «tú». `actor`: uno del catálogo o de `actoresNuevos`.
+- `actoresNuevos` (0-3, casi siempre vacío): personajes que no puede hacer ningún actor del
+  catálogo, con todos sus parámetros (sección 9). Al crearlos se quitan del guion.
+- `setsNuevos` (0-1): `{ id, descripcion, interior, luces, sitios: [{ id, descripcion, sentado }] }`,
+  un sitio que la historia necesita y no está en el catálogo. Los sitios (3-8) serán sus marcas. Al
+  construirlo se quita del guion.
+- `sets`: 1-3, del catálogo o de `setsNuevos`.
 - `famosos`: 0 o 1 entradas `{ "nombre", "porQue" }` (sección 13).
 - `datos`: solo en temas con `datos`: `{ "afirmacion", "fuente" }` por cada dato real que se cuenta.
 
@@ -832,7 +854,9 @@ Entre {PALABRAS_MIN} y {PALABRAS_MAX} palabras contando el hook (sin contar etiq
 - Palabras dentro del rango; hook ≤ 12 palabras; cada frase entre 3 y 16 palabras.
 - Etiquetas: válidas (`ETIQUETA_VALIDA`), ≤ 1 por frase y ≤ 4 en total.
 - Ids que existen: tema, música, actores, vestuarios de cada actor, accesorios compatibles (nada de
-  casco con melena), sets (en descanso solo si no hay otro), luces del set.
+  casco con melena), sets (en descanso solo si no hay otro), luces del set. Lo nuevo cuenta como
+  existente si es válido: ids que no están en el catálogo, pelo y barba del género del cuerpo,
+  parámetros dentro de sus límites, solo adultos, 3-8 sitios, y que se use en el guion.
 - Cada frase usa un set del guion.
 - Famosos: 0-1 y solo si el encargo lo permitía. `datos` obligatorio y no vacío en temas con `datos`.
 - Palabras prohibidas en el texto y el caption: «comenta», «sígueme», «dale like», «suscríbete»…
@@ -1023,7 +1047,9 @@ Copiados (sección 6) y nuevos:
 
 Los guiones y los vídeos ya no van por skills: los hace `./hacer-video.sh` (sección 15).
 
-- `set-nuevo`: crear un set con piezas del catálogo, revisar sus fotogramas y guardarlo.
+- `set-nuevo`: crear un set con piezas del catálogo (y piezas nuevas sencillas por código si
+  faltan), revisar sus fotogramas y guardarlo. La usa también `./hacer-video.sh`, con `claude -p`,
+  cuando un guion pide un set nuevo.
 
 ---
 

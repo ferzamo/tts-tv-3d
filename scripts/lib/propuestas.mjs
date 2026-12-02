@@ -22,17 +22,25 @@ export const elegirTemas = (temas, { anterior = null, yaPropuestos = new Set(), 
 /** Cómo se llama a alguien del reparto en el resumen. */
 const llamar = (r) => r.nombre ?? (r.id === "tu" ? "tú" : r.id);
 
-/** Unas pocas líneas para elegir un guion sin leerlo entero. `n`: su número en la lista. */
+/**
+ * Unas pocas líneas para elegir un guion sin leerlo entero. `n`: su número en la lista. Lo que hay
+ * que crear (set o actores nuevos) va marcado como nuevo, con su descripción.
+ */
 export const resumenGuion = (g, { n, tema } = {}) => {
+  const setsNuevos = new Map((g.setsNuevos ?? []).map((s) => [s.id, s]));
+  const actoresNuevos = new Map((g.actoresNuevos ?? []).map((a) => [a.id, a]));
   const cabeza = `${n ? `${n}) ` : ""}«${g.titulo}»`;
-  const datos = [tema, `~${Math.round(estimarDuracion(g))} s`, (g.sets ?? []).join(" + ")].filter(Boolean).join(" · ");
+  const sets = (g.sets ?? []).map((s) => (setsNuevos.has(s) ? `${s} (nuevo)` : s)).join(" + ");
+  const datos = [tema, `~${Math.round(estimarDuracion(g))} s`, sets].filter(Boolean).join(" · ");
   const sangria = n ? "   " : "";
   const famosos = (g.famosos ?? []).length ? ` · famoso: ${g.famosos.map((f) => f.nombre).join(", ")}` : "";
+  const actor = (r) => (actoresNuevos.has(r.actor) ? `nuevo: ${actoresNuevos.get(r.actor).descripcion}` : r.actor);
   return [
     `${cabeza} · ${datos}`,
     `${sangria}${g.resumen ?? g.premisa}`,
     `${sangria}Empieza: «${quitarEtiquetas(g.hook).trim()}»`,
-    `${sangria}Salen: ${(g.reparto ?? []).map((r) => `${llamar(r)} (${r.actor})`).join(", ")}${famosos}`,
+    `${sangria}Salen: ${(g.reparto ?? []).map((r) => `${llamar(r)} (${actor(r)})`).join(", ")}${famosos}`,
+    ...[...setsNuevos.values()].map((s) => `${sangria}Set nuevo, ${s.id}: ${s.descripcion}`),
   ].join("\n");
 };
 

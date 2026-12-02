@@ -9,6 +9,7 @@ import { configHorario } from "./lib/config.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { FRASES_MAX, FRASES_MIN, PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
 import { VENTANA_REPETIDOS, recientes, reglasVariedad } from "./lib/registro.mjs";
+import { ACTORES_NUEVOS_MAX, LIMITES_ACTOR, SETS_NUEVOS_MAX, SITIOS_MAX, SITIOS_MIN, barbasDe, pelosDe } from "./lib/nuevos.mjs";
 import { FAMOSOS } from "./lib/rutas.mjs";
 import { elegirTema, leerTemas, temaDe } from "./lib/temas.mjs";
 import { FRASE_MAX_PALABRAS, HOOK_MAX_PALABRAS, REPARTO_MAX, SETS_MAX, slug, validarGuion } from "./lib/validar.mjs";
@@ -18,13 +19,15 @@ const unoDe = (valores, description) => ({ type: "string", enum: valores, ...(de
 const nulable = (s) => ({ anyOf: [s, { type: "null" }] });
 const objeto = (properties) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
 const lista = (items, description) => ({ type: "array", items, ...(description ? { description } : {}) });
+const numero = (description) => ({ type: "number", description });
+const entre = ([a, b]) => `entre ${a} y ${b}`;
 
 /** Schema de la respuesta: un guion sin id ni tema (los pone el encargo). */
 export const esquemaGuion = (bib, musica) => {
   const { actores } = bib;
   const luces = bib.luces.map((l) => l.id);
-  const sets = Object.keys(bib.sets);
   const color = texto("Color hex, p. ej. #2b2f3a");
+  const L = LIMITES_ACTOR;
   return objeto({
     titulo: texto("Título del vídeo, como lo diría el narrador («Cómo tirarte un pedo sin que te echen la culpa»)"),
     premisa: texto("La idea en una frase"),
@@ -38,18 +41,54 @@ export const esquemaGuion = (bib, musica) => {
       objeto({
         id: texto("Slug corto en minúsculas: tu, senora, becario…"),
         nombre: nulable(texto("Cómo lo llama el narrador («la señora del perfume»); null para «tú»")),
-        actor: unoDe(actores.actores.map((a) => a.id)),
+        actor: texto("Id de un actor del catálogo o de actoresNuevos"),
         vestuario: unoDe(Object.keys(actores.vestuarios)),
         colores: objeto({ arriba: color, abajo: color }),
         accesorios: lista(unoDe(Object.keys(actores.accesorios))),
       }),
       `1-${REPARTO_MAX} personajes; el primero es el protagonista`,
     ),
-    sets: lista(unoDe(sets), `1-${SETS_MAX} sets`),
+    actoresNuevos: lista(
+      objeto({
+        id: texto("Slug del actor nuevo, que no esté en el catálogo: cajera-mayor, vecino-grandote…"),
+        descripcion: texto("Quién es y cómo es, en una frase, como las del catálogo («Mujer de 55 años, moño canoso, robusta»)"),
+        edad: { type: "integer", description: `Años: ${entre(L.edad)} (solo adultos)` },
+        cuerpo: unoDe(Object.keys(actores.cuerpos), "Hombre o mujer, piel clara u oscura"),
+        piel: texto("Tono de piel (hex), que matiza el del cuerpo"),
+        pelo: nulable(unoDe(pelosDe(bib), "Del mismo género que el cuerpo; null: calvo")),
+        barba: nulable(unoDe(barbasDe(bib), "Solo hombres; null: sin barba")),
+        colorPelo: texto("Color de pelo, barba y cejas (hex)"),
+        forma: objeto({
+          brazos: numero(`${entre(L.brazos)}: negativo, finos; positivo, gruesos`),
+          piernas: numero(entre(L.piernas)),
+          torso: numero(entre(L.torso)),
+          barriga: numero(`${entre(L.barriga)}: 0, plana; 0.08, barrigón`),
+        }),
+        escala: numero(`Altura, ${entre(L.escala)}: 0.88 bajito, 1 normal, 1.06 alto`),
+        encorvado: numero(`${entre(L.encorvado)}: 0, recto; 0.35, anciano encorvado`),
+        vestuarioPorDefecto: unoDe(Object.keys(actores.vestuarios)),
+        colores: objeto({ arriba: color, abajo: color, zapatos: color }),
+      }),
+      `Personajes que no puede hacer ningún actor del catálogo (0-${ACTORES_NUEVOS_MAX}); se guardan para otros vídeos. Casi siempre []`,
+    ),
+    setsNuevos: lista(
+      objeto({
+        id: texto("Slug del set nuevo, que no esté en el catálogo: cocina-bar, sala-espera…"),
+        descripcion: texto("Qué sitio es y qué tiene, y dónde, en 2-3 frases: lo lee quien lo construye y quien escriba otros guiones"),
+        interior: { type: "boolean" },
+        luces: lista(unoDe(luces), "1-2 luces"),
+        sitios: lista(
+          objeto({ id: texto("Slug: detras-barra, puerta, sofa…"), descripcion: texto("Qué es ese sitio"), sentado: { type: "boolean", description: "Si quien esté ahí va sentado" } }),
+          `${SITIOS_MIN}-${SITIOS_MAX} sitios donde se pone la gente (las marcas del set)`,
+        ),
+      }),
+      `Sitios que la historia necesita y no están en el catálogo (0-${SETS_NUEVOS_MAX}); se construyen antes de rodar y se guardan para otros vídeos. Si uno del catálogo encaja, []`,
+    ),
+    sets: lista(texto("Id de un set del catálogo o de setsNuevos"), `1-${SETS_MAX} sets`),
     frases: lista(
       objeto({
         texto: texto(`Lo que dice el narrador (como mucho ${FRASE_MAX_PALABRAS} palabras)`),
-        set: unoDe(sets),
+        set: texto("Uno de los sets del guion"),
         luz: unoDe(luces),
         queSeVe: texto("Qué se ve, con actores del reparto, objetos y acciones del catálogo"),
       }),
@@ -67,6 +106,10 @@ export const catalogoEnTexto = (bib, musica) => {
   return `## Actores
 ${actores.actores.map((a) => linea(a.id, `${a.descripcion}. Vestuario por defecto: ${a.vestuarioPorDefecto}`)).join("\n")}
 
+## Para actores nuevos
+Cuerpos: ${Object.entries(actores.cuerpos).map(([id, c]) => `\`${id}\` (${c.genero})`).join(", ")}.
+Pelos: ${pelosDe(bib).map((id) => `\`${id}\` (${actores.pelos[id].genero}: ${actores.pelos[id].descripcion.toLowerCase()})`).join(", ")}. Barbas: ${barbasDe(bib).map((id) => `\`${id}\` (${actores.pelos[id].descripcion})`).join(", ")}.
+
 ## Vestuarios
 ${Object.entries(actores.vestuarios).map(([id, v]) => linea(id, v.descripcion)).join("\n")}
 
@@ -75,6 +118,9 @@ ${Object.entries(actores.accesorios).map(([id, a]) => linea(id, `${a.descripcion
 
 ## Sets
 ${Object.values(bib.sets).map((s) => linea(s.id, `${s.descripcion}. Luces: ${s.luces.join(", ")}. Sitios: ${marcas(s)}${s.mecanismos ? `. Se mueve: ${Object.entries(s.mecanismos).map(([n, m]) => `${n} (${m.estados.join("/")})`).join(", ")}` : ""}${s.pantallas ? `. Pantallas: ${Object.keys(s.pantallas).join(", ")}` : ""}`)).join("\n")}
+
+## Piezas para sets nuevos (y se pueden hacer más, sencillas)
+${bib.piezas.map((p) => linea(p.id.replace(/^propias\//, ""), p.descripcion)).join("\n")}
 
 ## Luces
 ${bib.luces.map((l) => linea(l.id, l.descripcion ?? l.id)).join("\n")}
@@ -101,6 +147,8 @@ Estructura:
 Tono: seco, serio, preciso, como si fuera ciencia. Nunca explica el chiste. Frases citables. Español neutro que se entienda igual en España y Latinoamérica; nada de modismos de un solo país. Etiquetas de voz de ElevenLabs (en inglés, minúsculas y entre corchetes, p. ej. [whispers], [sighs]): como mucho 4 en todo el vídeo y nunca más de una por frase; mejor ninguna que una de más.
 
 Cada frase tiene que poder rodarse con lo que hay: los actores, vestuarios, objetos, sets y acciones del catálogo de abajo. Escribe en queSeVe acciones físicas visibles (correr, caerse, olfatear, señalar, huir, mirar el móvil), no pensamientos, y nombra a los personajes por su id del reparto. Cada 2-3 frases, algo se mueve o cambia de plano. Cada frase pasa en uno de los sets del guion (1-${SETS_MAX}) con una de las luces de ese set. El reparto: 1-${REPARTO_MAX} personajes, el primero es el protagonista; «tú» lleva nombre null. Elige vestuario y colores que se distingan entre sí.
+
+Sets y personajes: usa los del catálogo cuando encajen. Si la historia necesita un sitio que no está (o el que encaja descansa), invéntalo en setsNuevos (como mucho ${SETS_NUEVOS_MAX}): antes de rodar se construye con las piezas del catálogo y piezas nuevas sencillas hechas por código (cajas, cilindros, texturas planas), así que mejor sitios que se reconocen por pocos muebles grandes (una cocina, un bar, una sala de espera, un vestuario, un aula, una parada de autobús) que sitios que dependen de detalles finos o de multitudes; nunca uno casi igual a otro del catálogo. Dale entre ${SITIOS_MIN} y ${SITIOS_MAX} sitios donde ponerse la gente, que son los que usarás en queSeVe. Si ningún actor encaja con un personaje (edad, físico, aspecto), créalo en actoresNuevos (como mucho ${ACTORES_NUEVOS_MAX}) con los cuerpos, pelos y barbas de abajo. Lo nuevo se guarda en el catálogo para otros vídeos; su id se usa como el de cualquier otro (en sets, en las frases y como actor del reparto).
 
 Prohibido: preguntas o llamadas al espectador («comenta», «sígueme», «¿y tú?»); menores; sexo; violencia gráfica; drogas y alcohol; burlas a colectivos; marcas reales; política. Humor blanco o pícaro: los pedos y el ridículo, sí.
 
@@ -136,7 +184,7 @@ export const prepararEncargo = async ({ registro, cola, tema, ahora = new Date()
 Lo que ya se ha contado (${contados.length}), para no repetir título, premisa ni chiste principal:
 ${contados.length ? JSON.stringify(contados, null, 1) : "(nada todavía)"}
 
-Sets que puedes usar: ${reglas.setsPermitidos.join(", ")}.${reglas.setsEnDescanso.length ? ` Descansan (salieron hace poco, no los uses): ${reglas.setsEnDescanso.join(", ")}.` : ""}
+Sets del catálogo que puedes usar: ${reglas.setsPermitidos.join(", ")}.${reglas.setsEnDescanso.length ? ` Descansan (salieron hace poco, no los uses ni inventes uno parecido): ${reglas.setsEnDescanso.join(", ")}.` : ""} Si la historia pide otro sitio, invéntalo en setsNuevos.
 ${reglas.protagonistaVetado ? `El protagonista no puede ser el actor ${reglas.protagonistaVetado} (lo ha sido en los dos últimos vídeos).\n` : ""}
 Escribe un guion nuevo del tema «${tema.nombre}», distinto de todo lo anterior.`;
 
@@ -199,7 +247,7 @@ export const prepararAlargado = async ({ guion, palabras, motivo }) => {
   const tema = temaDe(await leerTemas(), guion.tema);
   const famososMd = await fs.readFile(FAMOSOS, "utf8");
   const objetivo = Math.min(PALABRAS_MAX, Math.max(palabras ?? 0, PALABRAS_MIN + 5));
-  const usuario = `Este guion ya está escrito, pero se queda corto: ${motivo}. Alárgalo hasta unas ${objetivo} palabras contando el hook (sin pasar de ${PALABRAS_MAX}): añade frases al desarrollo (un paso, un tipo o una escena más, o un golpe seco) sin cambiar el hook, el remate (las dos últimas frases), el título ni el reparto. Devuelve el guion completo.
+  const usuario = `Este guion ya está escrito, pero se queda corto: ${motivo}. Alárgalo hasta unas ${objetivo} palabras contando el hook (sin pasar de ${PALABRAS_MAX}): añade frases al desarrollo (un paso, un tipo o una escena más, o un golpe seco) sin cambiar el hook, el remate (las dos últimas frases), el título ni el reparto, y con setsNuevos y actoresNuevos vacíos (lo que hacía falta ya está en el catálogo). Devuelve el guion completo.
 
 ${JSON.stringify(paraClaude(guion), null, 1)}`;
   return {
@@ -218,6 +266,7 @@ export const comprobarAlargado = async (guion, datos) => {
     temas: await leerTemas(),
     permiteFamoso: (guion.famosos ?? []).length > 0,
   });
+  if ((datos.setsNuevos ?? []).length || (datos.actoresNuevos ?? []).length) errores.push("al alargar no se crean sets ni actores: setsNuevos y actoresNuevos van vacíos");
   if (contarPalabras(nuevo) <= contarPalabras(guion)) errores.push(`no es más largo que antes (${contarPalabras(guion)} palabras)`);
   return errores.length ? { errores } : { guion: nuevo };
 };

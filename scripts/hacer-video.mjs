@@ -6,11 +6,13 @@
 //    distintos, con el prompt, el schema y las validaciones de scripts/guion.mjs, y se enseña un
 //    resumen de cada uno.
 // 2. Eliges uno y, si quieres, pides cambios: Claude Code lo reescribe y lo vuelves a ver.
-// 3. Se guarda en videos/<id>/, se genera la voz (ElevenLabs), Claude Code lo alarga si se queda
-//    corto y lo dirige, se renderiza con la GPU y se sube a la release "pendientes": el workflow lo
-//    publica en la siguiente franja libre. Copia en preparados/.
+// 3. Se guarda en videos/<id>/. Si el guion pide un set o actores nuevos, se crean (el set lo
+//    construye Claude Code con la skill set-nuevo) y se quedan en el catálogo para otros vídeos.
+// 4. Se genera la voz (ElevenLabs), Claude Code lo alarga si se queda corto y lo dirige, se
+//    renderiza con la GPU y se sube a la release "pendientes": el workflow lo publica en la
+//    siguiente franja libre. Copia en preparados/.
 //
-// Hace los commits y los push de videos/ y assets/. Si algo falla a medias, volver a ejecutarlo
+// Hace los commits y los push de videos/ y de lo que cree (actores, sets y sus piezas). Si algo falla a medias, volver a ejecutarlo
 // ofrece terminar ese vídeo. Los encargos que responde Claude Code quedan en salida/encargo/
 // (guiones) y salida/preparar/ (alargar y dirigir) mientras dura.
 import { spawnSync } from "node:child_process";
@@ -28,7 +30,8 @@ import { DURACION_MINIMA, PALABRAS_MIN, PALABRAS_POR_SEGUNDO, contarPalabras } f
 import { agruparAssets, assetsDe, leerNombreAsset, nombreAsset, releasePendientes, siguienteOrden } from "./lib/pendientes.mjs";
 import { elegirTemas, leerConfirmacion, leerEleccion, resumenGuion } from "./lib/propuestas.mjs";
 import { estaPublicado, leerRegistro, recientes, reglasVariedad } from "./lib/registro.mjs";
-import { DIR_ENCARGO, DIR_PREPARADOS, DIR_PREPARAR, RAIZ, VIDEO, dirVideo, esPrincipal, rutaGuion } from "./lib/rutas.mjs";
+import { DIR_ENCARGO, DIR_PREPARADOS, DIR_PREPARAR, DIR_REVISION, RAIZ, VIDEO, dirVideo, esPrincipal, rutaGuion } from "./lib/rutas.mjs";
+import { HERRAMIENTAS_SET, encargoSet, guardarActoresNuevos, problemasSetConstruido } from "./lib/nuevos.mjs";
 import { leerTemas, temaDe } from "./lib/temas.mjs";
 import { comprobarDireccion, encargoDireccion, normalizarDireccion } from "./direccion.mjs";
 import { comprobarAlargado, comprobarGuion, paraClaude, prepararAlargado, prepararEncargo } from "./guion.mjs";
@@ -41,6 +44,12 @@ const PROPUESTAS = 3;
 const INTENTOS_GUION = 3;
 /** Veces que se responde un encargo del vídeo (alargar, corregir, dirigir…) antes de rendirse. */
 const MAX_RESPUESTAS = 6;
+/** Veces que Claude Code intenta construir un set nuevo. */
+const INTENTOS_SET = 2;
+/** Lo que se commitea: los guiones y, cuando se crean, los actores o el set con sus piezas nuevas. */
+const RUTAS_VIDEO = ["videos"];
+const RUTAS_ACTORES = [...RUTAS_VIDEO, "assets/3d/actores/actores.json"];
+const RUTAS_SET = [...RUTAS_VIDEO, "assets/3d/sets", "assets/3d/piezas/piezas.json", "src/piezas.ts", "src/texturas.ts"];
 
 const rel = (ruta) => path.relative(RAIZ, ruta);
 const fallar = (mensaje) => {
@@ -67,9 +76,8 @@ const git = (...args) => {
   return r.stdout.trim();
 };
 
-/** Commitea lo que haya cambiado en videos/ y assets/ (solo eso) y sincroniza: pull --rebase y push. */
-const sincronizar = (mensaje) => {
-  const rutas = ["videos", "assets"];
+/** Commitea lo que haya cambiado en `rutas` (solo eso) y sincroniza: pull --rebase y push. */
+const sincronizar = (mensaje, rutas = RUTAS_VIDEO) => {
   git("add", "-A", "--", ...rutas);
   if (spawnSync("git", ["diff", "--cached", "--quiet", "--", ...rutas], { cwd: RAIZ }).status !== 0) {
     git("commit", "-q", "-m", mensaje, "--", ...rutas);
@@ -236,6 +244,62 @@ const elegirGuion = async (ctx) => {
   }
 };
 
+// --- Lo nuevo: actores y sets que pide el guion ---------------------------------------------------
+
+/** El error de `npm run tipos`, o null si pasa. */
+const errorDeTipos = () => {
+  const r = spawnSync("npm", ["run", "-s", "tipos"], { cwd: RAIZ, encoding: "utf8" });
+  return r.status === 0 ? null : `${r.stdout}${r.stderr}`.trim().split("\n").slice(-15).join("\n");
+};
+
+/** Lo que le falta a un set que pide el guion: guardado, con sus marcas y, si hay piezas nuevas, que compilen. */
+const problemasDelSet = async (s) => {
+  const problemas = problemasSetConstruido(s, await cargarBiblioteca());
+  const tipos = spawnSync("git", ["diff", "--quiet", "HEAD", "--", "src"], { cwd: RAIZ }).status !== 0 ? errorDeTipos() : null;
+  if (tipos) problemas.push(`npm run tipos falla:\n${tipos}`);
+  return problemas;
+};
+
+/** Claude Code construye un set que pide el guion (con la skill set-nuevo) y lo guarda en el catálogo. */
+const construirSet = async (guion, s, problemas) => {
+  console.log(`\nSet nuevo «${s.id}»: lo construye Claude Code (piezas, marcas y cámaras, mirando sus fotogramas). Tarda un rato…`);
+  // Lo que falta de un intento anterior (no hay nada si el set aún no existe: se empieza de cero).
+  if (problemas.length === 1 && problemas[0].includes("no está guardado")) problemas = [];
+  for (let intento = 1; intento <= INTENTOS_SET; intento++) {
+    const r = await claudeCode({ prompt: await encargoSet(guion, s, problemas), allowedTools: HERRAMIENTAS_SET, effort: "high", minutos: 60 });
+    problemas = await problemasDelSet(s);
+    if (!problemas.length) {
+      console.log(`  ${(r.result ?? "Hecho.").trim()}\n  Sus fotogramas: ${rel(path.join(DIR_REVISION, `set-${s.id}`))}/`);
+      return;
+    }
+    console.warn(`  no ha quedado bien:\n    - ${problemas.join("\n    - ")}`);
+  }
+  throw new Error(`Claude Code no ha conseguido construir el set ${s.id}`);
+};
+
+/**
+ * Crea lo nuevo que pide el guion (actores en actores.json y sets construidos) y lo quita del
+ * guion: desde ahí es parte del catálogo, para este vídeo y para los siguientes.
+ */
+const crearNuevos = async (guion) => {
+  if (guion.actoresNuevos?.length) {
+    const ids = await guardarActoresNuevos(guion, await cargarBiblioteca());
+    if (ids.length) console.log(`\nActores nuevos en el catálogo: ${ids.join(", ")}`);
+    delete guion.actoresNuevos;
+    await escribirJSON(rutaGuion(guion.id), guion);
+    sincronizar(`Actores nuevos para «${guion.titulo}»: ${ids.join(", ") || "ya estaban"}`, RUTAS_ACTORES);
+  }
+  while (guion.setsNuevos?.length) {
+    const s = guion.setsNuevos[0];
+    const problemas = await problemasDelSet(s);
+    if (problemas.length) await construirSet(guion, s, problemas);
+    guion.setsNuevos = guion.setsNuevos.slice(1);
+    if (!guion.setsNuevos.length) delete guion.setsNuevos;
+    await escribirJSON(rutaGuion(guion.id), guion);
+    sincronizar(`Set nuevo: ${s.id} (para «${guion.titulo}»)`, RUTAS_SET);
+  }
+};
+
 // --- El vídeo: alargar, dirigir, render y subida -------------------------------------------------
 
 /** Huella del texto de un guion: si cambia (p. ej. se alarga), un encargo hecho antes ya no vale. */
@@ -389,6 +453,7 @@ const producir = async (gh, v) => {
 
 /** Del guion (ya en videos/<id>/) al vídeo subido a "pendientes". */
 const hacerVideo = async (gh, guion) => {
+  await crearNuevos(guion);
   const remoto = await estadoRelease(gh, { crear: true });
   const v = { orden: siguienteOrden(remoto.assets), video: guion.id, titulo: guion.titulo };
   console.log(`\n«${guion.titulo}»`);
@@ -444,6 +509,7 @@ const principal = async () => {
       console.log("Nada que hacer.");
       return;
     }
+    for (const campo of ["actoresNuevos", "setsNuevos"]) if (!guion[campo]?.length) delete guion[campo];
     guion.queued = new Date().toISOString();
     await escribirJSON(rutaGuion(guion.id), guion);
     await fs.rm(DIR_ENCARGO, { recursive: true, force: true });
@@ -451,7 +517,8 @@ const principal = async () => {
     sincronizar(`Guion: «${guion.titulo}» (${guion.tema})`);
     await hacerVideo(gh, guion);
   } catch (e) {
-    // Lo hecho hasta aquí no se pierde: lo subido sigue en GitHub y el guion y la dirección se commitean.
+    // Lo hecho hasta aquí no se pierde: lo subido sigue en GitHub y el guion y la dirección se
+    // commitean. Un set a medias no: se queda en local y se termina al volver a ejecutarlo.
     try {
       sincronizar("Vídeo hecho en local (a medias)");
     } catch {}

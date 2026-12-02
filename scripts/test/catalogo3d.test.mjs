@@ -47,3 +47,12 @@ test("cada objeto del catálogo se sabe construir", async () => {
   const codigo = await fs.readFile(path.join(RAIZ, "src/accesorios.ts"), "utf8");
   for (const o of objetos) assert.ok(codigo.includes(`case "${o.id}"`), `${o.id}: sin código en src/accesorios.ts`);
 });
+
+test("cada pelo dice a qué cuerpo se ajusta y los actores llevan el de su género", async () => {
+  const { actores } = await cargarBiblioteca();
+  for (const [id, p] of Object.entries(actores.pelos)) assert.ok(["hombre", "mujer"].includes(p.genero), `${id}: genero`);
+  for (const a of actores.actores) {
+    assert.equal(a.genero, actores.cuerpos[a.cuerpo].genero, `${a.id}: genero del cuerpo`);
+    for (const k of ["pelo", "barba"]) if (a[k]) assert.equal(actores.pelos[a[k]].genero, a.genero, `${a.id}: ${k}`);
+  }
+});
