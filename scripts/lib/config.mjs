@@ -28,13 +28,6 @@ export const configElevenLabs = () => ({
   modelo: modeloVoz(),
 });
 
-export const configPartes = () => {
-  const min = entero("PARTES_MIN", 2, 1, 20);
-  const max = entero("PARTES_MAX", 6, 1, 20);
-  if (min > max) throw new Error(`PARTES_MIN (${min}) no puede ser mayor que PARTES_MAX (${max})`);
-  return { min, max };
-};
-
 /**
  * Qué hace el workflow en una franja sin vídeos preparados en local (scripts/publicar.mjs):
  * "renderizar" lo genera en Actions como antes (dirección con la API) y avisa por Telegram;

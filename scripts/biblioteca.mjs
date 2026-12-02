@@ -10,6 +10,13 @@
 //        una pieza o un objeto de un kit CC0, comprimido
 //   node scripts/biblioteca.mjs comprobar
 //        lo mismo que el test: cada archivo con su entrada CC0/propio y tamaños máximos
+//   node scripts/biblioteca.mjs set nuevo <id> --descripcion <texto> [--luces a,b]
+//        esqueleto de un set en borrador: assets/3d/sets/<id>.json (sin entrada en sets.json)
+//   node scripts/biblioteca.mjs set revisar <id>
+//        lo comprueba y renderiza su pase de revisión (cada cámara, cenital y cada luz) en
+//        salida/revision/set-<id>/, para mirarlo antes de guardarlo
+//   node scripts/biblioteca.mjs set guardar <id>
+//        lo añade a sets.json (los guiones ya pueden usarlo); exige haberlo revisado tal cual
 //
 // Las descargas originales viven fuera del repo, en ~/tts-tv-3d-fuentes/ (ver README).
 import fs from "node:fs/promises";
@@ -18,8 +25,11 @@ import path from "node:path";
 import { escribirJSON, leerJSON } from "./lib/archivos.mjs";
 import { prune } from "@gltf-transform/functions";
 import { calcularZonas, comprimir, escribirGlb, leerGltf, reducirTexturas } from "./lib/gltf.mjs";
-import { CATALOGO_3D, DIR_3D, esPrincipal } from "./lib/rutas.mjs";
-import { comprobarCatalogo } from "./lib/catalogo3d.mjs";
+import { CATALOGO_3D, DIR_3D, DIR_REVISION, RAIZ, esPrincipal } from "./lib/rutas.mjs";
+import { cargarBiblioteca, comprobarCatalogo } from "./lib/catalogo3d.mjs";
+import { construirProps } from "./lib/props.mjs";
+import { INDICE_SETS, comprobarSet, huellaSet, leerCodigoPiezas, paseDeRevision, rutaSet } from "./lib/sets.mjs";
+import { tiemposSimulados } from "./lib/tiempos.mjs";
 
 const FUENTES = path.join(os.homedir(), "tts-tv-3d-fuentes");
 
@@ -210,18 +220,131 @@ const importar = async (archivo, destino) => {
   console.log(`${rel}: ${kb(tam)}`);
 };
 
+// --- Sets -------------------------------------------------------------------------------------
+
+const fallar = (mensaje) => {
+  console.error(mensaje);
+  process.exit(1);
+};
+const dirRevisionSet = (id) => path.join(DIR_REVISION, `set-${id}`);
+const leerIndiceSets = () => leerJSON(INDICE_SETS, []);
+
+const leerSetBorrador = async (id) => {
+  if (!id) fallar("Falta el id del set.");
+  let texto;
+  try {
+    texto = await fs.readFile(rutaSet(id), "utf8");
+  } catch {
+    fallar(`No existe ${path.relative(RAIZ, rutaSet(id))}: empieza con \`node scripts/biblioteca.mjs set nuevo ${id} --descripcion "…"\`.`);
+  }
+  try {
+    return { texto, set: JSON.parse(texto) };
+  } catch (e) {
+    fallar(`${path.relative(RAIZ, rutaSet(id))} no es un JSON válido: ${e.message}`);
+  }
+};
+
+const problemasDe = async (set, bib) => {
+  const problemas = await comprobarSet(set, bib, await leerCodigoPiezas());
+  if (problemas.length) console.log(`El set tiene ${problemas.length} problemas:\n  - ${problemas.join("\n  - ")}`);
+  return problemas;
+};
+
+const setNuevo = async (id) => {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? "")) fallar("Uso: node scripts/biblioteca.mjs set nuevo <id> --descripcion <texto> [--luces a,b] (id: minúsculas, números y guiones)");
+  if ((await leerIndiceSets()).some((s) => s.id === id)) fallar(`El set ${id} ya está en sets.json.`);
+  try {
+    await fs.access(rutaSet(id));
+    fallar(`Ya hay un borrador: ${path.relative(RAIZ, rutaSet(id))}.`);
+  } catch {}
+  const descripcion = opcion("descripcion");
+  if (!descripcion?.trim()) fallar("Falta --descripcion: qué es el set y qué tiene (la lee Claude al escribir guiones).");
+  const luces = (opcion("luces") ?? "interior-calido").split(",").map((l) => l.trim()).filter(Boolean);
+  const set = {
+    id,
+    descripcion: descripcion.trim(),
+    luces,
+    interior: true,
+    piezas: [{ pieza: "propias/habitacion", pos: [0, 0, 0], color: "#d8d2c4", params: { ancho: 5, fondo: 4, alto: 2.7, suelo: "baldosas" } }],
+    marcas: {
+      centro: { pos: [0, 0, 0], mira: [0, 0, 1] },
+      izquierda: { pos: [-1.2, 0, -0.6], mira: [1, 0, 0.6] },
+      derecha: { pos: [1.2, 0, -0.6], mira: [-1, 0, 0.6] },
+    },
+    camaras: { general: { pos: [0, 1.6, 3.4], mira: [0, 1.1, 0], fov: 50 } },
+    lamparas: [{ pos: [0, 2.62, 0] }],
+    paseantes: null,
+  };
+  await escribirJSON(rutaSet(id), set);
+  console.log(`Borrador: ${path.relative(RAIZ, rutaSet(id))}. Coloca piezas (assets/3d/piezas/piezas.json), marcas y cámaras y revísalo con \`node scripts/biblioteca.mjs set revisar ${id}\`.`);
+};
+
+const setRevisar = async (id) => {
+  const { texto, set } = await leerSetBorrador(id);
+  const bib = await cargarBiblioteca();
+  if ((await problemasDe(set, bib)).length) {
+    process.exitCode = 1;
+    return;
+  }
+  bib.sets[id] = set;
+  const { guion, direccion, tomas, reparto } = paseDeRevision(set, bib);
+  const tiempos = tiemposSimulados(guion);
+  const datos = await construirProps({ guion, direccion, tiempos, bib });
+  // Mitad de cada toma (el plano ya asentado).
+  const frames = tiempos.lines.map((l) => Math.round(((l.start + l.end) / 2) * tiempos.fps));
+  const dir = dirRevisionSet(id);
+  await fs.rm(dir, { recursive: true, force: true });
+  console.log(`Renderizando ${frames.length} tomas de ${id}…`);
+  // Import tardío: Remotion solo hace falta aquí.
+  const { renderizarFotogramas } = await import("./render.mjs");
+  const salidas = await renderizarFotogramas({ inputProps: { datos }, frames, dir, escala: 0.5 });
+  const nombres = [];
+  for (const [i, f] of salidas.entries()) {
+    const nombre = `${String(i + 1).padStart(2, "0")}-${tomas[i].nombre}.jpg`;
+    await fs.rename(f, path.join(dir, nombre));
+    nombres.push(nombre);
+  }
+  await escribirJSON(path.join(dir, "revisado.json"), { huella: huellaSet(texto), tomas: nombres, gente: reparto.map((r) => `${r.id} en ${r.marca}`) });
+  console.log(`Sin problemas en las comprobaciones. Mira las tomas (${path.relative(RAIZ, dir)}/):`);
+  for (const n of nombres) console.log(`  - ${n}`);
+  console.log(`Gente de pie en: ${reparto.map((r) => r.marca).join(", ")}.`);
+  console.log(`Si se ve bien: node scripts/biblioteca.mjs set guardar ${id}. Si no, corrige el JSON y repite.`);
+};
+
+const setGuardar = async (id) => {
+  const { texto, set } = await leerSetBorrador(id);
+  const bib = await cargarBiblioteca();
+  if ((await problemasDe(set, bib)).length) fallar("Corrígelos y vuelve a revisarlo.");
+  const revisado = await leerJSON(path.join(dirRevisionSet(id), "revisado.json"), null);
+  if (revisado?.huella !== huellaSet(texto)) fallar(`El set ha cambiado desde la última revisión (o no se ha revisado): \`node scripts/biblioteca.mjs set revisar ${id}\` y mira las tomas.`);
+  const indice = await leerIndiceSets();
+  const entrada = { id, descripcion: set.descripcion, luces: set.luces };
+  const i = indice.findIndex((s) => s.id === id);
+  if (i >= 0) indice[i] = entrada;
+  else indice.push(entrada);
+  await fs.writeFile(INDICE_SETS, `[\n${indice.map((s) => `  ${JSON.stringify(s).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/^\{/, "{ ").replace(/\}$/, " }")}`).join(",\n")}\n]\n`);
+  console.log(`${id} está en sets.json: los guiones ya pueden usarlo. Falta subirlo: commit de assets/ y push.`);
+};
+
+const ordenSet = async (sub, id) => {
+  const subordenes = { nuevo: setNuevo, revisar: setRevisar, guardar: setGuardar };
+  if (!subordenes[sub]) fallar("Uso: node scripts/biblioteca.mjs set nuevo|revisar|guardar <id>");
+  await subordenes[sub](id);
+};
+
 if (esPrincipal(import.meta)) {
   const [orden, a, b] = process.argv.slice(2);
   if (orden === "cuerpo") await cuerpo(path.resolve(a), b);
   else if (orden === "pelo") await pelo(path.resolve(a), b);
   else if (orden === "animaciones") await animaciones();
   else if (orden === "importar") await importar(path.resolve(a), b);
+  else if (orden === "set") await ordenSet(a, b);
   else if (orden === "comprobar") {
     const problemas = await comprobarCatalogo();
     console.log(problemas.length ? problemas.join("\n") : "Biblioteca en orden.");
     if (problemas.length) process.exitCode = 1;
   } else {
-    console.error("Uso: node scripts/biblioteca.mjs cuerpo|pelo|animaciones|importar|comprobar …");
+    console.error("Uso: node scripts/biblioteca.mjs cuerpo|pelo|animaciones|importar|set|comprobar …");
     process.exitCode = 1;
   }
 }

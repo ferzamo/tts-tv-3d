@@ -32,15 +32,15 @@ const escapar = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 /** Texto en monoespaciada: en el móvil se copia entero con un toque. */
 export const copiable = (t) => `<code>${escapar(t.trim())}</code>`;
 
-/** Cabecera del mensaje: qué vídeo es (y qué parte, si tuviera partes). */
-export const cabecera = ({ titulo, parte, total }) => `🎬 <b>${escapar(titulo)}</b>${parte ? ` · parte ${parte} de ${total}` : ""}`;
+/** Cabecera del mensaje: qué vídeo es. */
+export const cabecera = ({ titulo }) => `🎬 <b>${escapar(titulo)}</b>`;
 
 /**
  * Texto del vídeo: la cabecera y la descripción para TikTok en monoespaciada, que en el móvil
  * se copia entera con un toque. null si no cabe en el pie del vídeo (va en un mensaje aparte).
  */
-export const pieVideo = ({ titulo, parte, total, descripcion }) => {
-  const texto = `${cabecera({ titulo, parte, total })}\n\n${copiable(descripcion)}`;
+export const pieVideo = ({ titulo, descripcion }) => {
+  const texto = `${cabecera({ titulo })}\n\n${copiable(descripcion)}`;
   return texto.replace(/<[^>]+>/g, "").length <= MAX_PIE ? texto : null;
 };
 

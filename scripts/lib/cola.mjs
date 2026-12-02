@@ -1,27 +1,28 @@
-// Cola de historias hechas en local (scripts/cola.mjs): las escribe y las dibuja Claude Code, sin
-// pagar la API, y esperan su turno en historias/<id>/ con `queued` (el instante en que se
-// encolaron) y sin entrada en el registro. Cuando el vídeo diario tiene que empezar una historia,
-// coge la primera de la cola y la añade al registro; solo si la cola está vacía la inventa con la API.
+// Cola de guiones (scripts/cola.mjs): esperan su turno en videos/<id>/guion.json con `queued` (el
+// instante en que se encolaron) y sin publicar. Sale primero el más antiguo. Un guion con
+// `status: "cancelled"` sale de la cola sin borrarse.
 import fs from "node:fs/promises";
-import path from "node:path";
-import { leerJSON } from "./archivos.mjs";
-import { DIR_HISTORIAS } from "./rutas.mjs";
+import { existe, leerJSON } from "./archivos.mjs";
+import { DIR_VIDEOS, rutaGuion } from "./rutas.mjs";
 
-/** Las historias de la cola, de la primera en salir a la última: las encoladas que aún no están en el registro. */
-export const ordenarCola = (historias, registro) => {
-  const empezadas = new Set(registro.stories.map((s) => s.id));
-  return historias
-    .filter((h) => h?.queued && !empezadas.has(h.id))
+/** Todos los guiones de videos/ (los de la cola, los publicados y los cancelados). */
+export const leerGuiones = async () => {
+  if (!(await existe(DIR_VIDEOS))) return [];
+  const guiones = [];
+  for (const d of await fs.readdir(DIR_VIDEOS, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    const g = await leerJSON(rutaGuion(d.name), null);
+    if (g?.id === d.name) guiones.push(g);
+  }
+  return guiones;
+};
+
+/** Los de la cola, del primero en salir al último: encolados, sin publicar y sin cancelar. */
+export const ordenarCola = (guiones, registro) => {
+  const publicados = new Set(registro.videos.filter((v) => v.published).map((v) => v.id));
+  return guiones
+    .filter((g) => g?.queued && g.status !== "cancelled" && !publicados.has(g.id))
     .sort((a, b) => a.queued.localeCompare(b.queued) || a.id.localeCompare(b.id));
 };
 
-/** Lee la cola de historias/. */
-export const historiasEnCola = async (registro) => {
-  const historias = [];
-  for (const d of await fs.readdir(DIR_HISTORIAS, { withFileTypes: true })) {
-    if (!d.isDirectory()) continue;
-    const h = await leerJSON(path.join(DIR_HISTORIAS, d.name, "historia.json"), null);
-    if (h?.id === d.name) historias.push(h);
-  }
-  return ordenarCola(historias, registro);
-};
+export const guionesEnCola = async (registro) => ordenarCola(await leerGuiones(), registro);

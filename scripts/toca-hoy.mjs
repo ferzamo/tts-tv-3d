@@ -1,5 +1,5 @@
 // ¿Toca generar un vídeo ahora? Lo ejecuta el primer job del workflow cada vez que GitHub
-// lo despierta (cron cada 5 minutos), con un checkout mínimo (scripts/ e historias/registro.json),
+// lo despierta (cron cada 5 minutos), con un checkout mínimo (scripts/ y videos/registro.json),
 // sin npm ci.
 //
 // Cada día hay una franja por hora de HORAS_GENERACION (en ZONA_HORARIA). Toca si ahora es la
@@ -12,17 +12,14 @@ import { fileURLToPath } from "node:url";
 import { configHorario } from "./lib/config.mjs";
 import { VENTANA_HORAS, franjaATexto, franjaDe } from "./lib/dia.mjs";
 
-const REGISTRO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "historias", "registro.json");
+const REGISTRO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "videos", "registro.json");
 
 /**
- * ¿Tiene ya vídeo esa franja? Las partes publicadas guardan su franja en `date` + `hora`.
- * Las de antes de las franjas no tienen `hora` y cuentan como la primera franja de su día;
- * las lanzadas a mano fuera de toda franja llevan `hora: null` y no ocupan ninguna.
+ * ¿Tiene ya vídeo esa franja? Cada vídeo publicado guarda su franja en `published.date` + `hora`;
+ * los lanzados a mano fuera de toda franja llevan `hora: null` y no ocupan ninguna.
  */
-export const franjaHecha = (registro, franja, horas) =>
-  registro.stories.some((s) =>
-    s.published.some((p) => p.date === franja.dia && (p.hora === undefined ? horas[0] : p.hora) === franja.hora),
-  );
+export const franjaHecha = (registro, franja) =>
+  (registro.videos ?? []).some((v) => v.published?.date === franja.dia && v.published?.hora === franja.hora);
 
 export const decidir = ({ ahora, horas, zona, registro, evento, modo }) => {
   const franja = franjaDe(ahora, horas, zona);
@@ -34,7 +31,7 @@ export const decidir = ({ ahora, horas, zona, registro, evento, modo }) => {
     return { toca: false, franja, motivo: `fuera de las franjas (${lista} en ${zona}, con hasta ${VENTANA_HORAS} horas para reintentar)` };
   }
   const nombre = `${franja.hora}:00 del ${franja.dia}`;
-  return franjaHecha(registro, franja, horas)
+  return franjaHecha(registro, franja)
     ? { toca: false, franja, motivo: `el vídeo de las ${nombre} ya está hecho` }
     : { toca: true, franja, motivo: `toca el vídeo de las ${nombre}` };
 };
@@ -42,7 +39,7 @@ export const decidir = ({ ahora, horas, zona, registro, evento, modo }) => {
 const principal = path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url);
 if (principal) {
   const { horas, zona } = configHorario();
-  let registro = { stories: [] };
+  let registro = { videos: [] };
   try {
     registro = JSON.parse(await fs.readFile(REGISTRO, "utf8"));
   } catch (e) {

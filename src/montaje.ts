@@ -28,7 +28,9 @@ const contar = (texto: string) => texto.split(/\s+/).filter((w) => /[\p{L}\p{N}]
 
 /** Coloca a los del reparto en las marcas del set, por orden, si no hay nada mejor. */
 const repartoEnMarcas = (datos: DatosVideo, set: SetDatos): ActorEnPlano[] => {
-  const marcas = Object.keys(set.marcas);
+  // Primero las de pie libres; nunca las que son solo para mirar.
+  const entradas = Object.entries(set.marcas).filter(([, m]) => !m.soloMirar);
+  const marcas = [...entradas.filter(([, m]) => !m.necesita), ...entradas.filter(([, m]) => m.necesita)].map(([id]) => id);
   return Object.keys(datos.reparto)
     .slice(0, marcas.length)
     .map((id, i) => ({ id, marca: marcas[i], animacion: "quieto", destino: null, miraA: null, objeto: null }));

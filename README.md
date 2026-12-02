@@ -21,9 +21,20 @@
     de una frase anterior, p. ej. en la cámara de seguridad), efecto `camara-seguridad`,
     pantallas con imagen en directo de otra cámara y marcas con `postura: sentado`.
   - Grano solo en la cámara de seguridad y bitrate limitado para que el mp4 quepa en Telegram.
-- **Pendiente**: adaptar a vídeos sueltos `cola`, `registro`, `pendientes`, `publicar`,
-  `toca-hoy`, `marcar-publicada`, `resumen`, `preparar`, `diario` y el workflow (el cron está
-  desactivado); `scripts/guion.mjs` (encargo a Claude); skills; composición `Galeria`.
+- **Cadena de vídeos sueltos (fases 1, 4, 5, 6 y 7 en código)**: `cola`, `registro` (con las reglas
+  de variedad de la sección 14), `pendientes`, `publicar`, `toca-hoy`, `marcar-publicada`,
+  `resumen`, `scripts/guion.mjs` (encargo de guion y de alargar), `scripts/direccion.mjs`,
+  `preparar.mjs` / `preparar-todo.sh`, `diario.mjs` (respaldo con la API) y el workflow (timeout
+  de 120 min y `CALIDAD_RENDER=rapida`). Skills `guion-para-la-cola`, `preparar-videos` y
+  `set-nuevo`. Sets: `biblioteca.mjs set nuevo|revisar|guardar`; `revisar` comprueba el set y
+  renderiza en unos 20 s su pase de revisión (cada cámara, cenital y cada luz). Marcas
+  `soloMirar` para puntos a los que se mira (el monitor) y donde nadie se pone.
+- **Pendiente**:
+  - Secrets y variables en GitHub (`npm run github:sync`) y chat de Telegram. Después, volver a
+    poner el cron en `diario.yml` y probar una publicación de punta a punta.
+  - Más sets: con solo 2, la regla de descanso deja casi siempre los mismos (skill `set-nuevo`).
+  - Script de la composición `Galeria`.
+  - Investigar por qué el último render tardó 13,6 min (antes, 4,4).
 
 ## 0. Resumen
 
@@ -394,6 +405,8 @@ fondos SVG.
 }
 ```
 
+- **Marcas**: `postura: "sentado"` y `necesita` para las de sentarse; `soloMirar: true` para un punto
+  al que se mira (`miraA`, como el monitor del cuarto de seguridad) y donde nadie se pone.
 - **Piezas** (`assets/3d/piezas/`) de kits CC0: **Kenney** (ciudad, carreteras, muebles, coches),
   packs de **Quaternius** (incluidos los medievales), modelos y texturas de **Poly Haven**, y piezas
   **propias** hechas con primitivas (el autobús de la referencia son cajas). Catálogo `piezas.json`

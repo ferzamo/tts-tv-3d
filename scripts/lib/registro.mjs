@@ -1,162 +1,102 @@
+// videos/registro.json: los vídeos publicados, con su franja, y los avisos ya mandados. Lo escribe
+// solo el workflow (marcar-publicada.mjs), así nunca choca con un push hecho en local.
+//
+// También las reglas de variedad (README, sección 14), que se aplican al escribir cada guion
+// mirando «lo reciente»: lo publicado y, detrás, lo que espera (preparado o en la cola).
 import { escribirJSON, leerJSON } from "./archivos.mjs";
 import { REGISTRO } from "./rutas.mjs";
-import { idTema } from "./temas.mjs";
 
-export const leerRegistro = () => leerJSON(REGISTRO, { stories: [] });
+export const leerRegistro = async () => {
+  const r = await leerJSON(REGISTRO, { videos: [], avisos: {} });
+  return { videos: r.videos ?? [], avisos: r.avisos ?? {} };
+};
 export const guardarRegistro = (registro) => escribirJSON(REGISTRO, registro);
 
-/** La entrada del registro de una historia (historia.json), con el estado que se le dé. */
-export const entradaRegistro = (historia, status = "in-progress") => ({
-  id: historia.id,
-  theme: idTema(historia),
-  title: historia.title,
-  synopsis: historia.synopsis,
-  tropes: historia.tropes,
-  characters: historia.characters.map((c) => c.name),
-  setting: historia.setting,
-  narrator: historia.narrator?.voiceId ?? null,
-  // Para la rotación: estos fondos descansan durante las próximas historias.
-  backgrounds: historia.backgrounds,
-  parts: historia.parts.length,
-  created: historia.created,
-  status,
-  published: [],
+/** El protagonista de un guion: el actor del primero del reparto. */
+export const protagonistaDe = (guion) => guion.reparto?.[0]?.actor ?? null;
+
+/** La entrada del registro de un guion (sin publicar todavía). */
+export const entradaRegistro = (guion) => ({
+  id: guion.id,
+  tema: guion.tema,
+  titulo: guion.titulo,
+  premisa: guion.premisa,
+  famosos: (guion.famosos ?? []).map((f) => f.nombre),
+  sets: guion.sets ?? [],
+  protagonista: protagonistaDe(guion),
+  created: guion.created ?? guion.id.slice(0, 10),
+  published: null,
 });
 
-/**
- * El registro con las historias de la cola (scripts/lib/cola.mjs) detrás, con status "queued",
- * en el orden en que se publicarán. Es lo que hay que mirar al preparar otra historia para no
- * repetir títulos, nombres, temas, narradores ni fondos de las que ya esperan su turno.
- */
-export const conCola = (registro, cola) => ({
-  ...registro,
-  stories: [...registro.stories, ...cola.map((h) => entradaRegistro(h, "queued"))],
-});
+/** Instante (ms) de una publicación: `at` si lo tiene; si no, el día y la hora de su franja. */
+export const momentoPublicacion = (p) => (p.at ? Date.parse(p.at) : Date.parse(`${p.date}T00:00:00Z`) + (p.hora ?? 0) * 3600_000);
 
-/** Como mucho, estas historias a la vez: los vídeos se van turnando entre ellas. */
-export const HISTORIAS_SIMULTANEAS = 3;
+/** Los vídeos publicados, del más antiguo al más nuevo. */
+export const publicados = (registro) =>
+  registro.videos.filter((v) => v.published).sort((a, b) => momentoPublicacion(a.published) - momentoPublicacion(b.published));
+
+export const estaPublicado = (registro, id) => registro.videos.some((v) => v.id === id && v.published);
 
 /**
- * Historias que cuentan para no repetirse: todas menos las canceladas (status "cancelled",
- * p. ej. las de un tema que se retiró), que se olvidan para siempre.
+ * Lo más reciente, de lo más antiguo a lo más nuevo: lo publicado y detrás lo que espera turno
+ * (los guiones de la cola, preparados o no, en el orden en que saldrán).
  */
-export const historiasVigentes = (registro) => registro.stories.filter((s) => s.status !== "cancelled");
+export const recientes = (registro, cola) => [...publicados(registro), ...cola.filter((g) => !estaPublicado(registro, g.id)).map(entradaRegistro)];
 
-/** Historias en curso (status "in-progress"), en el orden en que se crearon. */
-export const historiasEnCurso = (registro) => registro.stories.filter((s) => s.status === "in-progress");
+/** Un set usado descansa durante los 4 vídeos siguientes. */
+export const DESCANSO_SETS = 4;
+/** Famosos: como mucho 3 en los 12 últimos y nunca en dos vídeos seguidos. */
+export const VENTANA_FAMOSOS = 12;
+export const MAX_FAMOSOS = 3;
+/** Título y premisa no se pueden parecer a los de los 200 últimos. */
+export const VENTANA_REPETIDOS = 200;
 
-/** Primera parte que aún no se ha publicado. */
-export const siguienteParte = (entrada) => {
-  const hechas = new Set(entrada.published.map((p) => p.part));
-  for (let n = 1; n <= entrada.parts; n++) if (!hechas.has(n)) return n;
-  return null;
-};
+const conFamoso = (v) => (v.famosos?.length ?? 0) > 0;
 
 /**
- * Instante (ms) de una publicación, para ordenarlas: `at` si lo tiene; si no (publicaciones
- * antiguas), el día y la hora de su franja.
+ * Reglas para el siguiente guion, sobre `lista` (recientes) y los sets del catálogo:
+ *   temaAnterior        el tema del último (el siguiente no puede repetirlo)
+ *   setsPermitidos      los que no descansan; si descansan todos, los que llevan más sin usarse
+ *   setsEnDescanso      los demás
+ *   protagonistaVetado  el actor que ha sido protagonista de los dos últimos (no puede ser el tercero)
+ *   famosoPermitido     si las reglas de famosos lo dejan (además, el tema tiene que admitirlos)
  */
-export const momentoPublicacion = (p) =>
-  p.at ? Date.parse(p.at) : Date.parse(`${p.date}T00:00:00Z`) + (p.hora ?? 0) * 3600_000;
-
-/** Cuándo se publicó por última vez una parte de la historia (-Infinity si nunca). */
-export const ultimaPublicacion = (entrada) => Math.max(-Infinity, ...entrada.published.map(momentoPublicacion));
-
-/** La historia del último vídeo publicado, de entre todas. */
-export const ultimaPublicada = (registro) => {
-  let res = null;
-  for (const s of registro.stories) if (s.published.length && (!res || ultimaPublicacion(s) > ultimaPublicacion(res))) res = s;
-  return res;
-};
-
-/**
- * Qué toca en el próximo vídeo. Los vídeos se turnan entre las historias en curso (como mucho
- * `max` a la vez) y dos seguidos nunca son de la misma historia:
- *   1. una historia creada que aún no ha publicado nada (p. ej. falló el render): se reintenta;
- *   2. si hay menos de `max` en curso, se empieza una nueva;
- *   3. si no, la que lleva más tiempo sin publicar, sin repetir la del último vídeo.
- * Devuelve { entrada } para seguir una historia o { nueva: true } para empezar otra.
- */
-export const planificar = (registro, max = HISTORIAS_SIMULTANEAS) => {
-  const activas = historiasEnCurso(registro).filter((s) => siguienteParte(s));
-  const sinEmpezar = activas.find((s) => !s.published.length);
-  if (sinEmpezar) return { entrada: sinEmpezar, motivo: "creada y aún sin publicar" };
-  if (activas.length < max) return { nueva: true, motivo: `${activas.length} de ${max} historias en curso` };
-  const ultima = ultimaPublicada(registro)?.id;
-  const candidatas = activas.filter((s) => s.id !== ultima);
-  const lista = (candidatas.length ? candidatas : activas).sort((a, b) => ultimaPublicacion(a) - ultimaPublicacion(b));
-  return { entrada: lista[0], motivo: "le toca el turno" };
-};
-
-/** Marca como terminadas las historias en curso a las que no les quedan partes. Devuelve si cambió algo. */
-export const cerrarTerminadas = (registro) => {
-  let cambio = false;
-  for (const s of historiasEnCurso(registro)) {
-    if (!siguienteParte(s)) {
-      s.status = "finished";
-      cambio = true;
-    }
+export const reglasVariedad = (lista, setsCatalogo) => {
+  const ultimo = lista.at(-1);
+  const descansan = new Set(lista.slice(-DESCANSO_SETS).flatMap((v) => v.sets ?? []));
+  let permitidos = setsCatalogo.filter((s) => !descansan.has(s));
+  if (!permitidos.length && setsCatalogo.length) {
+    const ultimoUso = (s) => lista.findLastIndex((v) => v.sets?.includes(s));
+    const masAntiguo = Math.min(...setsCatalogo.map(ultimoUso));
+    permitidos = setsCatalogo.filter((s) => ultimoUso(s) === masAntiguo);
   }
-  return cambio;
-};
-
-/** Instante desde el que se simulan publicaciones futuras: después de ahora y de todo lo publicado. */
-const despuesDeTodo = (registro, ahora) =>
-  Math.max(ahora, ...registro.stories.map(ultimaPublicacion).filter(Number.isFinite));
-
-/** Apunta en `entrada` una publicación simulada (no es de verdad: no tiene franja). */
-const simularPublicacion = (entrada, parte, instante) =>
-  entrada.published.push({ part: parte, date: null, hora: null, at: new Date(instante).toISOString(), simulada: true });
-
-/**
- * El registro como quedará cuando se publiquen los vídeos ya preparados (`pendientes`, en el orden
- * en que se publicarán: [{ historia, parte }]): cada uno cuenta como publicado, después de todo lo
- * publicado de verdad. Las historias que empezaron con un vídeo preparado aún no están en el
- * registro (entran al publicar su primera parte): `historias` (Map id → historia.json) da sus datos.
- * No toca `registro`.
- */
-export const conPendientes = (registro, pendientes, historias, ahora = Date.now()) => {
-  const r = structuredClone(registro);
-  let t = despuesDeTodo(r, ahora);
-  for (const p of pendientes) {
-    let e = r.stories.find((s) => s.id === p.historia);
-    if (!e) {
-      const h = historias.get(p.historia);
-      if (!h) throw new Error(`Hay un vídeo preparado de "${p.historia}" y no encuentro su historia.json`);
-      e = entradaRegistro(h);
-      r.stories.push(e);
-    }
-    if (!e.published.some((x) => x.part === p.parte)) simularPublicacion(e, p.parte, (t += 60_000));
-  }
-  cerrarTerminadas(r);
-  return r;
+  const [a, b] = lista.slice(-2);
+  return {
+    temaAnterior: ultimo?.tema ?? null,
+    setsPermitidos: permitidos,
+    setsEnDescanso: setsCatalogo.filter((s) => !permitidos.includes(s)),
+    protagonistaVetado: a && b && a.protagonista && a.protagonista === b.protagonista ? a.protagonista : null,
+    famosoPermitido: !(ultimo && conFamoso(ultimo)) && lista.slice(-VENTANA_FAMOSOS).filter(conFamoso).length < MAX_FAMOSOS,
+  };
 };
 
 /**
- * Los próximos `n` vídeos, con las mismas reglas que el vídeo diario (planificar): sobre
- * `registro` (ya con los pendientes, conPendientes) va simulando cada publicación. Las historias
- * nuevas salen de `cola` (historias completas, en el orden de la cola); si hace falta una y la
- * cola está vacía, para ahí: en local no se inventan con la API.
- * Devuelve { videos: [{ historia, titulo, parte, total, nueva, motivo }], agotada }.
+ * Apunta en `registro` la publicación del guion. `franja`: { dia, hora } o null (lanzado a mano
+ * fuera de franja). Devuelve { entrada, yaEstaba }.
  */
-export const planificarVarios = (registro, cola, n, ahora = Date.now()) => {
-  const r = structuredClone(registro);
-  const quedan = cola.filter((h) => !r.stories.some((s) => s.id === h.id));
-  let t = despuesDeTodo(r, ahora);
-  const videos = [];
-  while (videos.length < n) {
-    cerrarTerminadas(r);
-    const plan = planificar(r);
-    let entrada = plan.entrada;
-    if (!entrada) {
-      const h = quedan.shift();
-      if (!h) return { videos, agotada: true };
-      entrada = entradaRegistro(h);
-      r.stories.push(entrada);
-    }
-    const parte = siguienteParte(entrada);
-    simularPublicacion(entrada, parte, (t += 60_000));
-    videos.push({ historia: entrada.id, titulo: entrada.title, parte, total: entrada.parts, nueva: !plan.entrada, motivo: plan.motivo });
+export const marcarPublicado = ({ registro, guion, ahora, fecha, franja, run = null, telegram }) => {
+  let entrada = registro.videos.find((v) => v.id === guion.id);
+  if (entrada?.published) return { entrada, yaEstaba: true };
+  if (!entrada) {
+    entrada = entradaRegistro(guion);
+    registro.videos.push(entrada);
   }
-  return { videos, agotada: false };
+  entrada.published = {
+    date: franja?.dia ?? fecha,
+    hora: franja?.hora ?? null,
+    at: ahora.toISOString(),
+    run,
+    ...(telegram === undefined ? {} : { telegram }),
+  };
+  return { entrada, yaEstaba: false };
 };

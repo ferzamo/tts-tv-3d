@@ -38,7 +38,7 @@ jobs:
           ref: ${{ github.ref_name }}
           sparse-checkout: |
             scripts
-            historias/registro.json
+            videos/registro.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - id: toca
@@ -101,30 +101,30 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
-      # Como en el render: si Telegram falla, el vídeo sigue en el artefacto y la historia avanza.
+      # Como en el render: si Telegram falla, el vídeo sigue en el artefacto y cuenta como publicado.
       - name: Enviar el vídeo por Telegram
         if: steps.sacar.outputs.preparado == 'true'
         continue-on-error: true
         run: node scripts/telegram.mjs enviar
 
-      - name: Marcar la parte como publicada
+      - name: Marcar el vídeo como publicado
         if: steps.sacar.outputs.preparado == 'true'
         run: node scripts/marcar-publicada.mjs
 
-      # El resumen de lo publicado, lo preparado y lo que solo tiene guion. Si falla, se queda como estaba.
+      # El resumen de lo publicado, lo preparado y la cola. Si falla, se queda como estaba.
       - name: Actualizar ESTADO.md
         if: steps.sacar.outputs.preparado == 'true'
         continue-on-error: true
         run: node scripts/resumen.mjs
 
-      # El registro (la parte publicada, o la franja ya avisada de que no quedan vídeos).
+      # El registro (el vídeo publicado, o la franja ya avisada de que no quedan vídeos).
       - name: Guardar el estado en el repo
         env:
           ARTEFACTO: ${{ steps.sacar.outputs.artefacto }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add historias ESTADO.md
+          git add videos ESTADO.md
           if git diff --cached --quiet; then
             echo "No hay cambios que guardar."
             exit 0
@@ -145,13 +145,13 @@ jobs:
     needs: [comprobar, publicar]
     if: needs.publicar.outputs.renderizar == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # El 3D se renderiza por software (swangle) en los runners: mucho más lento que en el Mac.
+    timeout-minutes: 120
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
-      PARTES_MIN: ${{ vars.PARTES_MIN }}
-      PARTES_MAX: ${{ vars.PARTES_MAX }}
+      CALIDAD_RENDER: ${{ vars.CALIDAD_RENDER || 'rapida' }}
       HORAS_GENERACION: ${{ vars.HORAS_GENERACION }}
       ZONA_HORARIA: ${{ vars.ZONA_HORARIA }}
       # Franja que decidió toca-hoy.mjs ("2026-12-01 08"); marcar-publicada.mjs la apunta.
@@ -178,7 +178,7 @@ jobs:
       - name: Chrome Headless Shell para Remotion
         run: npx remotion browser ensure
 
-      - name: Generar la siguiente parte
+      - name: Generar el vídeo (cola o guion nuevo, audio, dirección y render)
         id: diario
         run: node scripts/diario.mjs
 
@@ -193,7 +193,7 @@ jobs:
           if-no-files-found: error
 
       # El vídeo y su descripción te llegan por Telegram (el chat hace de cola para subirlos a
-      # TikTok a mano). Si falla o no está configurado, el vídeo sigue en Actions y la historia avanza.
+      # TikTok a mano). Si falla o no está configurado, el vídeo sigue en Actions y cuenta como publicado.
       - name: Enviar el vídeo por Telegram
         continue-on-error: true
         run: node scripts/telegram.mjs enviar
@@ -201,8 +201,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
-      # Solo después de subir el artefacto: si algo falla antes, la parte no avanza.
-      - name: Marcar la parte como publicada
+      # Solo después de subir el artefacto: si algo falla antes, no cuenta como publicado.
+      - name: Marcar el vídeo como publicado
         run: node scripts/marcar-publicada.mjs
 
       - name: Actualizar ESTADO.md
@@ -211,8 +211,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # Siempre, aunque falle el render: si se creó una historia nueva (con sus assets),
-      # se guarda para no volver a pagar a Claude en el reintento.
+      # Siempre, aunque falle el render: si Claude escribió un guion (o su dirección), se guarda
+      # para no volver a pagarlo en el reintento.
       - name: Guardar el estado en el repo
         if: always()
         env:
@@ -220,11 +220,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add historias assets ESTADO.md
+          git add videos ESTADO.md
           if git diff --cached --quiet; then
             echo "No hay cambios que guardar."
             exit 0
           fi
-          git commit -m "Estado del vídeo diario: ${ARTEFACTO:-historia nueva, vídeo pendiente}"
+          git commit -m "Estado del vídeo diario: ${ARTEFACTO:-guion nuevo, vídeo pendiente}"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

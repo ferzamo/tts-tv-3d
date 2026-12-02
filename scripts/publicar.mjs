@@ -12,17 +12,16 @@
 //
 // Sin dependencias de npm: el job de publicar no hace `npm ci`.
 import fs from "node:fs/promises";
-import path from "node:path";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
 import { configHorario, configRespaldo } from "./lib/config.mjs";
 import { franjaDeTexto } from "./lib/dia.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
-import { agruparAssets, assetsDe, estaPublicada, releasePendientes } from "./lib/pendientes.mjs";
-import { guardarRegistro, leerRegistro } from "./lib/registro.mjs";
-import { DESCRIPCION, DIR_SALIDA, ESTADO, PUBLICAR, VIDEO, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { agruparAssets, assetsDe, releasePendientes } from "./lib/pendientes.mjs";
+import { estaPublicado, guardarRegistro, leerRegistro } from "./lib/registro.mjs";
+import { DESCRIPCION, DIR_SALIDA, ESTADO, PUBLICAR, VIDEO, esPrincipal, rutaGuion } from "./lib/rutas.mjs";
 import { avisar } from "./lib/telegram.mjs";
 
-const COMANDO = "<code>npm run preparar -- plan 9</code>";
+const COMANDO = "<code>./preparar-todo.sh 3</code>";
 
 const salidas = async (valores) => {
   const texto = Object.entries(valores).map(([k, v]) => `${k}=${v}\n`).join("");
@@ -55,7 +54,7 @@ export const sinPreparados = async ({ registro, respaldo, franjaTexto, manual, a
   let apuntado = false;
   if (!yaAvisado) {
     const texto = renderizar
-      ? `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} lo genera GitHub Actions (con la API de Claude para la dirección). Prepara más en tu ordenador: ${COMANDO}`
+      ? `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} lo genera GitHub Actions (con la API de Claude para la dirección y, si la cola está vacía, el guion). Prepara más en tu ordenador: ${COMANDO}`
       : `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} no sale hasta que prepares más (${COMANDO}). Cuando estén subidos, puedes lanzar el workflow a mano para no esperar a la siguiente franja.`;
     if ((await avisarFn(texto)) && franjaTexto) {
       registro.avisos = { ...(registro.avisos ?? {}), sinPreparados: franjaTexto };
@@ -74,7 +73,7 @@ const sacar = async () => {
   // Los que ya están publicados sobran (p. ej. falló el borrado justo después de publicar).
   const vigentes = [];
   for (const v of videos) {
-    if (!estaPublicada(registro, v.historia, v.parte)) vigentes.push(v);
+    if (!estaPublicado(registro, v.video)) vigentes.push(v);
     else {
       console.log(`Ya publicado, se borra de la release: ${v.mp4.name}`);
       await borrarSiQueda(gh, v.mp4);
@@ -96,8 +95,8 @@ const sacar = async () => {
     return;
   }
 
-  if (!(await existe(path.join(dirHistoria(v.historia), "historia.json")))) {
-    throw new Error(`El vídeo ${v.mp4.name} es de historias/${v.historia}/, que no está en el repo: haz push de historias/ desde donde lo preparaste`);
+  if (!(await existe(rutaGuion(v.video)))) {
+    throw new Error(`El vídeo ${v.mp4.name} es de videos/${v.video}/, que no está en el repo: haz push de videos/ desde donde lo preparaste`);
   }
   await fs.mkdir(DIR_SALIDA, { recursive: true });
   const meta = await gh.leerAssetJSON(v.json);
@@ -105,12 +104,12 @@ const sacar = async () => {
   const { size } = await fs.stat(VIDEO);
   if (size !== v.mp4.size) throw new Error(`La descarga de ${v.mp4.name} está incompleta (${size} de ${v.mp4.size} bytes)`);
   await fs.writeFile(DESCRIPCION, `${meta.descripcion.trim()}\n`);
-  await escribirJSON(ESTADO, { historia: v.historia, parte: v.parte, total: meta.total, duracion: meta.duracion });
+  await escribirJSON(ESTADO, { video: v.video, duracion: meta.duracion });
   const quedan = vigentes.length - 1;
   await escribirJSON(PUBLICAR, { assets: [v.mp4, v.json].map(({ id, name }) => ({ id, name })), quedan });
 
-  const artefacto = `tiktok-${v.historia}-parte-${v.parte}-de-${meta.total}`;
-  console.log(`Preparado en local: «${meta.titulo}», parte ${v.parte} de ${meta.total} (${(size / 1024 / 1024).toFixed(1)} MB). Quedan ${quedan} más.`);
+  const artefacto = `tiktok-${v.video}`;
+  console.log(`Preparado en local: «${meta.titulo}» (${(size / 1024 / 1024).toFixed(1)} MB). Quedan ${quedan} más.`);
   await salidas({ preparado: true, renderizar: false, artefacto, quedan });
 };
 

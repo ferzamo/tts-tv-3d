@@ -5,14 +5,15 @@
 # Sin la API de Claude: lo que harías en una sesión de Claude Code lo hace Claude Code sin interfaz
 # (`claude -p`), con tu suscripción. Solo se paga ElevenLabs.
 #
-# - Sigue las historias en curso y empieza las de la cola. Si la cola se acaba, Claude Code escribe
-#   y dibuja historias nuevas (skill historia-para-la-cola), que se encolan y se suben.
-# - Claude Code alarga y dirige cada parte (los mismos encargos que `npm run preparar`), ElevenLabs
-#   pone las voces, se renderiza con la GPU del Mac y cada vídeo se sube en cuanto está.
+# - Coge los guiones de la cola, por orden. Si la cola se acaba, Claude Code escribe guiones nuevos
+#   (skill guion-para-la-cola, solo con los sets del catálogo), que se encolan y se suben.
+# - Claude Code alarga (si hace falta) y dirige cada vídeo (los mismos encargos que
+#   `npm run preparar`), ElevenLabs pone la voz, se renderiza con la GPU del Mac y cada vídeo se
+#   sube en cuanto está.
 # - Cuenta los que ya hay preparados: con 3 días y 4 ya en GitHub, prepara 5. Si se corta,
 #   volver a lanzarlo sigue desde ahí. Hace solo los commits y los push (rama principal).
 #
-# Uso: ./preparar-todo.sh 3        Ver "Vídeos preparados en local" en el README.
+# Uso: ./preparar-todo.sh 3        Ver la sección 15 del README.
 set -e
 cd "$(dirname "$0")"
 

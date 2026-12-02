@@ -3,33 +3,33 @@
 // Al ser un borrador, solo los ven quienes pueden escribir en el repo (no son públicos aunque
 // el repo lo sea) y no engordan el historial de git.
 //
-// Nombre de los assets: <orden>.<id de la historia>.parte-<n>.mp4 / .json, p. ej.
-// 0007.2026-11-30-la-lavadora-numero-siete.parte-3.mp4. Se publican por orden, del menor al mayor.
+// Nombre de los assets: <orden>.<id del vídeo>.mp4 / .json, p. ej.
+// 0007.2026-12-02-pedo-en-el-ascensor.mp4. Se publican por orden, del menor al mayor.
 // El JSON se sube después del mp4: un mp4 sin su JSON es una subida a medias y no cuenta.
 
 export const TAG_PENDIENTES = "pendientes";
 
-const NOMBRE = /^(\d+)\.([a-z0-9-]+)\.parte-(\d+)\.(mp4|json)$/;
+const NOMBRE = /^(\d+)\.(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\.(mp4|json)$/;
 
-export const nombreAsset = ({ orden, historia, parte }, ext) => `${String(orden).padStart(4, "0")}.${historia}.parte-${parte}.${ext}`;
+export const nombreAsset = ({ orden, video }, ext) => `${String(orden).padStart(4, "0")}.${video}.${ext}`;
 
-/** { orden, historia, parte, ext } de un nombre de asset, o null si no es de un vídeo preparado. */
+/** { orden, video, ext } de un nombre de asset, o null si no es de un vídeo preparado. */
 export const leerNombreAsset = (nombre) => {
   const m = NOMBRE.exec(nombre);
-  return m ? { orden: Number(m[1]), historia: m[2], parte: Number(m[3]), ext: m[4] } : null;
+  return m ? { orden: Number(m[1]), video: m[2], ext: m[3] } : null;
 };
 
 /**
- * Los vídeos de una lista de assets, en el orden en que se publicarán: { orden, historia, parte,
- * mp4, json }. `incompletos` son los assets sueltos (un mp4 sin JSON o al revés).
+ * Los vídeos de una lista de assets, en el orden en que se publicarán: { orden, video, mp4, json }.
+ * `incompletos` son los assets sueltos (un mp4 sin JSON o al revés).
  */
 export const agruparAssets = (assets) => {
   const grupos = new Map();
   for (const a of assets) {
     const n = leerNombreAsset(a.name);
     if (!n) continue;
-    const clave = `${n.orden}.${n.historia}.${n.parte}`;
-    const g = grupos.get(clave) ?? { orden: n.orden, historia: n.historia, parte: n.parte };
+    const clave = `${n.orden}.${n.video}`;
+    const g = grupos.get(clave) ?? { orden: n.orden, video: n.video };
     g[n.ext] = a;
     grupos.set(clave, g);
   }
@@ -41,12 +41,7 @@ export const agruparAssets = (assets) => {
 };
 
 /** Siguiente número de orden libre: detrás de todo lo que ya hay (también de las subidas a medias). */
-export const siguienteOrden = (assets) =>
-  1 + Math.max(0, ...assets.map((a) => leerNombreAsset(a.name)?.orden ?? 0));
-
-/** ¿Está ya publicada esa parte en el registro? */
-export const estaPublicada = (registro, historia, parte) =>
-  registro.stories.some((s) => s.id === historia && s.published.some((p) => p.part === parte));
+export const siguienteOrden = (assets) => 1 + Math.max(0, ...assets.map((a) => leerNombreAsset(a.name)?.orden ?? 0));
 
 /** La release borrador de los vídeos pendientes, o null si no existe (con `crear`, la crea). */
 export const releasePendientes = async (gh, { crear = false } = {}) => {

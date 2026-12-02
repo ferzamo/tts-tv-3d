@@ -117,9 +117,10 @@ export const resolverReparto = (guion, bib) => {
  * @param {object} o.guion      contenido de videos/<id>/guion.json
  * @param {object[]} o.direccion contenido de videos/<id>/direccion.json (puede faltar alguna frase)
  * @param {object} o.tiempos    contenido de salida/tiempos.json
+ * @param {object} [o.bib]      la biblioteca (cargarBiblioteca), si ya está cargada o lleva un set en borrador
  */
-export const construirProps = async ({ guion, direccion, tiempos }) => {
-  const bib = await cargarBiblioteca();
+export const construirProps = async ({ guion, direccion, tiempos, bib: dada }) => {
+  const bib = dada ?? (await cargarBiblioteca());
   const reparto = resolverReparto(guion, bib);
   const idsSets = [...new Set(guion.frases.map((f) => f.set))];
   const sets = {};

@@ -174,6 +174,7 @@ export const validarDireccion = (direccion, g, ctx) => {
       ids.add(a.id);
       const marca = set.marcas[a.marca];
       if (!marca) err.push(`${d}: el set ${set.id} no tiene la marca "${a.marca}"`);
+      else if (marca.soloMirar) err.push(`${d}: la marca "${a.marca}" es solo para mirar (miraA): nadie se pone ahí`);
       const anim = animaciones[a.animacion];
       if (!anim) {
         err.push(`${d}: la animación "${a.animacion}" no existe`);
@@ -181,6 +182,7 @@ export const validarDireccion = (direccion, g, ctx) => {
       }
       if (a.destino) {
         if (!set.marcas[a.destino]) err.push(`${d}: el set ${set.id} no tiene la marca "${a.destino}"`);
+        else if (set.marcas[a.destino].soloMirar) err.push(`${d}: la marca "${a.destino}" es solo para mirar (miraA): nadie va ahí`);
         if (!anim.avanza) err.push(`${d}: con destino hace falta una animación que avance (andar, correr…), no "${a.animacion}"`);
       }
       if (a.objeto && !objetos.has(a.objeto)) err.push(`${d}: el objeto "${a.objeto}" no existe`);

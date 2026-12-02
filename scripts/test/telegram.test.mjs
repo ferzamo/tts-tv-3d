@@ -8,7 +8,6 @@ test("el pie del vídeo lleva el título y la descripción copiable, con el HTML
   assert.equal(pie, "🎬 <b>Pedos &amp; &lt;ascensores&gt;</b>\n\n<code>Guárdalo: algún día te salvará la vida #humor</code>");
   assert.equal(copiable("  a < b  "), "<code>a &lt; b</code>");
   assert.equal(cabecera({ titulo: "X" }), "🎬 <b>X</b>");
-  assert.equal(cabecera({ titulo: "X", parte: 1, total: 3 }), "🎬 <b>X</b> · parte 1 de 3");
 });
 
 test("si la descripción no cabe en el pie del vídeo, va aparte", () => {

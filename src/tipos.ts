@@ -103,7 +103,8 @@ export type Luz = {
   calidez: number;
 };
 
-export type Marca = { pos: Vec3; mira?: Vec3; postura?: string; necesita?: string };
+/** soloMirar: un punto al que se mira (miraA), no un sitio donde ponerse. */
+export type Marca = { pos: Vec3; mira?: Vec3; postura?: string; necesita?: string; soloMirar?: boolean };
 export type CamaraSet = { pos: Vec3; mira: Vec3; fov: number };
 export type PiezaSet = {
   id?: string;

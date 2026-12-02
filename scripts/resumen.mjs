@@ -1,5 +1,5 @@
-// Escribe ESTADO.md: cada historia con sus partes y el estado de cada una (publicada y si llegó a
-// Telegram, vídeo hecho esperando en la release "pendientes", solo guion o cancelada).
+// Escribe ESTADO.md: una tabla con los vídeos publicados (y si llegaron a Telegram), los
+// preparados que esperan en la release "pendientes" y los guiones que esperan en la cola.
 //
 // Lo ejecuta el workflow cada vez que publica un vídeo y lo commitea con el estado. Solo lo
 // commitea el workflow: así, como con registro.json, nunca choca con un push hecho en local.
@@ -7,56 +7,41 @@
 //
 //   node scripts/resumen.mjs     (en local, con el token de `gh`) reescribe ESTADO.md
 import fs from "node:fs/promises";
-import path from "node:path";
-import { leerJSON } from "./lib/archivos.mjs";
-import { ordenarCola } from "./lib/cola.mjs";
+import { leerGuiones, ordenarCola } from "./lib/cola.mjs";
 import { configHorario } from "./lib/config.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
-import { agruparAssets, assetsDe, estaPublicada, releasePendientes } from "./lib/pendientes.mjs";
-import { leerRegistro } from "./lib/registro.mjs";
-import { DIR_HISTORIAS, RESUMEN, dirHistoria, esPrincipal } from "./lib/rutas.mjs";
+import { agruparAssets, assetsDe, releasePendientes } from "./lib/pendientes.mjs";
+import { estaPublicado, leerRegistro, publicados } from "./lib/registro.mjs";
+import { RESUMEN, esPrincipal } from "./lib/rutas.mjs";
 
-/** El estado de cada parte, tal cual sale en ESTADO.md. */
+/** El estado de cada vídeo, tal cual sale en ESTADO.md. */
 export const ESTADOS = {
-  telegram: "✅ Publicada · en Telegram",
-  sinTelegram: "✅ Publicada · no llegó a Telegram",
-  preparada: "📦 Vídeo hecho, esperando en Releases",
-  guion: "📝 Solo guion",
-  cancelada: "✖️ Cancelada",
+  telegram: "✅ Publicado · en Telegram",
+  sinTelegram: "✅ Publicado · no llegó a Telegram",
+  preparado: "📦 Vídeo hecho, esperando en Releases",
+  guion: "📝 Solo guion, en la cola",
 };
 
+const franja = (p) => `${p.date}${p.hora === null || p.hora === undefined ? "" : ` ${String(p.hora).padStart(2, "0")}:00`}`;
+
 /**
- * El Markdown de ESTADO.md: una fila por parte de cada historia, con su estado. Primero las del
- * registro (en curso, terminadas y canceladas), luego las que empiezan con un vídeo ya preparado
- * y al final la cola, en el orden en que empezará.
- *   registro    historias/registro.json
- *   historias   [historia.json] de historias/
- *   preparados  [{ historia, parte }] de la release "pendientes"
+ * El Markdown de ESTADO.md: primero lo publicado (lo más nuevo arriba), luego los preparados en el
+ * orden en que saldrán y al final el resto de la cola.
+ *   registro    videos/registro.json
+ *   guiones     [guion.json] de videos/
+ *   preparados  [id] de la release "pendientes", en orden
  *   cuando      fecha y hora de la actualización, ya en texto
  */
-export const resumir = ({ registro, historias, preparados, cuando }) => {
-  const vigentes = preparados.filter((p) => !estaPublicada(registro, p.historia, p.parte));
-  const preparadas = (id) => vigentes.filter((p) => p.historia === id).map((p) => p.parte);
-
-  const filas = registro.stories.map((s) => ({ ...s, preparadas: preparadas(s.id) }));
-  for (const id of new Set(vigentes.map((p) => p.historia))) {
-    if (filas.some((s) => s.id === id)) continue;
-    const h = historias.find((x) => x.id === id);
-    if (h) filas.push({ id, title: h.title, parts: h.parts.length, status: "in-progress", published: [], preparadas: preparadas(id) });
+export const resumir = ({ registro, guiones, preparados, cuando }) => {
+  const vigentes = preparados.filter((id) => !estaPublicado(registro, id));
+  const cola = ordenarCola(guiones, registro).filter((g) => !vigentes.includes(g.id));
+  const titulo = (id) => guiones.find((g) => g.id === id)?.titulo ?? id;
+  const l = ["# Estado de los vídeos", "", `Actualizado el ${cuando}.`, "", "| Vídeo | Tema | Cuándo | Estado |", "|---|---|---|---|"];
+  for (const v of publicados(registro).reverse()) {
+    l.push(`| ${v.titulo} | ${v.tema} | ${franja(v.published)} | ${v.published.telegram === true ? ESTADOS.telegram : ESTADOS.sinTelegram} |`);
   }
-  const cola = ordenarCola(historias, { stories: filas }).map((h) => ({ id: h.id, title: h.title, parts: h.parts.length, status: "queued", published: [], preparadas: [] }));
-
-  const estado = (s, n) => {
-    const p = s.published.find((x) => x.part === n);
-    if (p) return p.telegram === true ? ESTADOS.telegram : ESTADOS.sinTelegram;
-    if (s.preparadas.includes(n)) return ESTADOS.preparada;
-    return s.status === "cancelled" ? ESTADOS.cancelada : ESTADOS.guion;
-  };
-
-  const l = ["# Estado de los vídeos", "", `Actualizado el ${cuando}.`, "", "| Historia | Parte | Estado |", "|---|---|---|"];
-  for (const s of [...filas, ...cola]) {
-    for (let n = 1; n <= s.parts; n++) l.push(`| ${n === 1 ? s.title : ""} | ${n}/${s.parts} | ${estado(s, n)} |`);
-  }
+  for (const id of vigentes) l.push(`| ${titulo(id)} | ${guiones.find((g) => g.id === id)?.tema ?? ""} | | ${ESTADOS.preparado} |`);
+  for (const g of cola) l.push(`| ${g.titulo} | ${g.tema} | | ${ESTADOS.guion} |`);
   return `${l.join("\n")}\n`;
 };
 
@@ -64,24 +49,14 @@ export const resumir = ({ registro, historias, preparados, cuando }) => {
 const fechaYHora = (fecha, zona) =>
   `${new Intl.DateTimeFormat("es-ES", { timeZone: zona, day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(fecha)} (${zona})`;
 
-const leerHistorias = async () => {
-  const historias = [];
-  for (const d of await fs.readdir(DIR_HISTORIAS, { withFileTypes: true })) {
-    if (!d.isDirectory()) continue;
-    const h = await leerJSON(path.join(dirHistoria(d.name), "historia.json"), null);
-    if (h?.id === d.name) historias.push(h);
-  }
-  return historias;
-};
-
 if (esPrincipal(import.meta)) {
   try {
     const gh = clienteGitHub();
     const { videos } = agruparAssets(await assetsDe(gh, await releasePendientes(gh)));
     const texto = resumir({
       registro: await leerRegistro(),
-      historias: await leerHistorias(),
-      preparados: videos.map(({ historia, parte }) => ({ historia, parte })),
+      guiones: await leerGuiones(),
+      preparados: videos.map((v) => v.video),
       cuando: fechaYHora(new Date(), configHorario().zona),
     });
     await fs.writeFile(RESUMEN, texto);

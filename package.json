@@ -16,7 +16,6 @@
     "github:sync": "node scripts/github-sync.mjs",
     "telegram:configurar": "node --env-file=.env scripts/telegram.mjs configurar",
     "test": "node --test \"scripts/test/*.test.mjs\"",
-    "test:render": "node scripts/test-render.mjs",
     "tipos": "tsc --noEmit"
   },
   "dependencies": {

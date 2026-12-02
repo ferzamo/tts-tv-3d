@@ -212,8 +212,9 @@
         0,
         0,
         1
-      ]
-    }
+      ],
+   "soloMirar": true
+  }
   },
   "camaras": {
     "general": {

@@ -5,8 +5,8 @@ import { decidir } from "../toca-hoy.mjs";
 
 const Z = "Europe/Madrid";
 const H = [8, 12, 16];
-const vacio = { stories: [] };
-const con = (...published) => ({ stories: [{ published }] });
+const vacio = { videos: [] };
+const con = (...published) => ({ videos: published.map((p, i) => ({ id: `v${i}`, published: p })) });
 const toca = (iso, registro = vacio, horas = H) => decidir({ ahora: new Date(iso), horas, zona: Z, registro }).toca;
 
 test("tres franjas al día: cada una es su hora y las tres siguientes (hora de Madrid)", () => {
@@ -29,16 +29,13 @@ test("respeta el horario de verano", () => {
 
 test("un vídeo por franja: la de las 12 no cuenta como hecha por el de las 8", () => {
   const a12 = "2026-12-01T11:17:00Z";
-  assert.equal(toca(a12, con({ part: 1, date: "2026-12-01", hora: 8 })), true);
-  assert.equal(toca(a12, con({ part: 1, date: "2026-12-01", hora: 8 }, { part: 2, date: "2026-12-01", hora: 12 })), false);
-  assert.equal(toca(a12, con({ part: 2, date: "2026-11-30", hora: 12 })), true);
+  assert.equal(toca(a12, con({ date: "2026-12-01", hora: 8 })), true);
+  assert.equal(toca(a12, con({ date: "2026-12-01", hora: 8 }, { date: "2026-12-01", hora: 12 })), false);
+  assert.equal(toca(a12, con({ date: "2026-11-30", hora: 12 })), true);
 });
 
-test("las partes de antes de las franjas ocupan la primera del día; las manuales sin franja, ninguna", () => {
-  const a8 = "2026-12-01T07:17:00Z";
-  assert.equal(toca(a8, con({ part: 1, date: "2026-12-01" })), false);
-  assert.equal(toca("2026-12-01T11:17:00Z", con({ part: 1, date: "2026-12-01" })), true);
-  assert.equal(toca(a8, con({ part: 1, date: "2026-12-01", hora: null })), true);
+test("los publicados a mano, sin franja, no ocupan ninguna", () => {
+  assert.equal(toca("2026-12-01T07:17:00Z", con({ date: "2026-12-01", hora: null })), true);
 });
 
 test("las ventanas no se pisan si las horas están muy juntas", () => {
@@ -54,13 +51,13 @@ test("lanzado a mano genera siempre; en modo programado, como el cron", () => {
     decidir({ ahora: new Date(iso), horas: H, zona: Z, registro, evento: "workflow_dispatch", modo: "programado" }).toca;
   assert.equal(programado("2026-12-01T03:00:00Z", vacio), false); // 04:00, fuera de franja
   assert.equal(programado("2026-12-01T07:05:00Z", vacio), true); // 08:05
-  assert.equal(programado("2026-12-01T07:05:00Z", con({ part: 1, date: "2026-12-01", hora: 8 })), false); // ya hecho
+  assert.equal(programado("2026-12-01T07:05:00Z", con({ date: "2026-12-01", hora: 8 })), false); // ya hecho
 });
 
 test("si una ventana cruza la medianoche, la ejecución de las 00:xx cuenta para el día anterior", () => {
   const madrugada = new Date("2026-12-01T23:17:00Z"); // 00:17 del día 2 en Madrid
   assert.deepEqual(franjaDe(madrugada, [23], Z), { dia: "2026-12-01", hora: 23 });
-  assert.equal(toca("2026-12-01T23:17:00Z", con({ part: 1, date: "2026-12-01", hora: 23 }), [23]), false);
+  assert.equal(toca("2026-12-01T23:17:00Z", con({ date: "2026-12-01", hora: 23 }), [23]), false);
 });
 
 test("la franja pasa de un job a otro como texto", () => {

@@ -1,15 +1,20 @@
-// Temas de las historias (temas.md, en la raíz): cada apartado `## Nombre` es un tema, con una
-// línea opcional `Opciones: …` y texto libre que se le pasa a Claude al inventar la historia.
-// Cada historia nueva coge uno al azar, distinto del de la historia anterior (y, si se puede, de
-// los de las historias que siguen en curso).
+// Temas de los vídeos (temas.md, en la raíz): cada apartado `## Nombre` es un tema, con una línea
+// opcional `Opciones: …` y texto libre que se le pasa a Claude al escribir el guion. Cada guion
+// nuevo coge uno al azar, distinto del del guion anterior.
+//
+// Opciones: `famosos sí` / `famosos no` (si el tema admite un famoso, ver famosos.md) y `datos`
+// (el guion trae `datos` reales con su fuente).
 import fs from "node:fs/promises";
 import { TEMAS } from "./rutas.mjs";
-import { slug } from "./validar.mjs";
+import { normalizar, slug } from "./validar.mjs";
 
-/** Tema de las historias de antes de que hubiera temas. */
-export const TEMA_POR_DEFECTO = "telenovela";
-
-const OPCIONES = { "nombres repetibles": "nombresRepetibles" };
+const leerOpcion = (texto) => {
+  const o = normalizar(texto);
+  if (o === "famosos si") return ["famosos", true];
+  if (o === "famosos no") return ["famosos", false];
+  if (o === "datos") return ["datos", true];
+  return null;
+};
 
 /** Lee los temas del texto de temas.md. Lo que hay antes del primer `## ` se ignora. */
 export const parsearTemas = (texto) => {
@@ -18,16 +23,17 @@ export const parsearTemas = (texto) => {
   for (const linea of texto.replace(/\r\n/g, "\n").split("\n")) {
     const titulo = /^##\s+(.+?)\s*$/.exec(linea);
     if (titulo) {
-      actual = { id: slug(titulo[1]), nombre: titulo[1], opciones: {}, lineas: [] };
+      actual = { id: slug(titulo[1]), nombre: titulo[1], opciones: { famosos: false, datos: false }, lineas: [] };
       temas.push(actual);
       continue;
     }
     if (!actual) continue;
     const opciones = /^opciones\s*:\s*(.*)$/i.exec(linea.trim());
     if (opciones && !actual.lineas.some((l) => l.trim())) {
-      for (const o of opciones[1].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean)) {
-        if (!OPCIONES[o]) throw new Error(`temas.md, «${actual.nombre}»: opción desconocida "${o}" (valen: ${Object.keys(OPCIONES).join(", ")})`);
-        actual.opciones[OPCIONES[o]] = true;
+      for (const o of opciones[1].split(",").map((x) => x.trim()).filter(Boolean)) {
+        const par = leerOpcion(o);
+        if (!par) throw new Error(`temas.md, «${actual.nombre}»: opción desconocida "${o}" (valen: famosos sí, famosos no, datos)`);
+        actual.opciones[par[0]] = par[1];
       }
       continue;
     }
@@ -50,20 +56,12 @@ export const leerTemas = async (ruta = TEMAS) => {
   return temas;
 };
 
-/** Tema de una historia ya guardada (o de una entrada del registro); las antiguas son telenovelas. */
-export const idTema = (historia) => historia?.theme ?? TEMA_POR_DEFECTO;
-
-/**
- * Elige un tema al azar: nunca el de la última historia creada (si hay más de uno) y, si se
- * puede, tampoco uno de las historias que siguen en curso, para que las que se intercalan
- * sean de temas distintos.
- */
-export const elegirTema = (temas, { anterior = null, enCurso = [] } = {}, azar = Math.random) => {
-  const distintos = temas.filter((t) => t.id !== anterior && !enCurso.includes(t.id));
-  const noAnterior = temas.filter((t) => t.id !== anterior);
-  const candidatos = distintos.length ? distintos : noAnterior.length ? noAnterior : temas;
-  return candidatos[Math.floor(azar() * candidatos.length) % candidatos.length];
+/** Un tema al azar, nunca el del guion anterior (si hay más de uno). */
+export const elegirTema = (temas, { anterior = null } = {}, azar = Math.random) => {
+  const candidatos = temas.filter((t) => t.id !== anterior);
+  const lista = candidatos.length ? candidatos : temas;
+  return lista[Math.floor(azar() * lista.length) % lista.length];
 };
 
-/** El tema de una historia por su id; si se borró de temas.md, el primero, para poder seguir con ella. */
+/** El tema de un guion por su id; si se borró de temas.md, el primero, para poder seguir con él. */
 export const temaDe = (temas, id) => temas.find((t) => t.id === id) ?? temas[0];
