@@ -19,6 +19,28 @@
         "run": "https://github.com/ferzamo/tts-tv-3d/actions/runs/46866440483",
         "telegram": true
       }
+    },
+    {
+      "id": "2026-12-02-que-pasaria-si-cristiano-ronaldo-estuviera-en",
+      "tema": "como-sobreviviria-x-en-y",
+      "titulo": "Qué pasaría si Cristiano Ronaldo estuviera en una prueba de Saw",
+      "premisa": "Un organizador de juegos macabros encierra a Cristiano Ronaldo en un sótano con pruebas absurdas, y la disciplina, el ego y la competitividad de Cristiano le dan la vuelta al juego.",
+      "famosos": [
+        "Cristiano Ronaldo"
+      ],
+      "sets": [
+        "sotano-juego",
+        "oficina"
+      ],
+      "protagonista": "futbolista-alto-musculoso",
+      "created": "2026-12-02",
+      "published": {
+        "date": "2026-12-02",
+        "hora": 16,
+        "at": "2026-12-02T16:51:06.681Z",
+        "run": "https://github.com/ferzamo/tts-tv-3d/actions/runs/46929097170",
+        "telegram": true
+      }
     }
   ],
   "avisos": {
