@@ -1,0 +1,90 @@
+[
+  {
+    "archivo": "actores/cuerpos/hombre-clara.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 1024 px, zonas de vestuario (_ZONA, _T), comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/cuerpos/hombre-oscura.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 1024 px, zonas de vestuario (_ZONA, _T), comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/cuerpos/mujer-clara.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 1024 px, zonas de vestuario (_ZONA, _T), comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/cuerpos/mujer-oscura.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 1024 px, zonas de vestuario (_ZONA, _T), comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/barba.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/pelo-largo.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/pelo-rapado-mujer.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/pelo-rapado.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/pelo-raya.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "actores/pelo/pelo-recogido.glb",
+    "fuente": "Universal Base Characters [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-base-characters",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "texturas a 512 px, comprimido con meshopt"
+  },
+  {
+    "archivo": "animaciones/animaciones.glb",
+    "fuente": "Universal Animation Library [Standard] (Quaternius) y Universal Animation Library 2 [Standard] (Quaternius)",
+    "url": "https://quaternius.itch.io/universal-animation-library",
+    "autor": "Quaternius",
+    "licencia": "CC0-1.0",
+    "modificado": "clips elegidos y renombrados (origen.json), sin escala, comprimido con meshopt"
+  }
+]

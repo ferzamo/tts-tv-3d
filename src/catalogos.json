@@ -1,0 +1,6 @@
+{
+  "planos": ["general", "medio", "primer-plano", "detalle", "contrapicado", "picado", "cenital", "subjetivo", "seguimiento", "camara-set"],
+  "movimientos": ["fija", "acercarse", "alejarse", "paneo-izq", "paneo-der", "orbita", "temblor"],
+  "efectos": ["ninguno", "golpe-zoom", "congelar", "camara-lenta", "flash", "camara-seguridad"],
+  "miradas": ["camara", "arriba", "abajo"]
+}

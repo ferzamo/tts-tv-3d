@@ -1,0 +1,476 @@
+{
+  "cuerpos": {
+    "hombre-clara": {
+      "archivo": "actores/cuerpos/hombre-clara.glb",
+      "genero": "hombre",
+      "altura": 1.81
+    },
+    "hombre-oscura": {
+      "archivo": "actores/cuerpos/hombre-oscura.glb",
+      "genero": "hombre",
+      "altura": 1.81
+    },
+    "mujer-clara": {
+      "archivo": "actores/cuerpos/mujer-clara.glb",
+      "genero": "mujer",
+      "altura": 1.75
+    },
+    "mujer-oscura": {
+      "archivo": "actores/cuerpos/mujer-oscura.glb",
+      "genero": "mujer",
+      "altura": 1.75
+    }
+  },
+  "pelos": {
+    "pelo-recogido": {
+      "archivo": "actores/pelo/pelo-recogido.glb",
+      "descripcion": "Dos moños altos"
+    },
+    "pelo-raya": {
+      "archivo": "actores/pelo/pelo-raya.glb",
+      "descripcion": "Corto con raya"
+    },
+    "pelo-largo": {
+      "archivo": "actores/pelo/pelo-largo.glb",
+      "descripcion": "Melena larga suelta"
+    },
+    "pelo-rapado-mujer": {
+      "archivo": "actores/pelo/pelo-rapado-mujer.glb",
+      "descripcion": "Muy corto, de mujer"
+    },
+    "pelo-rapado": {
+      "archivo": "actores/pelo/pelo-rapado.glb",
+      "descripcion": "Rapado al uno"
+    },
+    "barba": {
+      "archivo": "actores/pelo/barba.glb",
+      "descripcion": "Barba cuidada"
+    }
+  },
+  "vestuarios": {
+    "casual": {
+      "descripcion": "Camiseta de manga corta y vaqueros",
+      "manga": 0.36,
+      "cuello": 0.92,
+      "cintura": 0.34,
+      "pierna": 0.97,
+      "medias": null,
+      "tunica": 0
+    },
+    "oficina": {
+      "descripcion": "Camisa de manga larga y pantalón de vestir",
+      "manga": 0.97,
+      "cuello": 0.925,
+      "cintura": 0.34,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0
+    },
+    "traje": {
+      "descripcion": "Chaqueta y pantalón del mismo tono",
+      "manga": 0.98,
+      "cuello": 0.925,
+      "cintura": 0.31,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0.12
+    },
+    "deporte": {
+      "descripcion": "Chándal: sudadera y pantalón largo",
+      "manga": 0.98,
+      "cuello": 0.93,
+      "cintura": 0.36,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0
+    },
+    "futbolista": {
+      "descripcion": "Camiseta lisa, pantalón corto y medias altas, sin escudo ni patrocinador",
+      "manga": 0.36,
+      "cuello": 0.92,
+      "cintura": 0.34,
+      "pierna": 0.4,
+      "medias": 0.58,
+      "tunica": 0
+    },
+    "pijama": {
+      "descripcion": "Pijama de manga y pierna largas",
+      "manga": 0.95,
+      "cuello": 0.915,
+      "cintura": 0.34,
+      "pierna": 0.97,
+      "medias": null,
+      "tunica": 0
+    },
+    "uniforme": {
+      "descripcion": "Camisa de uniforme y pantalón: conductor, camarero o seguridad según el color",
+      "manga": 0.97,
+      "cuello": 0.925,
+      "cintura": 0.34,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0
+    },
+    "tunica": {
+      "descripcion": "Túnica de campesino medieval hasta medio muslo, con calzas",
+      "manga": 0.8,
+      "cuello": 0.9,
+      "cintura": 0,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0.42
+    },
+    "noble": {
+      "descripcion": "Túnica larga de noble hasta la rodilla",
+      "manga": 0.98,
+      "cuello": 0.925,
+      "cintura": 0,
+      "pierna": 0.98,
+      "medias": null,
+      "tunica": 0.55
+    }
+  },
+  "accesorios": {
+    "gafas": {
+      "descripcion": "Gafas de pasta",
+      "hueso": "Head"
+    },
+    "gafas-sol": {
+      "descripcion": "Gafas de sol",
+      "hueso": "Head"
+    },
+    "auriculares": {
+      "descripcion": "Auriculares grandes de diadema",
+      "hueso": "Head",
+      "noConPelo": []
+    },
+    "gorra": {
+      "descripcion": "Gorra de visera",
+      "hueso": "Head",
+      "noConPelo": [
+        "pelo-recogido",
+        "pelo-largo"
+      ]
+    },
+    "corona": {
+      "descripcion": "Corona dorada",
+      "hueso": "Head",
+      "noConPelo": []
+    },
+    "casco-medieval": {
+      "descripcion": "Casco de hierro medieval",
+      "hueso": "Head",
+      "noConPelo": [
+        "pelo-recogido",
+        "pelo-largo"
+      ]
+    },
+    "peto": {
+      "descripcion": "Peto de armadura",
+      "hueso": "spine_03",
+      "noConPelo": []
+    }
+  },
+  "actores": [
+    {
+      "id": "protagonista",
+      "descripcion": "Hombre de 30 años, calvo, complexión media. El «tú» de las guías",
+      "genero": "hombre",
+      "edad": 30,
+      "cuerpo": "hombre-clara",
+      "piel": "#ffe6d6",
+      "pelo": null,
+      "barba": null,
+      "colorPelo": "#3a2a20",
+      "forma": {
+        "brazos": -0.012,
+        "piernas": -0.006,
+        "torso": -0.01,
+        "barriga": 0.012
+      },
+      "escala": 0.98,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "casual",
+      "colores": {
+        "arriba": "#f2f2ee",
+        "abajo": "#3b5a85",
+        "zapatos": "#2a2a2e"
+      }
+    },
+    {
+      "id": "protagonista-mujer",
+      "descripcion": "Mujer de 30 años, pelo castaño recogido. El «tú» en femenino",
+      "genero": "mujer",
+      "edad": 30,
+      "cuerpo": "mujer-clara",
+      "piel": "#ffe6d8",
+      "pelo": "pelo-recogido",
+      "barba": null,
+      "colorPelo": "#5a3620",
+      "forma": {
+        "brazos": -0.008,
+        "piernas": -0.004,
+        "torso": -0.006,
+        "barriga": 0
+      },
+      "escala": 0.97,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "casual",
+      "colores": {
+        "arriba": "#f2f2ee",
+        "abajo": "#3b5a85",
+        "zapatos": "#f0f0f0"
+      }
+    },
+    {
+      "id": "alto-barba",
+      "descripcion": "Hombre de 33 años, alto y delgado, barba cuidada y pelo corto con raya",
+      "genero": "hombre",
+      "edad": 33,
+      "cuerpo": "hombre-clara",
+      "piel": "#f6d6bf",
+      "pelo": "pelo-raya",
+      "barba": "barba",
+      "colorPelo": "#2a1c14",
+      "forma": {
+        "brazos": -0.016,
+        "piernas": -0.01,
+        "torso": -0.016,
+        "barriga": 0
+      },
+      "escala": 1.06,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "casual",
+      "colores": {
+        "arriba": "#1f3b73",
+        "abajo": "#22252b",
+        "zapatos": "#111111"
+      }
+    },
+    {
+      "id": "abuelo",
+      "descripcion": "Hombre de 70 años, pelo rapado canoso, barriga y algo encorvado",
+      "genero": "hombre",
+      "edad": 70,
+      "cuerpo": "hombre-clara",
+      "piel": "#f8d9c6",
+      "pelo": "pelo-rapado",
+      "barba": null,
+      "colorPelo": "#d8d6d0",
+      "forma": {
+        "brazos": -0.016,
+        "piernas": -0.01,
+        "torso": -0.012,
+        "barriga": 0.07
+      },
+      "escala": 0.95,
+      "encorvado": 0.35,
+      "vestuarioPorDefecto": "oficina",
+      "colores": {
+        "arriba": "#c9b48a",
+        "abajo": "#5a4a3a",
+        "zapatos": "#3a2a1e"
+      }
+    },
+    {
+      "id": "abuela",
+      "descripcion": "Mujer de 70 años, pelo corto canoso, algo encorvada",
+      "genero": "mujer",
+      "edad": 70,
+      "cuerpo": "mujer-clara",
+      "piel": "#fbe0d2",
+      "pelo": "pelo-rapado-mujer",
+      "barba": null,
+      "colorPelo": "#e4e2de",
+      "forma": {
+        "brazos": -0.008,
+        "piernas": -0.006,
+        "torso": -0.004,
+        "barriga": 0.045
+      },
+      "escala": 0.93,
+      "encorvado": 0.3,
+      "vestuarioPorDefecto": "traje",
+      "colores": {
+        "arriba": "#7a1f3d",
+        "abajo": "#3b1020",
+        "zapatos": "#1a1a1a"
+      }
+    },
+    {
+      "id": "fuerte",
+      "descripcion": "Hombre de 35 años, corpulento y musculoso, pelo rapado",
+      "genero": "hombre",
+      "edad": 35,
+      "cuerpo": "hombre-oscura",
+      "piel": "#ffffff",
+      "pelo": "pelo-rapado",
+      "barba": null,
+      "colorPelo": "#141010",
+      "forma": {
+        "brazos": 0,
+        "piernas": 0,
+        "torso": 0,
+        "barriga": 0.015
+      },
+      "escala": 1.03,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "uniforme",
+      "colores": {
+        "arriba": "#2b3a55",
+        "abajo": "#1c2433",
+        "zapatos": "#111111"
+      }
+    },
+    {
+      "id": "fuerte-mujer",
+      "descripcion": "Mujer de 35 años, atlética, pelo negro recogido",
+      "genero": "mujer",
+      "edad": 35,
+      "cuerpo": "mujer-oscura",
+      "piel": "#ffffff",
+      "pelo": "pelo-recogido",
+      "barba": null,
+      "colorPelo": "#151010",
+      "forma": {
+        "brazos": 0,
+        "piernas": 0,
+        "torso": 0,
+        "barriga": 0
+      },
+      "escala": 1,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "deporte",
+      "colores": {
+        "arriba": "#d6336c",
+        "abajo": "#222222",
+        "zapatos": "#f5f5f5"
+      }
+    },
+    {
+      "id": "joven",
+      "descripcion": "Hombre de 21 años, delgado, pelo corto oscuro. El becario, el estudiante",
+      "genero": "hombre",
+      "edad": 21,
+      "cuerpo": "hombre-clara",
+      "piel": "#e9b996",
+      "pelo": "pelo-raya",
+      "barba": null,
+      "colorPelo": "#1a120d",
+      "forma": {
+        "brazos": -0.02,
+        "piernas": -0.012,
+        "torso": -0.02,
+        "barriga": 0
+      },
+      "escala": 0.97,
+      "encorvado": 0.1,
+      "vestuarioPorDefecto": "casual",
+      "colores": {
+        "arriba": "#e3a32b",
+        "abajo": "#4a5568",
+        "zapatos": "#f0f0f0"
+      }
+    },
+    {
+      "id": "joven-mujer",
+      "descripcion": "Mujer de 22 años, melena larga castaño claro. Influencer, estudiante",
+      "genero": "mujer",
+      "edad": 22,
+      "cuerpo": "mujer-clara",
+      "piel": "#ffe4d4",
+      "pelo": "pelo-largo",
+      "barba": null,
+      "colorPelo": "#8a5a32",
+      "forma": {
+        "brazos": -0.008,
+        "piernas": -0.004,
+        "torso": -0.006,
+        "barriga": 0
+      },
+      "escala": 0.96,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "casual",
+      "colores": {
+        "arriba": "#f4a6c0",
+        "abajo": "#2f3e5c",
+        "zapatos": "#ffffff"
+      }
+    },
+    {
+      "id": "elegante",
+      "descripcion": "Mujer de 45 años, melena oscura, porte elegante. Jefa, reina, invitada",
+      "genero": "mujer",
+      "edad": 45,
+      "cuerpo": "mujer-oscura",
+      "piel": "#ffffff",
+      "pelo": "pelo-largo",
+      "barba": null,
+      "colorPelo": "#1e1410",
+      "forma": {
+        "brazos": -0.006,
+        "piernas": -0.004,
+        "torso": -0.004,
+        "barriga": 0
+      },
+      "escala": 0.99,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "traje",
+      "colores": {
+        "arriba": "#111827",
+        "abajo": "#111827",
+        "zapatos": "#0b0b0b"
+      }
+    },
+    {
+      "id": "oficinista",
+      "descripcion": "Hombre de 45 años, barba entrecana, algo de barriga. Jefe, cliente, contable",
+      "genero": "hombre",
+      "edad": 45,
+      "cuerpo": "hombre-clara",
+      "piel": "#f4d0b8",
+      "pelo": "pelo-rapado",
+      "barba": "barba",
+      "colorPelo": "#6b625a",
+      "forma": {
+        "brazos": -0.014,
+        "piernas": -0.008,
+        "torso": -0.01,
+        "barriga": 0.05
+      },
+      "escala": 0.99,
+      "encorvado": 0.12,
+      "vestuarioPorDefecto": "oficina",
+      "colores": {
+        "arriba": "#cfe0f2",
+        "abajo": "#2d3340",
+        "zapatos": "#2a1d14"
+      }
+    },
+    {
+      "id": "bajito",
+      "descripcion": "Hombre de 40 años, bajito y rechoncho, pelo rapado. Bufón, vecino, camarero",
+      "genero": "hombre",
+      "edad": 40,
+      "cuerpo": "hombre-oscura",
+      "piel": "#ffffff",
+      "pelo": "pelo-rapado",
+      "barba": null,
+      "colorPelo": "#120e0c",
+      "forma": {
+        "brazos": -0.006,
+        "piernas": 0,
+        "torso": 0,
+        "barriga": 0.08
+      },
+      "escala": 0.88,
+      "encorvado": 0.1,
+      "vestuarioPorDefecto": "uniforme",
+      "colores": {
+        "arriba": "#f5f5f5",
+        "abajo": "#111111",
+        "zapatos": "#111111"
+      }
+    }
+  ]
+}

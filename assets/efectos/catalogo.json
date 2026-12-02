@@ -1,0 +1,110 @@
+[
+  {
+    "id": "pedo-corto",
+    "description": "Pedo corto y seco, de los que se oyen en un sitio cerrado.",
+    "prompt": "A short loud fart sound, comedic, dry, close mic, no voice",
+    "duracion": 0.9,
+    "volumen": 0.6,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "pedo-largo",
+    "description": "Pedo largo que sube y baja de tono, de comedia.",
+    "prompt": "A long comedic fart that changes pitch up and down, wet and squeaky at the end, no voice",
+    "duracion": 1.95,
+    "volumen": 0.6,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "disco-rayado",
+    "description": "Disco rayado (scratch de vinilo): la música se corta en seco.",
+    "prompt": "Vinyl record scratch, quick back and forth, comedic stop, no music, no voice",
+    "duracion": 0.55,
+    "volumen": 0.45,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "olfateo",
+    "description": "Tres aspiraciones cortas por la nariz: alguien olfatea el aire.",
+    "prompt": "A person sniffing the air three times through the nose, close mic, no voice",
+    "duracion": 1,
+    "volumen": 0.5,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "grillos",
+    "description": "Grillos en silencio: el momento incómodo.",
+    "prompt": "Crickets chirping in an awkward silence at night, no other sounds",
+    "duracion": 3.2,
+    "volumen": 0.35,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "movil",
+    "description": "Mensaje enviado: un «fiuu» que sube y un toque corto.",
+    "prompt": "Smartphone message sent sound: short upward whoosh and a soft pop, no voice",
+    "duracion": 0.6,
+    "volumen": 0.4,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "impacto",
+    "description": "Golpe de efecto corto y grave: el gancho del principio y los golpes de zoom.",
+    "prompt": "Short dramatic cinematic impact hit, deep boom with a quick whoosh into it, punchy, no music, no voice",
+    "duracion": 1.3,
+    "volumen": 0.4,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "barrido",
+    "description": "Barrido de aire para los cambios de sitio.",
+    "prompt": "Fast whoosh swish transition, clean air swipe, short",
+    "duracion": 0.6,
+    "volumen": 0.3,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "ascensor-ding",
+    "description": "El «ding» del ascensor al llegar a la planta.",
+    "prompt": "Elevator arrival ding, single clear bell chime, no voice",
+    "duracion": 1.8,
+    "volumen": 0.4,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "puertas-ascensor",
+    "description": "Las puertas del ascensor deslizándose, con el golpe suave al final.",
+    "prompt": "Elevator doors sliding open, smooth mechanical whir and a soft thud at the end, no voice",
+    "duracion": 1.3,
+    "volumen": 0.35,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "caida",
+    "description": "Alguien que se cae al suelo: golpe sordo.",
+    "prompt": "A person falling onto the floor, heavy body thud, no voice",
+    "duracion": 0.8,
+    "volumen": 0.5,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "destello",
+    "description": "Destello brillante: un platillo al revés que acaba en chispa.",
+    "prompt": "Bright camera flash sparkle with a short reverse cymbal swell ending in a soft hit, no voice",
+    "duracion": 1.1,
+    "volumen": 0.3,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
+  }
+]

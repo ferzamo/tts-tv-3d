@@ -1,0 +1,279 @@
+{
+  "id": "ascensor",
+  "descripcion": "Ascensor de oficina: cabina de acero y madera de 2 × 1,6 m para 4-5 personas, puertas correderas, rellano con planta y cámara de seguridad en una esquina del techo",
+  "luces": [
+    "fluorescente",
+    "interior-frio"
+  ],
+  "interior": true,
+  "piezas": [
+    {
+      "id": "cabina",
+      "pieza": "propias/cabina-ascensor",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "color": "#7a4a2a"
+    },
+    {
+      "id": "puertas",
+      "pieza": "propias/puertas-ascensor",
+      "pos": [
+        0,
+        0,
+        0.86
+      ]
+    },
+    {
+      "id": "rellano",
+      "pieza": "propias/rellano",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "color": "#e4dccd"
+    }
+  ],
+  "marcas": {
+    "fondo-izq": {
+      "pos": [
+        0.3,
+        0,
+        -0.42
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    },
+    "fondo-der": {
+      "pos": [
+        -0.38,
+        0,
+        -0.45
+      ],
+      "mira": [
+        0.05,
+        0,
+        1
+      ]
+    },
+    "delante-izq": {
+      "pos": [
+        0.32,
+        0,
+        0.32
+      ],
+      "mira": [
+        -0.15,
+        0,
+        1
+      ]
+    },
+    "delante-der": {
+      "pos": [
+        -0.36,
+        0,
+        0.3
+      ],
+      "mira": [
+        0.15,
+        0,
+        1
+      ]
+    },
+    "centro": {
+      "pos": [
+        0,
+        0,
+        -0.05
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    },
+    "puerta": {
+      "pos": [
+        0,
+        0,
+        0.55
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    },
+    "salida-izq": {
+      "pos": [
+        0.45,
+        0,
+        1.7
+      ],
+      "mira": [
+        -0.35,
+        0,
+        -1
+      ]
+    },
+    "salida-der": {
+      "pos": [
+        -0.55,
+        0,
+        2.6
+      ],
+      "mira": [
+        -0.2,
+        0,
+        1
+      ]
+    },
+    "fuera": {
+      "pos": [
+        0.05,
+        0,
+        2.4
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    },
+    "pasillo": {
+      "pos": [
+        -0.1,
+        0,
+        3
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lejos-izq": {
+      "pos": [
+        2.9,
+        0,
+        3.6
+      ],
+      "mira": [
+        1,
+        0,
+        0.3
+      ]
+    },
+    "lejos-der": {
+      "pos": [
+        -2.9,
+        0,
+        4.4
+      ],
+      "mira": [
+        -1,
+        0,
+        0.3
+      ]
+    },
+    "lejos": {
+      "pos": [
+        2.9,
+        0,
+        4.6
+      ],
+      "mira": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "camaras": {
+    "general": {
+      "pos": [
+        0.5,
+        1.8,
+        5.2
+      ],
+      "mira": [
+        0,
+        1.15,
+        -0.2
+      ],
+      "fov": 36
+    },
+    "interior-puerta": {
+      "pos": [
+        -0.82,
+        2.25,
+        -0.7
+      ],
+      "mira": [
+        0.25,
+        1,
+        0.65
+      ],
+      "fov": 66
+    },
+    "seguridad": {
+      "pos": [
+        -0.86,
+        2.34,
+        -0.66
+      ],
+      "mira": [
+        0.15,
+        0.3,
+        0.3
+      ],
+      "fov": 84
+    },
+    "rellano": {
+      "pos": [
+        -1.6,
+        1.6,
+        4.6
+      ],
+      "mira": [
+        0.2,
+        1.1,
+        0.6
+      ],
+      "fov": 40
+    }
+  },
+  "mecanismos": {
+    "puertas": {
+      "pieza": "puertas",
+      "estados": [
+        "abiertas",
+        "cerradas"
+      ],
+      "inicial": "cerradas"
+    }
+  },
+  "lamparas": [
+    {
+      "pos": [
+        0,
+        2.32,
+        0
+      ]
+    },
+    {
+      "pos": [
+        0,
+        2.9,
+        3.2
+      ]
+    }
+  ],
+  "paseantes": null
+}

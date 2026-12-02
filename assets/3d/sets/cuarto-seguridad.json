@@ -1,0 +1,295 @@
+{
+  "id": "cuarto-seguridad",
+  "descripcion": "Cuarto de seguridad del edificio: mesa con tres monitores (el del centro muestra otra cámara), pared de monitores con ruido, silla giratoria, archivador y taza",
+  "luces": [
+    "fluorescente",
+    "interior-frio"
+  ],
+  "interior": true,
+  "piezas": [
+    {
+      "pieza": "propias/habitacion",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "color": "#b9c4cc",
+      "params": {
+        "ancho": 4,
+        "fondo": 3.5,
+        "alto": 2.7,
+        "suelo": "baldosas"
+      }
+    },
+    {
+      "pieza": "propias/mesa",
+      "pos": [
+        0,
+        0,
+        -1.25
+      ],
+      "params": {
+        "ancho": 2
+      }
+    },
+    {
+      "id": "monitor-central",
+      "pieza": "propias/monitor",
+      "pos": [
+        0,
+        0.75,
+        -1.45
+      ],
+      "params": {
+        "ancho": 0.62,
+        "pantalla": true,
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/monitor",
+      "pos": [
+        -0.7,
+        0.75,
+        -1.4
+      ],
+      "rot": [
+        0,
+        22,
+        0
+      ],
+      "params": {
+        "ancho": 0.5,
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/monitor",
+      "pos": [
+        0.7,
+        0.75,
+        -1.4
+      ],
+      "rot": [
+        0,
+        -22,
+        0
+      ],
+      "params": {
+        "ancho": 0.5,
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/pared-monitores",
+      "pos": [
+        0,
+        1.55,
+        -1.7
+      ],
+      "params": {
+        "columnas": 3,
+        "filas": 2,
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/silla-oficina",
+      "pos": [
+        0,
+        0,
+        -0.5
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "pieza": "propias/taza",
+      "pos": [
+        0.48,
+        0.75,
+        -1.02
+      ]
+    },
+    {
+      "pieza": "propias/archivador",
+      "pos": [
+        1.6,
+        0,
+        -1.4
+      ],
+      "params": {
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/puerta",
+      "pos": [
+        -1.96,
+        0,
+        0.7
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "params": {
+        "ocultable": true
+      }
+    },
+    {
+      "pieza": "propias/cartel",
+      "pos": [
+        1.98,
+        1.55,
+        0.2
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "color": "#f2c94c",
+      "params": {
+        "ancho": 0.9,
+        "alto": 0.45,
+        "texto": "SEGURIDAD",
+        "ocultable": true
+      }
+    }
+  ],
+  "marcas": {
+    "silla": {
+      "pos": [
+        0,
+        0,
+        -0.66
+      ],
+      "mira": [
+        0,
+        0,
+        -1
+      ],
+      "postura": "sentado",
+      "necesita": "silla"
+    },
+    "puerta": {
+      "pos": [
+        -1.4,
+        0,
+        0.7
+      ],
+      "mira": [
+        1,
+        0,
+        0
+      ]
+    },
+    "centro": {
+      "pos": [
+        0.2,
+        0,
+        0.6
+      ],
+      "mira": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "monitor": {
+      "pos": [
+        0,
+        -0.25,
+        -1.45
+      ],
+      "mira": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "camaras": {
+    "general": {
+      "pos": [
+        1.55,
+        1.95,
+        1.45
+      ],
+      "mira": [
+        0,
+        0.95,
+        -0.9
+      ],
+      "fov": 46
+    },
+    "sobre-hombro": {
+      "pos": [
+        -0.55,
+        1.5,
+        0.75
+      ],
+      "mira": [
+        0,
+        1.1,
+        -0.95
+      ],
+      "fov": 40
+    },
+    "monitor-cerca": {
+      "pos": [
+        0.02,
+        1.08,
+        -0.82
+      ],
+      "mira": [
+        0,
+        1.05,
+        -1.45
+      ],
+      "fov": 34
+    },
+    "frente": {
+      "pos": [
+        0.25,
+        1.2,
+        -1.6
+      ],
+      "mira": [
+        0,
+        0.95,
+        -0.45
+      ],
+      "fov": 44
+    }
+  },
+  "pantallas": {
+    "monitor": {
+      "pieza": "monitor-central",
+      "descripcion": "Monitor central de la mesa: muestra lo que ve una cámara de otro set (la de seguridad del ascensor)"
+    }
+  },
+  "lamparas": [
+    {
+      "pos": [
+        0,
+        2.62,
+        -0.7
+      ]
+    },
+    {
+      "pos": [
+        0,
+        2.62,
+        0.9
+      ]
+    }
+  ],
+  "paseantes": null
+}

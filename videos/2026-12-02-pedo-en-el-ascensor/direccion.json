@@ -1,0 +1,956 @@
+[
+  {
+    "frase": 0,
+    "plano": "general",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": "pedo-corto",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "rigido",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 1,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "mirar-techo",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 2,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "golpe-zoom",
+    "sonido": "disco-rayado",
+    "rotulo": "ERROR",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "mirar-techo",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 3,
+    "plano": "general",
+    "sujeto": null,
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "mirar-techo",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 4,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": "olfateo",
+    "rotulo": "PASO 1",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "olfatear",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 5,
+    "plano": "medio",
+    "sujeto": "senora",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "olfatear",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 6,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "PASO 2",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "quieto-nervioso",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 7,
+    "plano": "medio",
+    "sujeto": "becario",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "becario",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 8,
+    "plano": "primer-plano",
+    "sujeto": "becario",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "becario",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 9,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "negar-cabeza",
+        "destino": null,
+        "miraA": "becario",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "becario",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 10,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "PASO 3",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "hablar",
+        "destino": null,
+        "miraA": "senora",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 9,
+      "plano": "primer-plano",
+      "sujeto": "senora"
+    }
+  },
+  {
+    "frase": 11,
+    "plano": "general",
+    "sujeto": null,
+    "camara": null,
+    "movimiento": "orbita",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "senora",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 12,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "PASO 4",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "bailar-1",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 13,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "interior-puerta",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": {
+      "puertas": "abiertas"
+    },
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "rigido",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 14,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "congelar",
+    "sonido": "disco-rayado",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "rigido",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 15,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "general",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "usted-primero",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "delante-izq",
+        "animacion": "andar",
+        "destino": "salida-izq",
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "delante-der",
+        "animacion": "andar",
+        "destino": "salida-der",
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "fondo-der",
+        "animacion": "andar",
+        "destino": "pasillo",
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 16,
+    "plano": "medio",
+    "sujeto": "senora",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "abanicar",
+        "destino": null,
+        "miraA": "senora",
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "salida-izq",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "tu",
+        "objeto": null
+      },
+      {
+        "id": "becario",
+        "marca": "salida-der",
+        "animacion": "andar",
+        "destino": "lejos-der",
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "jefe",
+        "marca": "pasillo",
+        "animacion": "andar",
+        "destino": "lejos",
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 5,
+      "plano": "primer-plano",
+      "sujeto": "tu"
+    }
+  },
+  {
+    "frase": 17,
+    "plano": "camara-set",
+    "sujeto": "tu",
+    "camara": "rellano",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fondo-izq",
+        "animacion": "andar-elegante",
+        "destino": "fuera",
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "senora",
+        "marca": "salida-izq",
+        "animacion": "andar",
+        "destino": "lejos-izq",
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 18,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": "grillos",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "fuera",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 19,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "seguridad",
+    "movimiento": "fija",
+    "efecto": "camara-seguridad",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": {
+      "frase": 1
+    },
+    "actores": [],
+    "segundoPlano": null
+  },
+  {
+    "frase": 20,
+    "plano": "camara-set",
+    "sujeto": "guardia",
+    "camara": "sobre-hombro",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": {
+      "donde": "monitor",
+      "muestra": "seguridad",
+      "set": "ascensor"
+    },
+    "mecanismos": null,
+    "repite": {
+      "frase": 1,
+      "set": "ascensor"
+    },
+    "actores": [
+      {
+        "id": "guardia",
+        "marca": "silla",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": "monitor",
+        "objeto": "bocadillo"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 21,
+    "plano": "medio",
+    "sujeto": "guardia",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": "movil",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "guardia",
+        "marca": "silla",
+        "animacion": "sentado-reirse-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  }
+]

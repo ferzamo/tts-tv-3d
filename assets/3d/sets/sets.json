@@ -1,0 +1,4 @@
+[
+  { "id": "ascensor", "descripcion": "Ascensor de oficina con rellano y cámara de seguridad en el techo", "luces": ["fluorescente", "interior-frio"] },
+  { "id": "cuarto-seguridad", "descripcion": "Cuarto de seguridad con monitores; el central puede mostrar otra cámara", "luces": ["fluorescente", "interior-frio"] }
+]

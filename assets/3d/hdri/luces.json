@@ -1,0 +1,203 @@
+[
+  {
+    "id": "dia",
+    "descripcion": "Exterior de día, sol alto y cielo azul",
+    "fondo": "#9cc8ee",
+    "ambiente": 0.85,
+    "exposicion": 1,
+    "hemisferio": {
+      "cielo": "#cfe6ff",
+      "suelo": "#6b6a5e",
+      "intensidad": 0.6
+    },
+    "sol": {
+      "color": "#fff3dc",
+      "intensidad": 3.2,
+      "direccion": [
+        -0.5,
+        -1,
+        -0.35
+      ]
+    },
+    "lamparas": {
+      "color": "#fff4e0",
+      "intensidad": 0
+    },
+    "niebla": {
+      "color": "#bcd6ee",
+      "cerca": 25,
+      "lejos": 90
+    },
+    "bloom": {
+      "intensidad": 0.35,
+      "umbral": 0.9
+    },
+    "calidez": 0
+  },
+  {
+    "id": "atardecer",
+    "descripcion": "Exterior al atardecer, luz naranja y rasante",
+    "fondo": "#f0a56f",
+    "ambiente": 0.55,
+    "exposicion": 1.05,
+    "hemisferio": {
+      "cielo": "#ffc49a",
+      "suelo": "#4d3b33",
+      "intensidad": 0.45
+    },
+    "sol": {
+      "color": "#ffb070",
+      "intensidad": 2.4,
+      "direccion": [
+        -0.9,
+        -0.35,
+        -0.2
+      ]
+    },
+    "lamparas": {
+      "color": "#ffcf8a",
+      "intensidad": 3
+    },
+    "niebla": {
+      "color": "#e9a27a",
+      "cerca": 20,
+      "lejos": 80
+    },
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": 0.3
+  },
+  {
+    "id": "noche",
+    "descripcion": "Exterior de noche: farolas, ventanas y faros encendidos",
+    "fondo": "#0b1222",
+    "ambiente": 0.18,
+    "exposicion": 1.1,
+    "hemisferio": {
+      "cielo": "#2a3a66",
+      "suelo": "#0e0e12",
+      "intensidad": 0.25
+    },
+    "sol": {
+      "color": "#9fb4ff",
+      "intensidad": 0.35,
+      "direccion": [
+        0.3,
+        -1,
+        0.4
+      ]
+    },
+    "lamparas": {
+      "color": "#ffc27a",
+      "intensidad": 8
+    },
+    "niebla": {
+      "color": "#0b1222",
+      "cerca": 12,
+      "lejos": 60
+    },
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": 0.2
+  },
+  {
+    "id": "interior-calido",
+    "descripcion": "Interior de casa con luz cálida de lámparas",
+    "fondo": "#2a211b",
+    "ambiente": 0.45,
+    "exposicion": 1,
+    "hemisferio": {
+      "cielo": "#ffe3c2",
+      "suelo": "#4a3a2e",
+      "intensidad": 0.35
+    },
+    "sol": null,
+    "lamparas": {
+      "color": "#ffd6a0",
+      "intensidad": 5
+    },
+    "niebla": null,
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": 0.25
+  },
+  {
+    "id": "interior-frio",
+    "descripcion": "Interior de oficina con luz blanca fría",
+    "fondo": "#1e242c",
+    "ambiente": 0.5,
+    "exposicion": 1,
+    "hemisferio": {
+      "cielo": "#e6f0ff",
+      "suelo": "#3e4248",
+      "intensidad": 0.35
+    },
+    "sol": null,
+    "lamparas": {
+      "color": "#e8f1ff",
+      "intensidad": 5
+    },
+    "niebla": null,
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": -0.1
+  },
+  {
+    "id": "fluorescente",
+    "descripcion": "Tubos fluorescentes: ascensores, pasillos, cuartos sin ventanas",
+    "fondo": "#1b2026",
+    "ambiente": 0.55,
+    "exposicion": 1.05,
+    "hemisferio": {
+      "cielo": "#f1f7ff",
+      "suelo": "#50524e",
+      "intensidad": 0.4
+    },
+    "sol": null,
+    "lamparas": {
+      "color": "#f2f7ff",
+      "intensidad": 4.5
+    },
+    "niebla": null,
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": -0.05
+  },
+  {
+    "id": "velas",
+    "descripcion": "Interior medieval a la luz de velas y antorchas",
+    "fondo": "#120b07",
+    "ambiente": 0.16,
+    "exposicion": 1.1,
+    "hemisferio": {
+      "cielo": "#ffb26b",
+      "suelo": "#1a120c",
+      "intensidad": 0.22
+    },
+    "sol": null,
+    "lamparas": {
+      "color": "#ff9d4a",
+      "intensidad": 6
+    },
+    "niebla": {
+      "color": "#120b07",
+      "cerca": 8,
+      "lejos": 30
+    },
+    "bloom": {
+      "intensidad": 0.45,
+      "umbral": 0.9
+    },
+    "calidez": 0.45
+  }
+]

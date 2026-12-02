@@ -1,0 +1,511 @@
+[
+  {
+    "id": "quieto",
+    "clip": "quieto",
+    "descripcion": "De pie, quieto, respirando",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "hablar",
+    "clip": "hablar",
+    "descripcion": "De pie, gesticulando con las manos como si explicara algo",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "brazos-cruzados",
+    "clip": "brazos-cruzados",
+    "descripcion": "De pie con los brazos cruzados",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas"
+  },
+  {
+    "id": "hablar-movil",
+    "clip": "hablar-movil",
+    "descripcion": "De pie hablando por el móvil, pegado a la oreja",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "negar-cabeza",
+    "clip": "negar-cabeza",
+    "descripcion": "Niega con la cabeza, desaprobando",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "asentir",
+    "clip": "asentir",
+    "descripcion": "Asiente con la cabeza",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "llamar-a-alguien",
+    "clip": "llamar-a-alguien",
+    "descripcion": "Llama a alguien a voces con la mano en la boca",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "andar",
+    "clip": "andar",
+    "descripcion": "Andar normal",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 0.97
+  },
+  {
+    "id": "andar-elegante",
+    "clip": "andar-elegante",
+    "descripcion": "Andar estirado y formal",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 0.97
+  },
+  {
+    "id": "andar-sigiloso",
+    "clip": "andar-sigiloso",
+    "descripcion": "Andar agachado, a hurtadillas",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 0.75
+  },
+  {
+    "id": "andar-cargando",
+    "clip": "andar-cargando",
+    "descripcion": "Andar cargando algo con las dos manos",
+    "bucle": true,
+    "avanza": true,
+    "manos": "ocupadas",
+    "velocidad": 0.65,
+    "necesita": "objeto"
+  },
+  {
+    "id": "trotar",
+    "clip": "trotar",
+    "descripcion": "Trotar, haciendo footing",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 2.6
+  },
+  {
+    "id": "correr",
+    "clip": "correr",
+    "descripcion": "Correr a toda velocidad",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 5.5
+  },
+  {
+    "id": "agacharse",
+    "clip": "agacharse",
+    "descripcion": "Agachado en cuclillas, escondido",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "bailar-1",
+    "clip": "bailar-1",
+    "descripcion": "Bailar animado",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "sentarse",
+    "clip": "sentarse",
+    "descripcion": "Sentarse en una silla",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres",
+    "necesita": "silla"
+  },
+  {
+    "id": "sentado",
+    "clip": "sentado",
+    "descripcion": "Sentado en una silla, quieto",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "necesita": "silla"
+  },
+  {
+    "id": "sentado-hablar",
+    "clip": "sentado-hablar",
+    "descripcion": "Sentado, gesticulando al hablar",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "necesita": "silla"
+  },
+  {
+    "id": "levantarse",
+    "clip": "levantarse",
+    "descripcion": "Levantarse de una silla",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres",
+    "necesita": "silla"
+  },
+  {
+    "id": "conducir",
+    "clip": "conducir",
+    "descripcion": "Sentado conduciendo con las manos en el volante",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "volante"
+  },
+  {
+    "id": "comer",
+    "clip": "comer",
+    "descripcion": "Llevarse comida o bebida a la boca",
+    "bucle": false,
+    "avanza": false,
+    "manos": "ocupadas"
+  },
+  {
+    "id": "pulsar-boton",
+    "clip": "pulsar-boton",
+    "descripcion": "Pulsar un botón o manipular algo delante",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "coger-objeto",
+    "clip": "coger-objeto",
+    "descripcion": "Coger algo de una mesa",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "empujar",
+    "clip": "empujar",
+    "descripcion": "Empujar algo pesado",
+    "bucle": true,
+    "avanza": true,
+    "manos": "ocupadas",
+    "velocidad": 0.3
+  },
+  {
+    "id": "lanzar",
+    "clip": "lanzar",
+    "descripcion": "Lanzar algo por encima del hombro",
+    "bucle": false,
+    "avanza": false,
+    "manos": "ocupadas"
+  },
+  {
+    "id": "saltar",
+    "clip": "saltar",
+    "descripcion": "Saltar en el sitio",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "arrodillarse",
+    "clip": "arrodillarse",
+    "descripcion": "De rodillas, arreglando algo en el suelo",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "caerse",
+    "clip": "caerse",
+    "descripcion": "Caerse de espaldas, derrotado",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "recibir-golpe",
+    "clip": "recibir-golpe",
+    "descripcion": "Recibir un golpe en el pecho",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "golpe-cabeza",
+    "clip": "golpe-cabeza",
+    "descripcion": "Recibir un golpe en la cabeza",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "salir-despedido",
+    "clip": "salir-despedido",
+    "descripcion": "Salir despedido hacia atrás",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "levantarse-del-suelo",
+    "clip": "levantarse-del-suelo",
+    "descripcion": "Levantarse desde tumbado",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "puñetazo",
+    "clip": "puñetazo",
+    "descripcion": "Dar un puñetazo",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "espada-quieto",
+    "clip": "espada-quieto",
+    "descripcion": "En guardia con espada",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "espada-ataque",
+    "clip": "espada-ataque",
+    "descripcion": "Ataque con espada",
+    "bucle": false,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "espada-defensa",
+    "clip": "espada-defensa",
+    "descripcion": "Bloquear con espada",
+    "bucle": false,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "escudo-quieto",
+    "clip": "escudo-quieto",
+    "descripcion": "En guardia con escudo",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "antorcha",
+    "clip": "antorcha",
+    "descripcion": "De pie sujetando una antorcha en alto",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "necesita": "objeto"
+  },
+  {
+    "id": "conjuro",
+    "clip": "conjuro",
+    "descripcion": "Extender el brazo hacia delante con fuerza, como lanzando un hechizo",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "rascarse",
+    "clip": "rascarse",
+    "descripcion": "Rascarse, encorvado",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "andar-zombi",
+    "clip": "andar-zombi",
+    "descripcion": "Andar arrastrando los pies, como un zombi",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 1.05
+  },
+  {
+    "id": "abrir-cofre",
+    "clip": "abrir-cofre",
+    "descripcion": "Abrir algo agachado",
+    "bucle": false,
+    "avanza": false,
+    "manos": "libres"
+  },
+  {
+    "id": "regar",
+    "clip": "regar",
+    "descripcion": "Regar plantas",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas"
+  },
+  {
+    "id": "talar",
+    "clip": "talar",
+    "descripcion": "Dar hachazos",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas"
+  },
+  {
+    "id": "nadar",
+    "clip": "nadar",
+    "descripcion": "Nadar a crol",
+    "bucle": true,
+    "avanza": true,
+    "manos": "libres",
+    "velocidad": 2.17
+  },
+  {
+    "id": "olfatear",
+    "clip": "quieto",
+    "descripcion": "Olfatea el aire con la barbilla alta, tres aspiraciones cortas",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "olfatear"
+  },
+  {
+    "id": "mirar-techo",
+    "clip": "quieto",
+    "descripcion": "Mira al techo muy quieto, disimulando",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "mirar-techo"
+  },
+  {
+    "id": "rigido",
+    "clip": "quieto",
+    "descripcion": "De pie, rígido, con los brazos pegados al cuerpo",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "rigido"
+  },
+  {
+    "id": "quieto-nervioso",
+    "clip": "quieto",
+    "descripcion": "De pie, mirando a un lado y a otro a saltos",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "nervioso"
+  },
+  {
+    "id": "abanicar",
+    "clip": "quieto",
+    "descripcion": "Abanica el aire delante de la cara: «qué barbaridad»",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "gesto": "abanicar"
+  },
+  {
+    "id": "taparse-nariz",
+    "clip": "quieto",
+    "descripcion": "Se tapa la nariz con la mano",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "gesto": "taparse-nariz"
+  },
+  {
+    "id": "usted-primero",
+    "clip": "quieto",
+    "descripcion": "Gesto educado de «usted primero» hacia la puerta, con leve reverencia",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "gesto": "usted-primero"
+  },
+  {
+    "id": "señalar",
+    "clip": "quieto",
+    "descripcion": "Señala con el brazo estirado a lo que mira (miraA)",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "gesto": "señalar"
+  },
+  {
+    "id": "mirar-movil",
+    "clip": "quieto",
+    "descripcion": "Mira el móvil a la altura del pecho (ponle objeto movil)",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "mirar-movil"
+  },
+  {
+    "id": "reirse-movil",
+    "clip": "quieto",
+    "descripcion": "Se ríe mirando el móvil (ponle objeto movil)",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "reirse-movil"
+  },
+  {
+    "id": "sentado-mirar-movil",
+    "clip": "sentado",
+    "descripcion": "Sentado, mirando el móvil (ponle objeto movil)",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "mirar-movil",
+    "necesita": "silla"
+  },
+  {
+    "id": "sentado-reirse-movil",
+    "clip": "sentado",
+    "descripcion": "Sentado, riéndose con el móvil (ponle objeto movil)",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "reirse-movil",
+    "necesita": "silla"
+  },
+  {
+    "id": "encogerse-hombros",
+    "clip": "quieto",
+    "descripcion": "Se encoge de hombros: «yo no sé nada»",
+    "bucle": true,
+    "avanza": false,
+    "manos": "libres",
+    "gesto": "encogerse-hombros"
+  },
+  {
+    "id": "facepalm",
+    "clip": "quieto",
+    "descripcion": "Se lleva la mano a la frente",
+    "bucle": true,
+    "avanza": false,
+    "manos": "ocupadas",
+    "gesto": "facepalm"
+  }
+]
