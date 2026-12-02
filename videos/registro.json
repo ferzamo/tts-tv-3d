@@ -1,4 +1,25 @@
 {
-  "videos": [],
+  "videos": [
+    {
+      "id": "2026-12-02-pedo-en-el-ascensor",
+      "tema": "sin-que-te-pillen",
+      "titulo": "Cómo tirarte un pedo sin que te echen la culpa",
+      "premisa": "Guía paso a paso, muy seria, para sobrevivir a un pedo en un ascensor lleno",
+      "famosos": [],
+      "sets": [
+        "ascensor",
+        "cuarto-seguridad"
+      ],
+      "protagonista": "protagonista",
+      "created": "2026-12-02",
+      "published": {
+        "date": "2026-12-02",
+        "hora": 8,
+        "at": "2026-12-02T10:58:14.350Z",
+        "run": "https://github.com/ferzamo/tts-tv-3d/actions/runs/46866440483",
+        "telegram": true
+      }
+    }
+  ],
   "avisos": {}
 }
