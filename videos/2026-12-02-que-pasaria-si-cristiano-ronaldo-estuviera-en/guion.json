@@ -51,54 +51,6 @@
       "accesorios": []
     }
   ],
-  "setsNuevos": [
-    {
-      "id": "sotano-juego",
-      "descripcion": "Sótano sucio de azulejos blancos manchados con tuberías por las paredes y una puerta metálica de salida. A un lado, una tele vieja sobre un carrito (un monitor que muestra la cámara de la oficina) y una mesa metálica; al fondo, un espejo de cuerpo entero en la pared y una portería pintada con tiza en la pared opuesta, junto a una silla vieja de madera.",
-      "interior": true,
-      "luces": [
-        "fluorescente",
-        "interior-frio"
-      ],
-      "sitios": [
-        {
-          "id": "centro",
-          "descripcion": "Centro del sótano, bajo el fluorescente",
-          "sentado": false
-        },
-        {
-          "id": "tele",
-          "descripcion": "Delante de la tele vieja sobre el carrito",
-          "sentado": false
-        },
-        {
-          "id": "mesa",
-          "descripcion": "Junto a la mesa metálica",
-          "sentado": false
-        },
-        {
-          "id": "espejo",
-          "descripcion": "Delante del espejo de cuerpo entero, al fondo",
-          "sentado": false
-        },
-        {
-          "id": "porteria",
-          "descripcion": "Delante de la portería pintada con tiza en la pared",
-          "sentado": false
-        },
-        {
-          "id": "silla",
-          "descripcion": "Silla vieja de madera junto a las tuberías",
-          "sentado": true
-        },
-        {
-          "id": "puerta",
-          "descripcion": "Puerta metálica de salida",
-          "sentado": false
-        }
-      ]
-    }
-  ],
   "sets": [
     "sotano-juego",
     "oficina"

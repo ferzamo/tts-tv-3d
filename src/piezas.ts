@@ -310,7 +310,325 @@ const cartel = (p: Params): PiezaHecha => {
   return { objeto: g };
 };
 
+// ───────────── Sótano ─────────────
+
+/** Azar fijo (siempre sale igual) para repartir manchas. */
+const azar = (i: number) => {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/** Mancha translúcida pegada a una superficie (plano que mira a +Z antes de girarlo). */
+const mancha = (
+  padre: THREE.Object3D,
+  [w, h]: [number, number],
+  pos: [number, number, number],
+  rot: [number, number, number],
+  color: string,
+  opacidad: number,
+  ocultable = true,
+  redonda = false,
+) => {
+  const forma = redonda ? new THREE.CircleGeometry(0.5, 24).scale(w, h, 1) : new THREE.PlaneGeometry(w, h);
+  const m = new THREE.Mesh(forma, new THREE.MeshStandardMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, roughness: 0.9 }));
+  m.position.set(...pos);
+  m.rotation.set(...rot);
+  m.receiveShadow = true;
+  if (ocultable) m.userData.ocultable = true;
+  padre.add(m);
+  return m;
+};
+
+/**
+ * Sótano cerrado: suelo de cemento con sumidero, paredes de azulejo blanco manchadas (humedad,
+ * churretes y mugre abajo), techo de cemento y fluorescentes desnudos colgados.
+ * Params: ancho, fondo, alto, tubos ([[x, z], …] de los fluorescentes).
+ */
+const sotano = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 5;
+  const D = (p.fondo as number) ?? 5;
+  const H = (p.alto as number) ?? 2.6;
+  const azulejo = (largo: number) => std({ map: baldosas((p.color as string) ?? "#e4e2d8", "#9b9586", 8, [largo / 1.2, H / 1.2]), roughness: 0.35 });
+  caja(g, [W, 0.05, D], [0, -0.025, 0], std({ map: granito("#6d6b64", [3, 3]), roughness: 0.85 }), { sombra: false });
+  caja(g, [W, H, 0.08], [0, H / 2, -D / 2 - 0.04], azulejo(W), { ocultable: true });
+  caja(g, [W, H, 0.08], [0, H / 2, D / 2 + 0.04], azulejo(W), { ocultable: true });
+  caja(g, [0.08, H, D], [-W / 2 - 0.04, H / 2, 0], azulejo(D), { ocultable: true });
+  caja(g, [0.08, H, D], [W / 2 + 0.04, H / 2, 0], azulejo(D), { ocultable: true });
+  caja(g, [W, 0.05, D], [0, H + 0.025, 0], std({ map: pintura("#77756f", [2, 2]), roughness: 0.95 }), { ocultable: true, sombra: false });
+  // Sumidero en el suelo y manchas de humedad.
+  const sumidero = cilindro(g, 0.12, 0.01, [0.6, 0.004, 0.9], [0, 0, 0], std({ color: "#2a2a28", metalness: 0.6, roughness: 0.5 }));
+  sumidero.castShadow = false;
+  for (let i = 0; i < 6; i++) {
+    const r = 0.4 + azar(i + 300) * 0.9;
+    mancha(g, [r, r * (0.6 + azar(i + 310) * 0.5)], [(azar(i + 320) - 0.5) * (W - 1), 0.003, (azar(i + 330) - 0.5) * (D - 1)], [-Math.PI / 2, 0, azar(i + 340) * 3], "#3a3326", 0.2, false, true);
+  }
+  // Paredes: mugre abajo, manchas de humedad y churretes que bajan.
+  const paredes: { largo: number; pos: (u: number, y: number) => [number, number, number]; rot: [number, number, number] }[] = [
+    { largo: W, pos: (u, y) => [u, y, -D / 2 + 0.006], rot: [0, 0, 0] },
+    { largo: W, pos: (u, y) => [u, y, D / 2 - 0.006], rot: [0, Math.PI, 0] },
+    { largo: D, pos: (u, y) => [-W / 2 + 0.006, y, u], rot: [0, Math.PI / 2, 0] },
+    { largo: D, pos: (u, y) => [W / 2 - 0.006, y, u], rot: [0, -Math.PI / 2, 0] },
+  ];
+  paredes.forEach((pared, k) => {
+    mancha(g, [pared.largo, 0.35], pared.pos(0, 0.175), pared.rot, "#4a3f2c", 0.35);
+    mancha(g, [pared.largo, 0.12], pared.pos(0, 0.06), pared.rot, "#2e281d", 0.4);
+    for (let i = 0; i < 5; i++) {
+      const s = k * 50 + i * 7;
+      const u = (azar(s) - 0.5) * (pared.largo - 0.6);
+      const w = 0.35 + azar(s + 1) * 0.7;
+      const h = 0.3 + azar(s + 2) * 0.6;
+      const y = H - 0.1 - h / 2 - azar(s + 3) * 0.5;
+      mancha(g, [w, h], pared.pos(u, y), pared.rot, "#6b5a36", 0.22 + azar(s + 4) * 0.15, true, true);
+      // Churretes de óxido que bajan de la mancha.
+      for (let j = 0; j < 3; j++) {
+        const largo = 0.4 + azar(s + 10 + j) * 1.1;
+        mancha(g, [0.03 + azar(s + 20 + j) * 0.03, largo], pared.pos(u + (azar(s + 30 + j) - 0.5) * w * 0.8, y - h / 2 - largo / 2 + 0.1), pared.rot, "#7a4f2a", 0.25);
+      }
+    }
+  });
+  // Fluorescentes desnudos colgando del techo.
+  const tubos = (p.tubos as [number, number][]) ?? [[0, 0]];
+  const chapa = std({ color: "#9aa0a2", metalness: 0.6, roughness: 0.4 });
+  for (const [x, z] of tubos) {
+    caja(g, [1.25, 0.04, 0.12], [x, H - 0.3, z], chapa, { ocultable: true, sombra: false });
+    for (const dx of [-0.5, 0.5]) cilindro(g, 0.005, 0.28, [x + dx, H - 0.14, z], [0, 0, 0], chapa).userData.ocultable = true;
+    const tubo = cilindro(g, 0.022, 1.2, [x, H - 0.345, z], [0, 0, Math.PI / 2], emisivo("#f2fbff", 2.2));
+    tubo.castShadow = false;
+    tubo.userData.ocultable = true;
+  }
+  return { objeto: g };
+};
+
+/**
+ * Tuberías oxidadas a lo largo de una pared (la base de la pieza pegada a la pared, salen hacia +Z):
+ * dos tubos horizontales arriba y una bajante hasta el suelo con su llave de paso.
+ * Params: largo, bajante (x de la bajante; null sin ella).
+ */
+const tuberias = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const L = (p.largo as number) ?? 5;
+  const bajante = p.bajante === null ? null : ((p.bajante as number) ?? -L / 2 + 0.4);
+  const oxido = std({ color: (p.color as string) ?? "#6f4a30", metalness: 0.55, roughness: 0.65 });
+  const oxidoClaro = std({ color: "#8a5a35", metalness: 0.5, roughness: 0.7 });
+  const gris = std({ color: "#5f6366", metalness: 0.6, roughness: 0.5 });
+  cilindro(g, 0.055, L, [0, 2.3, 0.12], [0, 0, Math.PI / 2], oxido);
+  cilindro(g, 0.035, L, [0, 2.1, 0.09], [0, 0, Math.PI / 2], gris);
+  for (let x = -L / 2 + 0.5; x < L / 2; x += 1) {
+    cilindro(g, 0.068, 0.08, [x, 2.3, 0.12], [0, 0, Math.PI / 2], oxidoClaro);
+    caja(g, [0.04, 0.3, 0.14], [x + 0.1, 2.2, 0.07], gris);
+  }
+  if (bajante !== null) {
+    cilindro(g, 0.045, 2.3, [bajante, 1.15, 0.12], [0, 0, 0], oxido);
+    cilindro(g, 0.058, 0.08, [bajante, 2.3, 0.12], [0, 0, 0], oxidoClaro);
+    cilindro(g, 0.058, 0.08, [bajante, 0.04, 0.12], [0, 0, 0], oxidoClaro);
+    cilindro(g, 0.058, 0.12, [bajante, 1.0, 0.12], [0, 0, 0], oxidoClaro);
+    // Llave de paso: vástago y volante rojo.
+    cilindro(g, 0.012, 0.12, [bajante, 1.0, 0.2], [Math.PI / 2, 0, 0], gris);
+    const volante = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 8, 20), std({ color: "#9b1c1c", roughness: 0.5 }));
+    volante.position.set(bajante, 1.0, 0.26);
+    volante.castShadow = true;
+    g.add(volante);
+    for (const y of [0.5, 1.6]) caja(g, [0.14, 0.03, 0.14], [bajante, y, 0.07], gris);
+  }
+  return { objeto: g };
+};
+
+/** Puerta metálica de salida con marco, barra antipánico y el letrero verde de SALIDA encima. */
+const puertaMetalica = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const hoja = std({ map: aceroCepillado([1, 2]), color: (p.color as string) ?? "#7f8c86", metalness: 0.55, roughness: 0.5 });
+  const marco = std({ color: "#3b3f40", metalness: 0.6, roughness: 0.45 });
+  const W = 1.0;
+  const H = 2.1;
+  caja(g, [W, H, 0.05], [0, H / 2, 0.025], hoja);
+  caja(g, [0.08, H + 0.08, 0.08], [-W / 2 - 0.04, (H + 0.08) / 2, 0.04], marco);
+  caja(g, [0.08, H + 0.08, 0.08], [W / 2 + 0.04, (H + 0.08) / 2, 0.04], marco);
+  caja(g, [W + 0.16, 0.08, 0.08], [0, H + 0.04, 0.04], marco);
+  // Refuerzos, mirilla enrejada y barra antipánico.
+  for (const y of [0.35, 1.75]) caja(g, [W - 0.1, 0.06, 0.02], [0, y, 0.06], marco);
+  caja(g, [0.3, 0.3, 0.01], [0, 1.6, 0.052], std({ color: "#1c2022", roughness: 0.3 }));
+  for (const dx of [-0.075, 0, 0.075]) caja(g, [0.015, 0.3, 0.02], [dx, 1.6, 0.06], marco);
+  caja(g, [W - 0.2, 0.05, 0.05], [0, 1.0, 0.11], std({ color: "#b8bcbf", metalness: 0.85, roughness: 0.25 }));
+  for (const x of [-(W - 0.25) / 2, (W - 0.25) / 2]) caja(g, [0.04, 0.08, 0.08], [x, 1.0, 0.08], marco);
+  // Letrero de SALIDA encendido.
+  caja(g, [0.42, 0.16, 0.06], [0, H + 0.22, 0.04], std({ color: "#e8e8e2" }));
+  const letrero = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.12), new THREE.MeshBasicMaterial({ map: textoTextura("SALIDA", "#ffffff", "#169c46", 384, 128), toneMapped: false }));
+  letrero.position.set(0, H + 0.22, 0.072);
+  g.add(letrero);
+  if (p.ocultable) g.traverse((o) => ((o as THREE.Mesh).isMesh ? (o.userData.ocultable = true) : null));
+  return { objeto: g };
+};
+
+/**
+ * Tele vieja de tubo sobre un carrito metálico con ruedas (vídeo en la balda de abajo y antena de
+ * cuernos). Con params.pantalla su cristal puede mostrar otra cámara. Mira a +Z.
+ */
+const teleCarrito = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const metal = std({ color: "#4b5054", metalness: 0.6, roughness: 0.45 });
+  const plastico = std({ color: (p.color as string) ?? "#57534b", roughness: 0.55 });
+  const negro = std({ color: "#161616", roughness: 0.4 });
+  // Carrito: dos baldas, cuatro patas y ruedas.
+  const CW = 0.75,
+    CD = 0.5,
+    CH = 0.78;
+  for (const y of [0.16, CH - 0.02]) caja(g, [CW, 0.03, CD], [0, y, 0], metal);
+  for (const x of [-CW / 2 + 0.02, CW / 2 - 0.02])
+    for (const z of [-CD / 2 + 0.02, CD / 2 - 0.02]) {
+      caja(g, [0.03, CH - 0.06, 0.03], [x, 0.06 + (CH - 0.06) / 2, z], metal);
+      cilindro(g, 0.035, 0.025, [x, 0.035, z], [0, 0, Math.PI / 2], negro);
+    }
+  caja(g, [0.42, 0.09, 0.32], [0, 0.22, 0.02], negro);
+  caja(g, [0.2, 0.012, 0.004], [-0.05, 0.23, 0.182], std({ color: "#3a3a3a" }));
+  // La tele: caja gruesa con culo de tubo, marco y cristal.
+  const TW = 0.62,
+    TH = 0.5;
+  const base = CH;
+  caja(g, [TW, TH, 0.36], [0, base + TH / 2, 0.06], plastico);
+  caja(g, [TW * 0.7, TH * 0.75, 0.22], [0, base + TH * 0.42, -0.2], plastico);
+  caja(g, [TW - 0.12, TH - 0.1, 0.01], [-0.04, base + TH / 2 + 0.01, 0.245], negro);
+  for (let i = 0; i < 3; i++) cilindro(g, 0.012, 0.01, [TW / 2 - 0.045, base + 0.12 + i * 0.07, 0.245], [Math.PI / 2, 0, 0], negro);
+  const SW = TW - 0.16;
+  const SH = TH - 0.15;
+  const superficie = new THREE.Mesh(
+    new THREE.PlaneGeometry(SW, SH),
+    new THREE.MeshBasicMaterial({ map: ruidoMonitor(), color: new THREE.Color(1.5, 1.6, 1.5), toneMapped: false }),
+  );
+  superficie.position.set(-0.04, base + TH / 2 + 0.01, 0.252);
+  superficie.name = "pantalla";
+  g.add(superficie);
+  // Antena de cuernos.
+  caja(g, [0.12, 0.03, 0.08], [0.05, base + TH + 0.015, -0.02], negro);
+  for (const s of [1, -1]) cilindro(g, 0.004, 0.45, [0.05 + s * 0.11, base + TH + 0.2, -0.02], [0, 0, -s * 0.55], std({ color: "#c9c9c9", metalness: 0.9, roughness: 0.2 }));
+  return { objeto: g, pantalla: p.pantalla ? superficie : undefined };
+};
+
+/** Mesa metálica de taller: tablero de acero a 0,85 m, patas en ángulo y balda abajo. Params: ancho. */
+const mesaMetalica = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 1.3;
+  const D = 0.65;
+  const H = 0.85;
+  const acero = std({ map: aceroCepillado([2, 1]), color: (p.color as string) ?? "#c3c7c9", metalness: 0.75, roughness: 0.35 });
+  const patas = std({ color: "#3e4346", metalness: 0.6, roughness: 0.45 });
+  caja(g, [W, 0.04, D], [0, H - 0.02, 0], acero);
+  caja(g, [W, 0.08, 0.02], [0, H - 0.06, D / 2 - 0.01], acero);
+  for (const x of [-W / 2 + 0.04, W / 2 - 0.04]) for (const z of [-D / 2 + 0.04, D / 2 - 0.04]) caja(g, [0.04, H - 0.04, 0.04], [x, (H - 0.04) / 2, z], patas);
+  caja(g, [W - 0.06, 0.02, D - 0.06], [0, 0.18, 0], patas);
+  // Mancha de óxido sobre el tablero.
+  mancha(g, [0.35, 0.22], [W / 4, H + 0.002, -0.1], [-Math.PI / 2, 0, 0.4], "#7a4f2a", 0.35, false);
+  return { objeto: g };
+};
+
+/** Caja de pizza familiar abierta, con la pizza dentro y la tapa levantada hacia -Z. */
+const cajaPizza = (): PiezaHecha => {
+  const g = new THREE.Group();
+  const carton = std({ color: "#c9a26b", roughness: 0.9 });
+  const L = 0.46;
+  caja(g, [L, 0.01, L], [0, 0.005, 0], carton);
+  for (const [w, d, x, z] of [
+    [L, 0.01, 0, L / 2],
+    [L, 0.01, 0, -L / 2],
+    [0.01, L, L / 2, 0],
+    [0.01, L, -L / 2, 0],
+  ])
+    caja(g, [w, 0.045, d], [x, 0.0225, z], carton);
+  const tapa = caja(g, [L, L, 0.01], [0, L / 2 + 0.03, -L / 2 - 0.02], carton);
+  tapa.rotation.x = -0.25;
+  tapa.position.z = -L / 2 - 0.05;
+  cilindro(g, 0.2, 0.02, [0, 0.02, 0], [0, 0, 0], std({ color: "#d9a24c", roughness: 0.8 }));
+  cilindro(g, 0.175, 0.006, [0, 0.032, 0], [0, 0, 0], std({ color: "#b8331f", roughness: 0.6 }));
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2 + 0.3;
+    const r = i === 0 ? 0 : 0.11;
+    cilindro(g, 0.025, 0.006, [Math.cos(a) * r, 0.037, Math.sin(a) * r], [0, 0, 0], std({ color: "#7a1a14", roughness: 0.6 }));
+  }
+  return { objeto: g };
+};
+
+/** Espejo de cuerpo entero colgado en la pared (base en el suelo, cristal mirando a +Z). */
+const espejo = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = 0.6;
+  const H = 1.6;
+  const y0 = 0.25;
+  const marco = std({ map: madera((p.color as string) ?? "#3d2a1c", [1, 2]), roughness: 0.5 });
+  caja(g, [W + 0.1, H + 0.1, 0.04], [0, y0 + H / 2, 0.02], marco);
+  const cristal = std({ color: "#c9d6de", metalness: 0.85, roughness: 0.06, emissive: new THREE.Color("#5f7380"), emissiveIntensity: 0.55 });
+  caja(g, [W, H, 0.01], [0, y0 + H / 2, 0.045], cristal, { sombra: false });
+  // Brillos en diagonal y una mancha de óxido en una esquina, para que se lea como espejo viejo.
+  for (const [dx, dy, ancho, a] of [
+    [-0.1, 0.35, 0.12, 0.45],
+    [0.08, 0.2, 0.05, 0.35],
+    [0.05, -0.45, 0.08, 0.25],
+  ] as const)
+    mancha(g, [ancho, 0.7], [dx, y0 + H / 2 + dy, 0.052], [0, 0, -0.55], "#ffffff", a, false);
+  mancha(g, [0.22, 0.18], [W / 2 - 0.12, y0 + 0.1, 0.052], [0, 0, 0], "#5b4630", 0.45, false);
+  return { objeto: g };
+};
+
+/**
+ * Portería pintada con tiza en la pared: postes, larguero y la red a rayas, en trazos algo torcidos.
+ * La base en el suelo, dibujada sobre el plano de la pared mirando a +Z. Params: ancho, alto.
+ */
+const porteriaTiza = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 2.2;
+  const H = (p.alto as number) ?? 1.5;
+  const tiza = (o: number) => new THREE.MeshStandardMaterial({ color: "#fbfbf6", transparent: true, opacity: o, depthWrite: false, roughness: 1 });
+  const trazo = (largo: number, grosor: number, x: number, y: number, giro: number, o: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(grosor, largo), tiza(o));
+    m.position.set(x, y, 0.016 + o * 0.004);
+    m.rotation.z = giro;
+    g.add(m);
+  };
+  // Parche de cemento oscuro donde se han caído los azulejos: la tiza se lee sobre él.
+  const parche = std({ map: granito((p.color as string) ?? "#3e3d3a", [2, 1]), roughness: 0.95 });
+  caja(g, [W + 0.5, H + 0.35, 0.012], [0.05, (H + 0.35) / 2, 0.003], parche, { sombra: false });
+  // Postes y larguero (dos pasadas cada uno, un poco movidas, como a mano).
+  for (const k of [0, 1]) {
+    const d = k * 0.012;
+    trazo(H + 0.05, 0.05, -W / 2 + d, H / 2, 0.01 - k * 0.015, 0.9);
+    trazo(H + 0.05, 0.05, W / 2 - d, H / 2, -0.012 + k * 0.01, 0.9);
+    trazo(W + 0.06, 0.05, 0, H - d, Math.PI / 2 + 0.006 - k * 0.01, 0.9);
+  }
+  // Red: rayas finas verticales y horizontales.
+  const n = 9;
+  for (let i = 1; i < n; i++) trazo(H - 0.06, 0.014, -W / 2 + (W * i) / n, (H - 0.06) / 2, (azar(i) - 0.5) * 0.02, 0.5);
+  for (let j = 1; j < 6; j++) trazo(W - 0.06, 0.014, 0, (H * j) / 6, Math.PI / 2 + (azar(j + 40) - 0.5) * 0.01, 0.5);
+  // Borrones de tiza.
+  mancha(g, [W * 0.9, H * 0.8], [0.1, H * 0.45, 0.013], [0, 0, 0.05], "#ffffff", 0.08, false, true);
+  return { objeto: g };
+};
+
+/** Silla vieja de madera con respaldo de travesaños (asiento a 0,46 m), mirando a +Z. */
+const sillaMadera = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const m = std({ map: madera((p.color as string) ?? "#6a4a30", [1, 1]), roughness: 0.75 });
+  const S = 0.44;
+  caja(g, [S, 0.04, S], [0, 0.44, 0], m);
+  for (const x of [-S / 2 + 0.025, S / 2 - 0.025]) {
+    caja(g, [0.04, 0.44, 0.04], [x, 0.22, S / 2 - 0.025], m);
+    caja(g, [0.04, 0.95, 0.04], [x, 0.475, -S / 2 + 0.025], m);
+  }
+  for (const y of [0.62, 0.76, 0.9]) caja(g, [S - 0.04, 0.06, 0.025], [0, y, -S / 2 + 0.025], m);
+  caja(g, [S - 0.04, 0.025, 0.025], [0, 0.15, S / 2 - 0.025], m);
+  caja(g, [0.025, 0.025, S - 0.04], [-S / 2 + 0.025, 0.15, 0], m);
+  caja(g, [0.025, 0.025, S - 0.04], [S / 2 - 0.025, 0.15, 0], m);
+  return { objeto: g };
+};
+
 export const PIEZAS_PROPIAS: Record<string, (p: Params) => PiezaHecha> = {
+  "propias/sotano": sotano,
+  "propias/tuberias": tuberias,
+  "propias/puerta-metalica": puertaMetalica,
+  "propias/tele-carrito": teleCarrito,
+  "propias/mesa-metalica": mesaMetalica,
+  "propias/caja-pizza": cajaPizza,
+  "propias/espejo": espejo,
+  "propias/porteria-tiza": porteriaTiza,
+  "propias/silla-madera": sillaMadera,
   "propias/cabina-ascensor": cabinaAscensor,
   "propias/puertas-ascensor": puertasAscensor,
   "propias/rellano": rellano,
