@@ -51,32 +51,6 @@
       "accesorios": []
     }
   ],
-  "actoresNuevos": [
-    {
-      "id": "futbolista-alto-musculoso",
-      "descripcion": "Hombre de 41 años, alto y muy musculoso, bronceado, pelo oscuro corto con raya y sin barba",
-      "edad": 41,
-      "cuerpo": "hombre-clara",
-      "piel": "#d9a77f",
-      "pelo": "pelo-raya",
-      "barba": null,
-      "colorPelo": "#1e1610",
-      "forma": {
-        "brazos": 0.03,
-        "piernas": 0.02,
-        "torso": 0.03,
-        "barriga": 0
-      },
-      "escala": 1.07,
-      "encorvado": 0,
-      "vestuarioPorDefecto": "futbolista",
-      "colores": {
-        "arriba": "#c8102e",
-        "abajo": "#1d5e3a",
-        "zapatos": "#f2f2f2"
-      }
-    }
-  ],
   "setsNuevos": [
     {
       "id": "sotano-juego",
