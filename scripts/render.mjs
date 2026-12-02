@@ -137,7 +137,7 @@ const argumento = (nombre) => {
 
 if (esPrincipal(import.meta)) {
   if (!(await existe(PROPS))) {
-    console.error("No hay salida/props.json: ejecuta antes `npm run diario` o `npm run studio`.");
+    console.error("No hay salida/props.json: ejecuta antes `node --env-file=.env scripts/voz.mjs --video <id>`.");
     process.exit(1);
   }
   const datos = await leerJSON(PROPS);

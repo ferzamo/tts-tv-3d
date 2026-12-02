@@ -163,3 +163,19 @@ test("la entrada del registro de un guion", () => {
   assert.equal(e.published, null);
   assert.equal(e.created, guionDePrueba().id.slice(0, 10));
 });
+
+test("sin vídeos preparados solo se avisa, una vez por franja (nunca se genera nada en Actions)", async () => {
+  const { sinPreparados } = await import("../publicar.mjs");
+  const avisos = [];
+  const avisarFn = async (t) => (avisos.push(t), true);
+  const registro = { videos: [], avisos: {} };
+  const r = await sinPreparados({ registro, franjaTexto: "2026-12-03 08", avisarFn });
+  assert.deepEqual(r, { apuntado: true });
+  assert.equal(registro.avisos.sinPreparados, "2026-12-03 08");
+  assert.match(avisos[0], /No quedan vídeos preparados: el vídeo de las 8:00 no sale hasta que prepares más/);
+  assert.doesNotMatch(avisos[0], /API|Actions lo genera/);
+  assert.deepEqual(await sinPreparados({ registro, franjaTexto: "2026-12-03 08", avisarFn }), { apuntado: false });
+  assert.equal(avisos.length, 1, "la misma franja no avisa dos veces");
+  await sinPreparados({ registro, franjaTexto: "2026-12-03 12", avisarFn });
+  assert.equal(avisos.length, 2);
+});

@@ -1,11 +1,10 @@
 // Guiones (README, sección 19): el prompt, el schema (sale de los catálogos), el encargo con las
-// reglas de variedad y la comprobación. Lo mismo sirve para la API (respaldo de Actions,
-// escribirGuion) y para Claude Code en local (scripts/cola.mjs encargo → guion → guardar).
+// reglas de variedad y la comprobación. Los escribe Claude Code en local (scripts/cola.mjs
+// encargo → guion → guardar, o ./preparar-todo.sh): nada llama a la API de Claude.
 import fs from "node:fs/promises";
 import { leerJSON } from "./lib/archivos.mjs";
 import { cargarBiblioteca } from "./lib/catalogo3d.mjs";
 import { cargarMusica } from "./lib/catalogos.mjs";
-import { pedir } from "./lib/claude.mjs";
 import { configHorario } from "./lib/config.mjs";
 import { fechaLocal } from "./lib/dia.mjs";
 import { FRASES_MAX, FRASES_MIN, PALABRAS_MAX, PALABRAS_MIN, contarPalabras } from "./lib/guion.mjs";
@@ -13,9 +12,6 @@ import { VENTANA_REPETIDOS, recientes, reglasVariedad } from "./lib/registro.mjs
 import { FAMOSOS } from "./lib/rutas.mjs";
 import { elegirTema, leerTemas, temaDe } from "./lib/temas.mjs";
 import { FRASE_MAX_PALABRAS, HOOK_MAX_PALABRAS, REPARTO_MAX, SETS_MAX, slug, validarGuion } from "./lib/validar.mjs";
-
-/** Reintentos cuando la respuesta no pasa la validación (con la lista de problemas). */
-export const REINTENTOS = 2;
 
 const texto = (description) => ({ type: "string", ...(description ? { description } : {}) });
 const unoDe = (valores, description) => ({ type: "string", enum: valores, ...(description ? { description } : {}) });
@@ -186,28 +182,6 @@ export const comprobarGuion = async (datos, encargo, { registro, cola }) => {
   return errores.length ? { errores } : { guion };
 };
 
-/**
- * Pide a Claude (API) un guion nuevo, lo valida y, si falla, le devuelve los problemas (hasta
- * REINTENTOS veces). No guarda nada. Solo para el respaldo de Actions: en local se hace con
- * Claude Code (scripts/cola.mjs).
- */
-export const escribirGuion = async ({ registro, cola, tema, ahora = new Date() }) => {
-  const { system, usuario, schema, encargo } = await prepararEncargo({ registro, cola, tema, ahora });
-  console.log(`  tema: ${encargo.tema}; sets: ${encargo.setsPermitidos.join(", ")}; famoso: ${encargo.puedeFamoso ? "puede" : "no"}`);
-  const messages = [{ role: "user", content: usuario }];
-  for (let intento = 0; ; intento++) {
-    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "high", etiqueta: `guion ${intento + 1}` });
-    const { guion, errores } = await comprobarGuion(datos, encargo, { registro, cola });
-    if (guion) return guion;
-    console.warn(`  el guion no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
-    if (intento >= REINTENTOS) throw new Error(`Claude no escribió un guion válido tras ${REINTENTOS + 1} intentos`);
-    messages.push(
-      { role: "assistant", content: mensaje.content },
-      { role: "user", content: `El guion tiene estos problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuelve el guion completo otra vez.` },
-    );
-  }
-};
-
 /** Lee un guion.json ya guardado. */
 export const leerGuion = (ruta) => leerJSON(ruta);
 
@@ -245,21 +219,4 @@ export const comprobarAlargado = async (guion, datos) => {
   });
   if (contarPalabras(nuevo) <= contarPalabras(guion)) errores.push(`no es más largo que antes (${contarPalabras(guion)} palabras)`);
   return errores.length ? { errores } : { guion: nuevo };
-};
-
-/** Alarga un guion con la API (respaldo de Actions), con reintentos. No guarda nada. */
-export const alargarGuion = async ({ guion, palabras, motivo }) => {
-  const { system, usuario, schema } = await prepararAlargado({ guion, palabras, motivo });
-  const messages = [{ role: "user", content: usuario }];
-  for (let intento = 0; ; intento++) {
-    const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", etiqueta: `alargar ${intento + 1}` });
-    const r = await comprobarAlargado(guion, datos);
-    if (r.guion) return r.guion;
-    console.warn(`  el guion alargado no pasa la validación:\n    - ${r.errores.slice(0, 12).join("\n    - ")}`);
-    if (intento >= REINTENTOS) throw new Error(`Claude no alargó el guion tras ${REINTENTOS + 1} intentos`);
-    messages.push(
-      { role: "assistant", content: mensaje.content },
-      { role: "user", content: `Tiene estos problemas:\n- ${r.errores.join("\n- ")}\n\nCorrígelos y devuelve el guion completo otra vez.` },
-    );
-  }
 };

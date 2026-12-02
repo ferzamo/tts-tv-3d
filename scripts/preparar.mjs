@@ -161,7 +161,7 @@ const encargarAlargado = async (v, guion, { palabras, motivo }) => {
 };
 
 /**
- * Deja un vídeo listo para renderizar, como diario.mjs pero sin la API: alarga el guion si se
+ * Deja un vídeo listo para renderizar: alarga el guion si se
  * queda corto (de palabras o de audio) y le pone la dirección. Lo que tiene que hacer Claude Code
  * queda como encargo. Devuelve { listo: true, duracion } o { listo: false, encargo }.
  */

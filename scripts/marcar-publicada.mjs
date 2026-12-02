@@ -1,6 +1,5 @@
-// Marca como publicado el vídeo de salida/estado.json: el que acaba de generar diario.mjs o el
-// preparado en local que acaba de sacar publicar.mjs. El workflow lo ejecuta solo después de subir
-// el artefacto.
+// Marca como publicado el vídeo de salida/estado.json: el preparado en local que acaba de sacar
+// publicar.mjs. El workflow lo ejecuta solo después de subir el artefacto.
 import { leerJSON } from "./lib/archivos.mjs";
 import { configHorario } from "./lib/config.mjs";
 import { fechaLocal, franjaDe, franjaDeTexto } from "./lib/dia.mjs";

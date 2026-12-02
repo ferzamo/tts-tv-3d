@@ -8,7 +8,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "diario": "node --env-file=.env scripts/diario.mjs",
     "preparar": "node --env-file=.env scripts/preparar.mjs",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
@@ -19,7 +18,6 @@
     "tipos": "tsc --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.14.0",
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",
     "@remotion/bundler": "4.0.547",

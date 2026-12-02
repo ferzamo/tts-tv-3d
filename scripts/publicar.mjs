@@ -1,19 +1,18 @@
 // Publica el vídeo preparado en local más antiguo (ver scripts/preparar.mjs y lib/pendientes.mjs).
-// Lo ejecuta el workflow en cada franja, antes que nada: si hay vídeo preparado, publicar tarda
-// segundos y no se renderiza nada en Actions ni se llama a la API de Claude.
+// Lo ejecuta el workflow en cada franja. Actions nunca genera vídeos (ni llama a la API de Claude
+// ni a ElevenLabs): todos se hacen en local. Si no queda ninguno preparado, solo avisa.
 //
 //   node scripts/publicar.mjs sacar    descarga el más antiguo a salida/ (video.mp4, descripcion.txt
-//                                      y estado.json, lo mismo que deja diario.mjs) y escribe en
-//                                      $GITHUB_OUTPUT `preparado`, `renderizar`, `artefacto` y `quedan`.
-//                                      Si no queda ninguno, avisa por Telegram (una vez por franja) y,
-//                                      con RESPALDO=renderizar (o lanzado a mano), pide el render en Actions.
+//                                      y estado.json) y escribe en $GITHUB_OUTPUT `preparado`,
+//                                      `artefacto` y `quedan`. Si no queda ninguno, avisa por
+//                                      Telegram (una vez por franja) y la franja se queda sin vídeo.
 //   node scripts/publicar.mjs borrar   después de marcarlo y guardar el estado: lo borra de la
 //                                      release y avisa por Telegram si quedan pocos.
 //
 // Sin dependencias de npm: el job de publicar no hace `npm ci`.
 import fs from "node:fs/promises";
 import { escribirJSON, existe, leerJSON } from "./lib/archivos.mjs";
-import { configHorario, configRespaldo } from "./lib/config.mjs";
+import { configHorario } from "./lib/config.mjs";
 import { franjaDeTexto } from "./lib/dia.mjs";
 import { clienteGitHub } from "./lib/github.mjs";
 import { agruparAssets, assetsDe, releasePendientes } from "./lib/pendientes.mjs";
@@ -39,29 +38,23 @@ const borrarSiQueda = async (gh, asset) => {
 /** "las 12:00" de la franja, o "este" si se lanzó a mano fuera de ellas. */
 const deLaFranja = (franja) => (franja ? `el vídeo de las ${franja.hora}:00` : "este vídeo");
 
-/** ¿Se lanzó a mano para generar sí o sí? (workflow_dispatch sin modo "programado"). */
-const lanzadoAMano = () => process.env.EVENTO === "workflow_dispatch" && process.env.MODO !== "programado";
-
 /**
- * Qué hacer en una franja sin vídeos preparados: renderizar en Actions (RESPALDO=renderizar, o
- * lanzado a mano) o solo avisar. El aviso se manda una vez por franja: la franja queda apuntada
- * en registro.json (avisos.sinPreparados) y el workflow lo guarda con el resto del estado.
+ * Una franja sin vídeos preparados: solo se avisa por Telegram (nada se genera en Actions). El
+ * aviso se manda una vez por franja: la franja queda apuntada en registro.json
+ * (avisos.sinPreparados) y el workflow lo guarda con el resto del estado.
  */
-export const sinPreparados = async ({ registro, respaldo, franjaTexto, manual, avisarFn = avisar }) => {
-  const renderizar = respaldo === "renderizar" || manual;
+export const sinPreparados = async ({ registro, franjaTexto, avisarFn = avisar }) => {
   const franja = franjaDeTexto(franjaTexto);
   const yaAvisado = franjaTexto && registro.avisos?.sinPreparados === franjaTexto;
   let apuntado = false;
   if (!yaAvisado) {
-    const texto = renderizar
-      ? `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} lo genera GitHub Actions (con la API de Claude para la dirección y, si la cola está vacía, el guion). Prepara más en tu ordenador: ${COMANDO}`
-      : `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} no sale hasta que prepares más (${COMANDO}). Cuando estén subidos, puedes lanzar el workflow a mano para no esperar a la siguiente franja.`;
+    const texto = `⚠️ No quedan vídeos preparados: ${deLaFranja(franja)} no sale hasta que prepares más (${COMANDO}). Cuando estén subidos, puedes lanzar el workflow a mano para no esperar a la siguiente franja.`;
     if ((await avisarFn(texto)) && franjaTexto) {
       registro.avisos = { ...(registro.avisos ?? {}), sinPreparados: franjaTexto };
       apuntado = true;
     }
   }
-  return { renderizar, apuntado };
+  return { apuntado };
 };
 
 const sacar = async () => {
@@ -83,15 +76,10 @@ const sacar = async () => {
 
   const [v] = vigentes;
   if (!v) {
-    const { renderizar, apuntado } = await sinPreparados({
-      registro,
-      respaldo: configRespaldo(),
-      franjaTexto: process.env.FRANJA?.trim() ?? "",
-      manual: lanzadoAMano(),
-    });
+    const { apuntado } = await sinPreparados({ registro, franjaTexto: process.env.FRANJA?.trim() ?? "" });
     if (apuntado) await guardarRegistro(registro);
-    console.log(`No hay vídeos preparados: ${renderizar ? "se genera en Actions" : "solo se avisa (RESPALDO=avisar)"}.`);
-    await salidas({ preparado: false, renderizar, quedan: 0 });
+    console.log("No hay vídeos preparados: solo se avisa por Telegram.");
+    await salidas({ preparado: false, quedan: 0 });
     return;
   }
 
@@ -110,7 +98,7 @@ const sacar = async () => {
 
   const artefacto = `tiktok-${v.video}`;
   console.log(`Preparado en local: «${meta.titulo}» (${(size / 1024 / 1024).toFixed(1)} MB). Quedan ${quedan} más.`);
-  await salidas({ preparado: true, renderizar: false, artefacto, quedan });
+  await salidas({ preparado: true, artefacto, quedan });
 };
 
 const borrar = async () => {
@@ -122,11 +110,9 @@ const borrar = async () => {
   // Aviso cuando quede menos de un día de vídeos.
   const { horas } = configHorario();
   if (quedan >= horas.length) return;
-  const siguiente =
-    configRespaldo() === "renderizar" ? "el siguiente lo generará GitHub Actions (con la API de Claude)" : "el siguiente no saldrá hasta que prepares más";
   await avisar(
     quedan === 0
-      ? `📭 Era el último vídeo preparado: ${siguiente}. Prepara más en tu ordenador: ${COMANDO}`
+      ? `📭 Era el último vídeo preparado: el siguiente no saldrá hasta que prepares más en tu ordenador (${COMANDO}).`
       : `⏳ Quedan ${quedan} ${quedan === 1 ? "vídeo preparado" : "vídeos preparados"} (menos de un día). Prepara más en tu ordenador: ${COMANDO}`,
   );
 };

@@ -10,13 +10,9 @@ import path from "node:path";
 import { parseEnv } from "node:util";
 import { RAIZ } from "./lib/rutas.mjs";
 
-const SECRETOS = ["ANTHROPIC_API_KEY", "ELEVENLABS_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"];
-const VARIABLES = [
-  "ELEVENLABS_MODEL_ID",
-  "HORAS_GENERACION",
-  "ZONA_HORARIA",
-  "RESPALDO",
-];
+// Actions solo publica lo preparado en local: no necesita las claves de Claude ni de ElevenLabs.
+const SECRETOS = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"];
+const VARIABLES = ["HORAS_GENERACION", "ZONA_HORARIA"];
 
 const gh = (args, input) => spawnSync("gh", args, { input, encoding: "utf8", cwd: RAIZ });
 

@@ -24,15 +24,14 @@
 - **Cadena de vídeos sueltos (fases 1, 4, 5, 6 y 7 en código)**: `cola`, `registro` (con las reglas
   de variedad de la sección 14), `pendientes`, `publicar`, `toca-hoy`, `marcar-publicada`,
   `resumen`, `scripts/guion.mjs` (encargo de guion y de alargar), `scripts/direccion.mjs`,
-  `preparar.mjs` / `preparar-todo.sh`, `diario.mjs` (respaldo con la API) y el workflow (timeout
-  de 120 min y `CALIDAD_RENDER=rapida`). Skills `guion-para-la-cola`, `preparar-videos` y
+  `preparar.mjs` / `preparar-todo.sh` y el workflow, que solo publica. Skills `guion-para-la-cola`, `preparar-videos` y
   `set-nuevo`. Sets: `biblioteca.mjs set nuevo|revisar|guardar`; `revisar` comprueba el set y
   renderiza en unos 20 s su pase de revisión (cada cámara, cenital y cada luz, con gente de pie
   y sentada). Los carteles ajustan el texto a su tamaño. Marcas
   `soloMirar` para puntos a los que se mira (el monitor) y donde nadie se pone.
 - **Pendiente**:
-  - Secrets y variables en GitHub (`npm run github:sync`) y chat de Telegram. Después, volver a
-    poner el cron en `diario.yml` y probar una publicación de punta a punta.
+  - El cronjob de cron-job.org (sección 17) y probar una publicación de punta a punta: el vídeo
+    del pedo ya está en `pendientes`.
   - Más sets: hay 3 (`ascensor`, `cuarto-seguridad` y `oficina`, este ya con `set-nuevo`); con
     tan pocos, la regla de descanso deja casi siempre uno solo. Para otros sitios (calle, casa,
     medieval) faltan piezas: de kits CC0 (Kenney, Quaternius) o propias en `src/piezas.ts`.
@@ -53,8 +52,8 @@ sobreviviría Busquets en la Edad Media», «El error que todos cometemos con el
 | Motor | Remotion + React + SVG | **Remotion + three.js** (`@remotion/three`, React Three Fiber) |
 | Assets | Claude dibuja SVG para cada historia (2,2-2,7 $ con la API) | **Biblioteca 3D fija** (CC0) que crece en local. Claude solo elige del catálogo |
 | Voces | Narrador + voces de personaje | **Solo narrador**: Martin Osborne - Mature and Polished |
-| Generación | Local (GPU del Mac) → release `pendientes` → Actions publica | **Igual**. Respaldo en Actions con la API y render por software |
-| Coste por vídeo | ElevenLabs (+ API al inventar historias) | ElevenLabs. En el respaldo, unos céntimos de API (no hay dibujos que pagar) |
+| Generación | Local (GPU del Mac) → release `pendientes` → Actions publica | **Solo local**. Actions solo publica; sin vídeos preparados, avisa |
+| Coste por vídeo | ElevenLabs (+ API al inventar historias) | ElevenLabs. Nada de API de Claude |
 
 La regla de oro sigue siendo la de `tts-tv-ttt`: **Claude solo produce datos (JSON) contra catálogos
 fijos; la plantilla del vídeo es código fijo.** Así una ejecución sin nadie mirando no puede romper
@@ -76,7 +75,7 @@ el render.
 | Formato | Vídeos sueltos, sin partes ni «Continuará…» |
 | Idioma | Español neutro, que se entienda en España y Latinoamérica (el narrador es castellano) |
 | Assets | **Solo CC0 o hechos por nosotros**, comprobado por un test (el repo es público) |
-| Coste | Igual que ahora: local con la suscripción de Claude Code; la API solo en el respaldo de Actions |
+| Coste | Todo en local con la suscripción de Claude Code; la API de Claude no se usa nunca |
 
 ---
 
@@ -134,8 +133,8 @@ solo para subtítulos, audio y rótulos; el respaldo de Actions seguiría en thr
   finales; el catálogo guarda la URL y la versión de cada fuente para poder rehacerlos.
 - Cuentas: la misma clave de ElevenLabs (**los dos repos gastan del mismo plan**: unos 1.000
   caracteres por vídeo, unos 90.000 al mes con 3 vídeos al día; comprobar que el plan da para los
-  dos), la clave de la API de Claude (solo para el respaldo), el mismo bot de Telegram con un **chat
-  nuevo** y un cronjob nuevo en cron-job.org.
+  dos), el mismo bot y el mismo chat de Telegram que `tts-tv-ttt` y un cronjob nuevo en
+  cron-job.org.
 
 ---
 
@@ -310,7 +309,7 @@ ahora.
 
 ## 9. Biblioteca 3D
 
-Se crea en desarrollo y crece en local. **Los vídeos nunca crean assets**: en el respaldo de Actions,
+Se crea en desarrollo y crece en local. **Los vídeos nunca crean assets**: al escribir un guion,
 Claude solo puede elegir lo que hay en el catálogo (enums del schema).
 
 ### 9.1 Actores
@@ -665,9 +664,9 @@ Decisión: **solo cuando la gracia lo pida, no en todos los vídeos.**
 4. **Publicar (Actions)**. Igual que ahora: en cada franja, el más antiguo de `pendientes` → artefacto
    → Telegram → registro → `ESTADO.md` → commit → se borra de la release. Aviso por Telegram cuando
    quede menos de un día preparado.
-5. **Respaldo (Actions, solo si no queda ninguno)**. Con `RESPALDO=renderizar`: el primero de la cola
-   o, si está vacía, un guion nuevo con la API (solo texto y solo del catálogo); dirección con la API;
-   audio; render con `CALIDAD_RENDER=rapida`. Con `RESPALDO=avisar`, solo avisa.
+5. **Sin vídeos preparados**: Actions no genera nada (ni guion, ni voz, ni render). Avisa por
+   Telegram, una vez por franja, y la franja se queda sin vídeo. Decidido el 2-12-2026 para no
+   gastar API: todos los vídeos se hacen en local.
 
 ---
 
@@ -675,35 +674,36 @@ Decisión: **solo cuando la gracia lo pida, no en todos los vídeos.**
 
 | Variable | En GitHub | Qué es |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Secret | Solo para el respaldo de Actions |
-| `ELEVENLABS_API_KEY` | Secret | Voces (y, una vez, efectos de sonido: permiso `sound_generation`) |
-| `ELEVENLABS_MODEL_ID` | Variable | `eleven_v4` por defecto |
+| `ELEVENLABS_API_KEY` | Solo local | Voces (y, una vez, efectos de sonido: permiso `sound_generation`) |
+| `ELEVENLABS_MODEL_ID` | Solo local | `eleven_v4` por defecto |
 | `HORAS_GENERACION` | Variable | `8,12,16` |
 | `ZONA_HORARIA` | Variable | `Europe/Madrid` |
 | `TELEGRAM_BOT_TOKEN` | Secret | El mismo bot de `tts-tv-ttt` |
-| `TELEGRAM_CHAT_ID` | Secret | Un chat nuevo, solo para estos vídeos (`npm run telegram:configurar`) |
-| `RESPALDO` | Variable | `renderizar` (por defecto) o `avisar` |
-| `CALIDAD_RENDER` | Variable | `rapida` en Actions; en local no se pone (`alta`) |
+| `TELEGRAM_CHAT_ID` | Secret | El mismo chat de `tts-tv-ttt` |
+| `CALIDAD_RENDER` | Solo local | `alta` sin ponerlo; `rapida` para pruebas |
 | `REMOTION_GL` | Solo local | Opcional; en el Mac, `angle` sin ponerlo |
 
 Las voces van en `voces.json` y las reglas de famosos en `famosos.md`, no en variables.
-`npm run github:sync` sube el `.env` a GitHub como ahora.
+`npm run github:sync` sube a GitHub solo lo que usa el workflow: Telegram y el horario. La API de
+Claude no se usa en ningún sitio (en local, Claude Code con la suscripción).
 
 ---
 
 ## 17. Workflow (`.github/workflows/diario.yml`)
 
-Los mismos tres jobs (`comprobar`, `publicar`, `generar`) y el mismo cron de respaldo cada 5
-minutos; lo que de verdad lanza los vídeos es un cronjob nuevo de cron-job.org (`5 8,12,16 * * *`,
-Europe/Madrid) contra `repos/ferzamo/tts-tv-3d/actions/workflows/diario.yml/dispatches` con un token
-de grano fino solo para este repo. Cambios en `generar`:
+Dos jobs: `comprobar` (¿toca por la hora?) y `publicar` (el más antiguo de `pendientes` →
+artefacto → Telegram → registro → `ESTADO.md` → commit → se borra de la release). No hay job de
+render ni secrets de la API de Claude o de ElevenLabs. Tampoco cron de GitHub: lo lanza un cronjob
+de [cron-job.org](https://cron-job.org):
 
-- `timeout-minutes: 120` (la fase 0 dice el número real).
-- `CALIDAD_RENDER: rapida`.
-- Caché de Chrome Headless Shell como ahora y caché de `assets/3d` si se mueve a una release.
-- Si la fase 0 dice que no cabe: el render se parte en trozos (`frameRange`) en una matriz de jobs y
-  un job final los une con ffmpeg y les pone el audio. Solo si hace falta.
-- `git add videos assets ESTADO.md` en vez de `historias`.
+- URL: `POST https://api.github.com/repos/ferzamo/tts-tv-3d/actions/workflows/diario.yml/dispatches`
+- Horario: `5 8,12,16 * * *` en la zona Europe/Madrid del propio cronjob (o `5,35 8,12,16 * * *`
+  como red de seguridad: una llamada con la franja ya hecha no hace nada).
+- Cabeceras: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json` y
+  `Content-Type: application/json`. Cuerpo: `{"ref":"main","inputs":{"modo":"programado"}}`.
+- Token de grano fino con acceso a este repo y el permiso **Actions: Read and write**. GitHub
+  responde `204`; un `401` es que el token ha caducado.
+- Lanzado a mano (`modo: manual`) publica el siguiente preparado sin mirar la hora.
 
 ---
 
@@ -989,11 +989,10 @@ nuevo, en una rama `prueba-3d`).
 - **Hecho cuando**: `./preparar-todo.sh 3` deja 9 vídeos subidos sin intervención (escribiendo
   guiones si la cola se acaba) y el workflow los va publicando.
 
-### Fase 7. Respaldo en Actions
+### Fase 7. Respaldo en Actions (descartada)
 
-- `diario.mjs` con la API para guion y dirección, `CALIDAD_RENDER=rapida`, más timeout y, si la fase
-  0 lo pidió, el render en trozos.
-- **Hecho cuando**: con `pendientes` vacía, Actions publica un vídeo en su franja y avisa por Telegram.
+- Descartada el 2-12-2026: Actions solo publica lo preparado en local y, si no queda nada, avisa.
+  `diario.mjs`, el job `generar` y el código que llamaba a la API se quitaron.
 
 ### Fase 8. Crecer y pulir (continuo)
 
@@ -1033,13 +1032,15 @@ Copiados (sección 6) y nuevos:
 
 ## 24. Costes
 
-| | Local (lo normal) | Respaldo en Actions |
-|---|---|---|
-| Guion y dirección | 0 (Claude Code con la suscripción) | API, solo texto: unos céntimos |
-| Narración | ElevenLabs: ~1.000 caracteres por vídeo, ~90.000 al mes (compartido con `tts-tv-ttt`) | Igual |
-| Render | GPU del Mac | Gratis (repo público), lento |
-| Biblioteca 3D | 0 (CC0), salvo UAL Pro si hace falta (~10 $, una vez) | Nunca se crea nada |
-| Efectos de sonido | ElevenLabs, una vez | — |
+Todo se hace en local; Actions solo publica (gratis: el repo es público).
+
+| | Coste |
+|---|---|
+| Guion y dirección | 0 (Claude Code con la suscripción; nada de API) |
+| Narración | ElevenLabs: ~1.000 caracteres por vídeo, ~90.000 al mes (compartido con `tts-tv-ttt`) |
+| Render | GPU del Mac |
+| Biblioteca 3D | 0 (CC0), salvo UAL Pro si hace falta (~10 $, una vez) |
+| Efectos de sonido | ElevenLabs, una vez |
 
 ---
 
@@ -1047,7 +1048,7 @@ Copiados (sección 6) y nuevos:
 
 | Riesgo | Qué hacer |
 |---|---|
-| Render por software en Actions demasiado lento | Fase 0 lo mide. Perfil `rapida`, trozos en paralelo, más timeout, o `RESPALDO=avisar` y mantener varios días preparados |
+| Se acaban los vídeos preparados | Actions avisa al quedar menos de un día y en cada franja sin vídeo; `./preparar-todo.sh <días>` |
 | Mac Intel lento con 3D | Fase 0 lo mide. Menos sombras, sin profundidad de campo, concurrencia ajustada; `preparar-todo.sh` de noche con `caffeinate` |
 | Blender 5 no funciona en Intel | Usar Blender 4.5 LTS (soporte hasta julio de 2027). Solo se usa para preparar la biblioteca |
 | Retargeting con artefactos | Se prueba en la fase 0 con tres métodos; las animaciones malas no entran al catálogo |

@@ -47,7 +47,7 @@ export const TIEMPOS = path.join(DIR_SALIDA, "tiempos.json");
 export const PROPS = path.join(DIR_SALIDA, "props.json");
 /** Qué vídeo corresponde a salida/tiempos.json. */
 export const ULTIMO = path.join(DIR_SALIDA, "ultimo.json");
-/** Lo que diario.mjs deja para marcar-publicada.mjs. */
+/** Lo que publicar.mjs deja para marcar-publicada.mjs. */
 export const ESTADO = path.join(DIR_SALIDA, "estado.json");
 export const VIDEO = path.join(DIR_SALIDA, "video.mp4");
 export const DESCRIPCION = path.join(DIR_SALIDA, "descripcion.txt");

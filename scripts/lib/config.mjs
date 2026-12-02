@@ -28,19 +28,6 @@ export const configElevenLabs = () => ({
   modelo: modeloVoz(),
 });
 
-/**
- * Qué hace el workflow en una franja sin vídeos preparados en local (scripts/publicar.mjs):
- * "renderizar" lo genera en Actions como antes (dirección con la API) y avisa por Telegram;
- * "avisar" solo avisa por Telegram (la franja se queda sin vídeo hasta que prepares más).
- */
-export const RESPALDOS = ["renderizar", "avisar"];
-
-export const configRespaldo = () => {
-  const v = texto("RESPALDO") || RESPALDOS[0];
-  if (!RESPALDOS.includes(v)) throw new Error(`RESPALDO tiene que ser ${RESPALDOS.join(" o ")} (vale "${v}")`);
-  return v;
-};
-
 /** Horas locales (0-23) a las que se genera un vídeo cada día: HORAS_GENERACION="8,12,16". */
 export const HORAS_POR_DEFECTO = "8,12,16";
 

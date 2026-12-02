@@ -1,14 +1,12 @@
 // Dirección (README, sección 20): un encargo por vídeo, después del audio, con la duración real de
-// cada frase. Devuelve un plano por frase (y a veces un segundo plano dentro de la frase). Si la
-// dirección falla del todo, el vídeo sale con el montaje automático (src/montaje.ts): las frases
-// sin plano se montan solas.
+// cada frase, que responde Claude Code en local (scripts/preparar.mjs). Devuelve un plano por
+// frase (y a veces un segundo plano dentro de la frase). Las frases sin plano se montan solas
+// (src/montaje.ts).
 import { cargarBiblioteca } from "./lib/catalogo3d.mjs";
 import { cargarEfectos, cargarValoresDireccion } from "./lib/catalogos.mjs";
-import { pedir } from "./lib/claude.mjs";
 import { contarPalabrasTexto, lineasDeGuion } from "./lib/guion.mjs";
 import { validarDireccion } from "./lib/validar.mjs";
 
-export const REINTENTOS = 2;
 /** Una frase más larga que esto se parte en dos planos (segundoPlano). */
 export const PARTIR_DESDE_S = 3.5;
 
@@ -165,30 +163,3 @@ export const encargoDireccion = async (guion, tiempos) => {
   return { system: promptDireccion(bib, valores, efectos), usuario: usuarioDireccion(guion, tiempos, bib), schema: esquemaDireccion(guion, bib, valores, efectos) };
 };
 
-/**
- * Dirige con la API (respaldo de Actions). Si tras los reintentos sigue sin valer, devuelve []
- * y el vídeo sale con el montaje automático.
- */
-export const dirigir = async (guion, tiempos) => {
-  const { system, usuario, schema } = await encargoDireccion(guion, tiempos);
-  const messages = [{ role: "user", content: usuario }];
-  for (let intento = 0; ; intento++) {
-    try {
-      const { mensaje, datos } = await pedir({ system, messages, schema, effort: "medium", etiqueta: `dirección ${intento + 1}` });
-      const direccion = normalizarDireccion(datos.planos);
-      const errores = await comprobarDireccion(direccion, guion);
-      if (!errores.length) return direccion;
-      console.warn(`  la dirección no pasa la validación (${errores.length} problemas):\n    - ${errores.slice(0, 12).join("\n    - ")}`);
-      if (intento >= REINTENTOS) break;
-      messages.push(
-        { role: "assistant", content: mensaje.content },
-        { role: "user", content: `La dirección tiene estos problemas:\n- ${errores.join("\n- ")}\n\nCorrígelos y devuélvela completa otra vez.` },
-      );
-    } catch (e) {
-      console.warn(`  la dirección falló: ${e.message}`);
-      if (intento >= REINTENTOS) break;
-    }
-  }
-  console.warn("  sin dirección válida: el vídeo sale con el montaje automático");
-  return [];
-};
