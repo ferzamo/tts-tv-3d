@@ -1,0 +1,286 @@
+{
+  "id": "2026-12-02-que-pasaria-si-cristiano-ronaldo-estuviera-en",
+  "tema": "como-sobreviviria-x-en-y",
+  "titulo": "Qué pasaría si Cristiano Ronaldo estuviera en una prueba de Saw",
+  "premisa": "Un organizador de juegos macabros encierra a Cristiano Ronaldo en un sótano con pruebas absurdas, y la disciplina, el ego y la competitividad de Cristiano le dan la vuelta al juego.",
+  "resumen": "Cristiano Ronaldo despierta en el sótano de un juego macabro y, en vez de suplicar, se pone a calentar. Se niega a comerse una pizza aunque dentro esté la llave, no puede dejar de mirarse en el espejo y, en la prueba de perder un penalti, mete un gol por la escuadra y su «siuu» tumba al organizador en su oficina. Cuando la puerta se abre, no sale: pide revancha. Una semana después, el que sigue encerrado es el organizador, que pasa la prueba que le ha preparado Cristiano: la pretemporada.",
+  "famosos": [
+    {
+      "nombre": "Cristiano Ronaldo",
+      "porQue": "La gracia sale de su imagen pública: su disciplina física y su dieta (prefiere no salir antes que comerse una pizza), su ego (no puede dejar de mirarse al espejo), su competitividad (no sabe fallar un penalti ni a propósito) y su celebración del «siuu». Al final, el organizador del juego acaba sufriendo su pretemporada."
+    }
+  ],
+  "datos": [],
+  "hook": "Encerraron a Cristiano Ronaldo en una prueba de Saw. Primer error.",
+  "caption": "Un juego macabro, una pizza que no piensa tocar, un espejo del que no se separa y un penalti que no sabe fallar. #humor #quepasariasi #paridas #cristianoronaldo #siuu",
+  "musica": "murder-on-the-bayou",
+  "reparto": [
+    {
+      "id": "cristiano",
+      "nombre": "Cristiano",
+      "actor": "futbolista-alto-musculoso",
+      "vestuario": "futbolista",
+      "colores": {
+        "arriba": "#c8102e",
+        "abajo": "#1d5e3a"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "organizador",
+      "nombre": "el organizador",
+      "actor": "abuelo",
+      "vestuario": "traje",
+      "colores": {
+        "arriba": "#151515",
+        "abajo": "#151515"
+      },
+      "accesorios": [
+        "gafas"
+      ]
+    },
+    {
+      "id": "secuestrado",
+      "nombre": "el otro secuestrado",
+      "actor": "oficinista",
+      "vestuario": "pijama",
+      "colores": {
+        "arriba": "#8fb8de",
+        "abajo": "#8fb8de"
+      },
+      "accesorios": []
+    }
+  ],
+  "actoresNuevos": [
+    {
+      "id": "futbolista-alto-musculoso",
+      "descripcion": "Hombre de 41 años, alto y muy musculoso, bronceado, pelo oscuro corto con raya y sin barba",
+      "edad": 41,
+      "cuerpo": "hombre-clara",
+      "piel": "#d9a77f",
+      "pelo": "pelo-raya",
+      "barba": null,
+      "colorPelo": "#1e1610",
+      "forma": {
+        "brazos": 0.03,
+        "piernas": 0.02,
+        "torso": 0.03,
+        "barriga": 0
+      },
+      "escala": 1.07,
+      "encorvado": 0,
+      "vestuarioPorDefecto": "futbolista",
+      "colores": {
+        "arriba": "#c8102e",
+        "abajo": "#1d5e3a",
+        "zapatos": "#f2f2f2"
+      }
+    }
+  ],
+  "setsNuevos": [
+    {
+      "id": "sotano-juego",
+      "descripcion": "Sótano sucio de azulejos blancos manchados con tuberías por las paredes y una puerta metálica de salida. A un lado, una tele vieja sobre un carrito (un monitor que muestra la cámara de la oficina) y una mesa metálica; al fondo, un espejo de cuerpo entero en la pared y una portería pintada con tiza en la pared opuesta, junto a una silla vieja de madera.",
+      "interior": true,
+      "luces": [
+        "fluorescente",
+        "interior-frio"
+      ],
+      "sitios": [
+        {
+          "id": "centro",
+          "descripcion": "Centro del sótano, bajo el fluorescente",
+          "sentado": false
+        },
+        {
+          "id": "tele",
+          "descripcion": "Delante de la tele vieja sobre el carrito",
+          "sentado": false
+        },
+        {
+          "id": "mesa",
+          "descripcion": "Junto a la mesa metálica",
+          "sentado": false
+        },
+        {
+          "id": "espejo",
+          "descripcion": "Delante del espejo de cuerpo entero, al fondo",
+          "sentado": false
+        },
+        {
+          "id": "porteria",
+          "descripcion": "Delante de la portería pintada con tiza en la pared",
+          "sentado": false
+        },
+        {
+          "id": "silla",
+          "descripcion": "Silla vieja de madera junto a las tuberías",
+          "sentado": true
+        },
+        {
+          "id": "puerta",
+          "descripcion": "Puerta metálica de salida",
+          "sentado": false
+        }
+      ]
+    }
+  ],
+  "sets": [
+    "sotano-juego",
+    "oficina"
+  ],
+  "frases": [
+    {
+      "texto": "Cualquier víctima despierta, grita y suplica.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "secuestrado, sentado en la silla, se levanta de golpe (levantarse) y mira a un lado y a otro a saltos (quieto-nervioso)."
+    },
+    {
+      "texto": "Cristiano despierta a las seis. Por costumbre.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano, tumbado en el centro, se levanta del suelo (levantarse-del-suelo) con calma."
+    },
+    {
+      "texto": "Y calienta.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano trota en el centro (trotar) mientras secuestrado lo mira rígido junto a la silla (rigido)."
+    },
+    {
+      "texto": "Se enciende la tele. El organizador quiere jugar a un juego.",
+      "set": "oficina",
+      "luz": "fluorescente",
+      "queSeVe": "organizador, sentado en la silla de mesa-a frente al ordenador, gesticula al hablar (sentado-hablar); detrás, el cartel de SINERGIA."
+    },
+    {
+      "texto": "Cristiano oye «jugar». Pide el balón.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano anda hasta la tele, que muestra al organizador, y la señala con el brazo estirado (señalar)."
+    },
+    {
+      "texto": "Prueba uno: la llave está dentro de una pizza familiar.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano, en la mesa, coge una porción de pizza (coger-objeto, objeto pizza) y la mira."
+    },
+    {
+      "texto": "Cristiano calcula las calorías.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "Plano cerrado: cristiano, con la pizza en la mano, niega con la cabeza (negar-cabeza)."
+    },
+    {
+      "texto": "Prefiere morir.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano deja la pizza en la mesa y se cruza de brazos (brazos-cruzados), mirando a cámara."
+    },
+    {
+      "texto": "El otro secuestrado se la come. Cristiano lo mira con lástima.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "secuestrado come la pizza junto a la mesa (comer, objeto pizza); cristiano, a su lado, niega con la cabeza (negar-cabeza)."
+    },
+    {
+      "texto": "Prueba dos: un espejo. Para seguir, hay que dejar de mirarlo.",
+      "set": "sotano-juego",
+      "luz": "interior-frio",
+      "queSeVe": "cristiano anda elegante (andar-elegante) hasta el espejo y se queda quieto delante (quieto)."
+    },
+    {
+      "texto": "[sighs] Cuarenta minutos.",
+      "set": "oficina",
+      "luz": "interior-frio",
+      "queSeVe": "organizador, sentado en la silla de mesa-a, se lleva la mano a la frente (facepalm) delante del ordenador."
+    },
+    {
+      "texto": "El organizador quita el espejo. Cristiano se mira en la tele.",
+      "set": "sotano-juego",
+      "luz": "interior-frio",
+      "queSeVe": "cristiano anda del espejo a la tele y se queda quieto delante, mirándose en la pantalla (quieto); secuestrado se encoge de hombros (encogerse-hombros) en el centro."
+    },
+    {
+      "texto": "Prueba tres: perder un penalti contra el otro secuestrado.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "secuestrado se pone en la porteria, quieto y nervioso (quieto-nervioso); cristiano, en el centro, con el balón."
+    },
+    {
+      "texto": "Solo tiene que fallar.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "Plano cerrado de cristiano con el balón, mirando a un lado y a otro a saltos (quieto-nervioso)."
+    },
+    {
+      "texto": "Su cuerpo no conoce esa orden.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano se queda de pie, rígido, con los brazos pegados al cuerpo (rigido), mirando la porteria."
+    },
+    {
+      "texto": "Gol por la escuadra.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano lanza el balón hacia la porteria (lanzar, objeto balon); secuestrado se cae de espaldas (caerse)."
+    },
+    {
+      "texto": "Salto. Giro. Grito.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano salta en el sitio en el centro (saltar), de espaldas a la porteria."
+    },
+    {
+      "texto": "[whispers] Siuu.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "Plano cerrado de cristiano aterrizando del salto, quieto, con los brazos abiertos."
+    },
+    {
+      "texto": "Se oyó en tres países.",
+      "set": "oficina",
+      "luz": "fluorescente",
+      "queSeVe": "organizador, de pie junto a mesa-a, sale despedido hacia atrás (salir-despedido) contra el archivador."
+    },
+    {
+      "texto": "La puerta se abre. Ha superado el juego.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano anda hasta la puerta; secuestrado se levanta del suelo junto a la porteria (levantarse-del-suelo)."
+    },
+    {
+      "texto": "No sale.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano se para en la puerta, se da la vuelta y se cruza de brazos (brazos-cruzados)."
+    },
+    {
+      "texto": "Pide revancha.",
+      "set": "sotano-juego",
+      "luz": "fluorescente",
+      "queSeVe": "cristiano anda hasta la tele y señala con el brazo estirado al organizador en la pantalla (señalar)."
+    },
+    {
+      "texto": "Una semana después, el organizador sigue en el sótano.",
+      "set": "sotano-juego",
+      "luz": "interior-frio",
+      "queSeVe": "organizador, con el traje, trota agotado en el centro (trotar); cristiano, delante de él, gesticula como un entrenador (hablar)."
+    },
+    {
+      "texto": "Cristiano le ha preparado su propia prueba.",
+      "set": "sotano-juego",
+      "luz": "interior-frio",
+      "queSeVe": "organizador salta en el sitio (saltar) mientras cristiano lo señala (señalar); al fondo, secuestrado anda a hurtadillas hacia la puerta (andar-sigiloso)."
+    },
+    {
+      "texto": "Se llama pretemporada.",
+      "set": "sotano-juego",
+      "luz": "interior-frio",
+      "queSeVe": "organizador se cae de espaldas en el centro (caerse); cristiano se cruza de brazos junto a él (brazos-cruzados); secuestrado sale por la puerta."
+    }
+  ],
+  "created": "2026-12-02",
+  "queued": "2026-12-02T15:59:28.890Z"
+}
