@@ -301,7 +301,8 @@ const cartel = (p: Params): PiezaHecha => {
   caja(g, [W + 0.04, H + 0.04, 0.02], [0, 0, 0], std({ color: "#222" }), { ocultable: !!p.ocultable });
   const lienzo = new THREE.Mesh(
     new THREE.PlaneGeometry(W, H),
-    std({ map: p.texto ? textoTextura(String(p.texto), "#1d1d1d", (p.color as string) ?? "#f2c94c", 512, 256) : undefined, color: p.texto ? "#ffffff" : ((p.color as string) ?? "#f2c94c") }),
+    // El lienzo con las proporciones del cartel, para que el texto no salga estirado.
+    std({ map: p.texto ? textoTextura(String(p.texto), "#1d1d1d", (p.color as string) ?? "#f2c94c", Math.round(Math.min(1024, Math.max(128, (256 * W) / H))), 256) : undefined, color: p.texto ? "#ffffff" : ((p.color as string) ?? "#f2c94c") }),
   );
   lienzo.position.z = 0.011;
   if (p.ocultable) lienzo.userData.ocultable = true;

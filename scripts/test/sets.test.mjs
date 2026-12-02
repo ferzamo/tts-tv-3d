@@ -47,7 +47,10 @@ test("el pase de revisión tiene una toma por cámara, la cenital y una por luz 
   assert.equal(tomas.length, 2 + Object.keys(set.camaras).length + set.luces.length - 1);
   assert.equal(direccion.length, guion.frases.length + 1);
   assert.ok(reparto.length >= 1 && reparto.length <= 5);
-  for (const r of reparto) assert.ok(!set.marcas[r.marca].necesita);
+  for (const r of reparto) assert.equal(r.animacion === "sentado", Boolean(set.marcas[r.marca].necesita));
+  const cuarto = paseDeRevision(bib.sets["cuarto-seguridad"], bib).reparto;
+  assert.ok(cuarto.some((r) => r.marca === "silla" && r.animacion === "sentado"));
+  assert.ok(!cuarto.some((r) => r.marca === "monitor"), "nadie en una marca soloMirar");
   assert.deepEqual(direccion.filter((d) => d.plano === "camara-set").map((d) => d.camara), Object.keys(set.camaras));
 });
 

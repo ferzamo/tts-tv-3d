@@ -118,7 +118,7 @@ export const leerCodigoPiezas = () => fs.readFile(path.join(RAIZ, "src/piezas.ts
 /** Huella del contenido de un set: `set guardar` exige que se haya revisado tal cual. */
 export const huellaSet = (texto) => crypto.createHash("sha256").update(texto).digest("hex").slice(0, 16);
 
-const quieto = (id, marca) => ({ id, marca, animacion: "quieto", destino: null, miraA: null, objeto: null });
+const enMarca = ({ id, marca, animacion }) => ({ id, marca, animacion, destino: null, miraA: null, objeto: null });
 
 /**
  * Guion y dirección del pase de revisión de un set: un plano por cámara del set, uno cenital y un
@@ -126,8 +126,14 @@ const quieto = (id, marca) => ({ id, marca, animacion: "quieto", destino: null, 
  */
 export const paseDeRevision = (set, bib) => {
   const actores = bib.actores.actores;
-  const libres = marcasLibres(set).slice(0, 5);
-  const reparto = libres.map(([marca], i) => ({ id: `p${i + 1}`, marca, actor: actores[i % actores.length].id }));
+  // Hasta 5: de pie en las marcas libres y, si las hay, sentados en dos marcas con silla.
+  const sentadas = Object.entries(set.marcas ?? {}).filter(([, m]) => m.postura === "sentado" && m.necesita === "silla" && !m.soloMirar).slice(0, 2);
+  const dePie = marcasLibres(set).slice(0, 5 - sentadas.length);
+  const reparto = [...dePie.map(([marca]) => ({ marca, animacion: "quieto" })), ...sentadas.map(([marca]) => ({ marca, animacion: "sentado" }))].map((r, i) => ({
+    id: `p${i + 1}`,
+    actor: actores[i % actores.length].id,
+    ...r,
+  }));
   const [luz, ...otras] = set.luces;
   const tomas = [
     { plano: "general", camara: null, luz, nombre: "general" },
@@ -158,7 +164,7 @@ export const paseDeRevision = (set, bib) => {
     pantalla: null,
     mecanismos: null,
     repite: null,
-    actores: reparto.map((r) => quieto(r.id, r.marca)),
+    actores: reparto.map(enMarca),
     segundoPlano: null,
   }));
   return { guion, direccion, tomas, reparto };

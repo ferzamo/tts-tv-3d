@@ -146,7 +146,14 @@ export const textoTextura = (texto: string, color = "#ff3b2f", fondo = "#120606"
   c.fillStyle = fondo;
   c.fillRect(0, 0, ancho, alto);
   c.fillStyle = color;
-  c.font = `bold ${Math.floor(alto * 0.7)}px monospace`;
+  // Del alto del lienzo, salvo que el texto no quepa a lo ancho: entonces, más pequeño.
+  let tam = Math.floor(alto * 0.7);
+  c.font = `bold ${tam}px monospace`;
+  const mide = c.measureText(texto).width;
+  if (mide > ancho * 0.88) {
+    tam = Math.floor((tam * ancho * 0.88) / mide);
+    c.font = `bold ${tam}px monospace`;
+  }
   c.textAlign = "center";
   c.textBaseline = "middle";
   c.fillText(texto, ancho / 2, alto / 2 + 4);

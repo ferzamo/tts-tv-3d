@@ -27,12 +27,15 @@
   `preparar.mjs` / `preparar-todo.sh`, `diario.mjs` (respaldo con la API) y el workflow (timeout
   de 120 min y `CALIDAD_RENDER=rapida`). Skills `guion-para-la-cola`, `preparar-videos` y
   `set-nuevo`. Sets: `biblioteca.mjs set nuevo|revisar|guardar`; `revisar` comprueba el set y
-  renderiza en unos 20 s su pase de revisión (cada cámara, cenital y cada luz). Marcas
+  renderiza en unos 20 s su pase de revisión (cada cámara, cenital y cada luz, con gente de pie
+  y sentada). Los carteles ajustan el texto a su tamaño. Marcas
   `soloMirar` para puntos a los que se mira (el monitor) y donde nadie se pone.
 - **Pendiente**:
   - Secrets y variables en GitHub (`npm run github:sync`) y chat de Telegram. Después, volver a
     poner el cron en `diario.yml` y probar una publicación de punta a punta.
-  - Más sets: con solo 2, la regla de descanso deja casi siempre los mismos (skill `set-nuevo`).
+  - Más sets: hay 3 (`ascensor`, `cuarto-seguridad` y `oficina`, este ya con `set-nuevo`); con
+    tan pocos, la regla de descanso deja casi siempre uno solo. Para otros sitios (calle, casa,
+    medieval) faltan piezas: de kits CC0 (Kenney, Quaternius) o propias en `src/piezas.ts`.
   - Script de la composición `Galeria`.
   - Investigar por qué el último render tardó 13,6 min (antes, 4,4).
 

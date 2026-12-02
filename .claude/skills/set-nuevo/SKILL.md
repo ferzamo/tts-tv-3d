@@ -11,7 +11,7 @@ mira `assets/3d/sets/ascensor.json` y `cuarto-seguridad.json` como ejemplos. Pas
 
 1. `node scripts/biblioteca.mjs set nuevo <id> --descripcion "<qué es y qué tiene>" [--luces a,b]`
    deja un borrador (una habitación vacía con tres marcas y la cámara `general`). Mientras no se
-   guarde, los guiones no lo ven. Luces: `assets/3d/luces.json`.
+   guarde, los guiones no lo ven. Luces: `assets/3d/hdri/luces.json`.
 2. Edita el JSON:
    - `piezas`: solo las de `assets/3d/piezas/piezas.json` (lee sus descripciones, `tamano` [ancho,
      alto, fondo] en metros y `params`). `pos` es la base de la pieza, `rot` en grados. Dale un `id`

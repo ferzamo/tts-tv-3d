@@ -304,10 +304,10 @@ const setRevisar = async (id) => {
     await fs.rename(f, path.join(dir, nombre));
     nombres.push(nombre);
   }
-  await escribirJSON(path.join(dir, "revisado.json"), { huella: huellaSet(texto), tomas: nombres, gente: reparto.map((r) => `${r.id} en ${r.marca}`) });
+  await escribirJSON(path.join(dir, "revisado.json"), { huella: huellaSet(texto), tomas: nombres, gente: reparto.map((r) => `${r.id} en ${r.marca} (${r.animacion})`) });
   console.log(`Sin problemas en las comprobaciones. Mira las tomas (${path.relative(RAIZ, dir)}/):`);
   for (const n of nombres) console.log(`  - ${n}`);
-  console.log(`Gente de pie en: ${reparto.map((r) => r.marca).join(", ")}.`);
+  console.log(`Gente en: ${reparto.map((r) => `${r.marca}${r.animacion === "sentado" ? " (sentado)" : ""}`).join(", ")}.`);
   console.log(`Si se ve bien: node scripts/biblioteca.mjs set guardar ${id}. Si no, corrige el JSON y repite.`);
 };
 

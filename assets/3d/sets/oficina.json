@@ -1,0 +1,463 @@
+{
+ "id": "oficina",
+ "descripcion": "Oficina diáfana: cuatro mesas con ordenador en dos filas y un pasillo en medio, sillas giratorias, archivador, puerta y un cartel de SINERGIA en la pared del fondo",
+ "luces": [
+  "interior-frio",
+  "fluorescente"
+ ],
+ "interior": true,
+ "piezas": [
+  {
+   "pieza": "propias/habitacion",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "color": "#d9dcd3",
+   "params": {
+    "ancho": 7,
+    "fondo": 6,
+    "alto": 2.8,
+    "suelo": "moqueta"
+   }
+  },
+  {
+   "pieza": "propias/mesa",
+   "pos": [
+    -1.6,
+    0,
+    -1.5
+   ],
+   "params": {
+    "ancho": 1.6
+   }
+  },
+  {
+   "pieza": "propias/monitor",
+   "pos": [
+    -1.6,
+    0.75,
+    -1.7
+   ],
+   "params": {
+    "ancho": 0.55
+   }
+  },
+  {
+   "pieza": "propias/silla-oficina",
+   "pos": [
+    -1.6,
+    0,
+    -0.75
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/mesa",
+   "pos": [
+    1.6,
+    0,
+    -1.5
+   ],
+   "params": {
+    "ancho": 1.6
+   }
+  },
+  {
+   "pieza": "propias/monitor",
+   "pos": [
+    1.6,
+    0.75,
+    -1.7
+   ],
+   "params": {
+    "ancho": 0.55
+   }
+  },
+  {
+   "pieza": "propias/silla-oficina",
+   "pos": [
+    1.6,
+    0,
+    -0.75
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/mesa",
+   "pos": [
+    -1.6,
+    0,
+    0.9
+   ],
+   "params": {
+    "ancho": 1.6
+   }
+  },
+  {
+   "pieza": "propias/monitor",
+   "pos": [
+    -1.6,
+    0.75,
+    0.7
+   ],
+   "params": {
+    "ancho": 0.55
+   }
+  },
+  {
+   "pieza": "propias/silla-oficina",
+   "pos": [
+    -1.6,
+    0,
+    1.65
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/mesa",
+   "pos": [
+    1.6,
+    0,
+    0.9
+   ],
+   "params": {
+    "ancho": 1.6
+   }
+  },
+  {
+   "pieza": "propias/monitor",
+   "pos": [
+    1.6,
+    0.75,
+    0.7
+   ],
+   "params": {
+    "ancho": 0.55
+   }
+  },
+  {
+   "pieza": "propias/silla-oficina",
+   "pos": [
+    1.6,
+    0,
+    1.65
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/taza",
+   "pos": [
+    -1.15,
+    0.75,
+    -1.25
+   ]
+  },
+  {
+   "pieza": "propias/taza",
+   "pos": [
+    2.05,
+    0.75,
+    1.15
+   ]
+  },
+  {
+   "pieza": "propias/archivador",
+   "pos": [
+    3.1,
+    0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/archivador",
+   "pos": [
+    3.1,
+    0,
+    -1.9
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/puerta",
+   "pos": [
+    -3.46,
+    0,
+    2.1
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "pieza": "propias/cartel",
+   "pos": [
+    0,
+    1.7,
+    -2.97
+   ],
+   "color": "#1f6f8b",
+   "params": {
+    "ancho": 1.4,
+    "alto": 0.5,
+    "texto": "SINERGIA"
+   }
+  }
+ ],
+ "marcas": {
+  "mesa-a": {
+   "pos": [
+    -1.6,
+    0,
+    -0.91
+   ],
+   "mira": [
+    0,
+    0,
+    -1
+   ],
+   "postura": "sentado",
+   "necesita": "silla"
+  },
+  "mesa-b": {
+   "pos": [
+    1.6,
+    0,
+    -0.91
+   ],
+   "mira": [
+    0,
+    0,
+    -1
+   ],
+   "postura": "sentado",
+   "necesita": "silla"
+  },
+  "mesa-c": {
+   "pos": [
+    -1.6,
+    0,
+    1.49
+   ],
+   "mira": [
+    0,
+    0,
+    -1
+   ],
+   "postura": "sentado",
+   "necesita": "silla"
+  },
+  "mesa-d": {
+   "pos": [
+    1.6,
+    0,
+    1.49
+   ],
+   "mira": [
+    0,
+    0,
+    -1
+   ],
+   "postura": "sentado",
+   "necesita": "silla"
+  },
+  "pasillo": {
+   "pos": [
+    0,
+    0,
+    -0.3
+   ],
+   "mira": [
+    0,
+    0,
+    1
+   ]
+  },
+  "cartel": {
+   "pos": [
+    0,
+    0,
+    -2.45
+   ],
+   "mira": [
+    0,
+    0,
+    1
+   ]
+  },
+  "archivador": {
+   "pos": [
+    2.45,
+    0,
+    -2.25
+   ],
+   "mira": [
+    1,
+    0,
+    -0.2
+   ]
+  },
+  "puerta": {
+   "pos": [
+    -2.9,
+    0,
+    2.1
+   ],
+   "mira": [
+    1,
+    0,
+    0
+   ]
+  },
+  "entrada": {
+   "pos": [
+    -1.6,
+    0,
+    2.3
+   ],
+   "mira": [
+    0.3,
+    0,
+    -1
+   ]
+  },
+  "fondo-izq": {
+   "pos": [
+    -2.7,
+    0,
+    -2.4
+   ],
+   "mira": [
+    1,
+    0,
+    0.5
+   ]
+  }
+ },
+ "camaras": {
+  "general": {
+   "pos": [
+    1.2,
+    2.2,
+    2.85
+   ],
+   "mira": [
+    -0.2,
+    0.9,
+    -1.4
+   ],
+   "fov": 58
+  },
+  "pasillo": {
+   "pos": [
+    0,
+    1.55,
+    2.7
+   ],
+   "mira": [
+    0,
+    1.25,
+    -2.6
+   ],
+   "fov": 44
+  },
+  "cartel": {
+   "pos": [
+    1.0,
+    1.55,
+    0.1
+   ],
+   "mira": [
+    0.2,
+    1.35,
+    -2.6
+   ],
+   "fov": 46
+  },
+  "mesa-a": {
+   "pos": [
+    -0.9,
+    1.55,
+    0.1
+   ],
+   "mira": [
+    -1.65,
+    1.0,
+    -1.5
+   ],
+   "fov": 44
+  },
+  "puerta": {
+   "pos": [
+    -0.2,
+    1.65,
+    0.2
+   ],
+   "mira": [
+    -3.0,
+    1.25,
+    2.1
+   ],
+   "fov": 44
+  }
+ },
+ "lamparas": [
+  {
+   "pos": [
+    -1.6,
+    2.72,
+    -1.2
+   ]
+  },
+  {
+   "pos": [
+    1.6,
+    2.72,
+    -1.2
+   ]
+  },
+  {
+   "pos": [
+    -1.6,
+    2.72,
+    1.2
+   ]
+  },
+  {
+   "pos": [
+    1.6,
+    2.72,
+    1.2
+   ]
+  }
+ ],
+ "paseantes": null
+}
