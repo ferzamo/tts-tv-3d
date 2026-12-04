@@ -1,0 +1,1462 @@
+[
+ {
+  "frase": 0,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 7,
+   "plano": "primer-plano",
+   "sujeto": "tu",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 1,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 5,
+   "plano": "primer-plano",
+   "sujeto": "tu",
+   "camara": null,
+   "movimiento": "acercarse",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 2,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-tu",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 3,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": "ERROR",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "negar-cabeza",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 4,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "andar",
+    "destino": "barra",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "primer-plano",
+   "sujeto": "tu",
+   "camara": null,
+   "movimiento": "acercarse",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 5,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-tu",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PASO 1",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "barra",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 5,
+   "plano": "camara-set",
+   "sujeto": null,
+   "camara": "mesa-vecina",
+   "movimiento": "acercarse",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 6,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "barra",
+    "animacion": "andar",
+    "destino": "junto-mesa",
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 7,
+  "plano": "primer-plano",
+  "sujeto": "tu",
+  "camara": null,
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "barra",
+    "animacion": "andar",
+    "destino": "junto-mesa",
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 8,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-tu",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PASO 2",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 9,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "orbita",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "pulsar-boton",
+    "destino": null,
+    "miraA": "mesa-tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senor",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "senora",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "primer-plano",
+   "sujeto": "tu",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 10,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-vecina",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 11,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PASO 3",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "asentir",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 12,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 13,
+  "plano": "primer-plano",
+  "sujeto": "tu",
+  "camara": null,
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 14,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-tu",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "coger-objeto",
+    "destino": null,
+    "miraA": "mesa-tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "medio",
+   "sujeto": "camarero",
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "golpe-zoom",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "camarero",
+     "marca": "junto-mesa",
+     "animacion": "facepalm",
+     "destino": null,
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "tu",
+     "marca": "mesa-tu",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "camarero",
+     "objeto": null
+    },
+    {
+     "id": "senora",
+     "marca": "mesa-vecina-a",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "tu",
+     "objeto": null
+    },
+    {
+     "id": "senor",
+     "marca": "mesa-vecina-b",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "tu",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 15,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-tu",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": "PASO 4",
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "junto-mesa",
+    "animacion": "andar",
+    "destino": "puerta",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "levantarse",
+    "destino": null,
+    "miraA": "puerta",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 2,
+   "plano": "general",
+   "sujeto": null,
+   "camara": null,
+   "movimiento": "fija",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null,
+   "actores": [
+    {
+     "id": "camarero",
+     "marca": "junto-mesa",
+     "animacion": "andar",
+     "destino": "puerta",
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "tu",
+     "marca": "mesa-tu",
+     "animacion": "andar",
+     "destino": "junto-puerta",
+     "miraA": null,
+     "objeto": null
+    },
+    {
+     "id": "senora",
+     "marca": "mesa-vecina-a",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "tu",
+     "objeto": null
+    },
+    {
+     "id": "senor",
+     "marca": "mesa-vecina-b",
+     "animacion": "sentado",
+     "destino": null,
+     "miraA": "tu",
+     "objeto": null
+    }
+   ]
+  }
+ },
+ {
+  "frase": 16,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "puerta",
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "usted-primero",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 17,
+  "plano": "medio",
+  "sujeto": "tu",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": "disco-rayado",
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "hablar",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 18,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "puerta",
+  "movimiento": "acercarse",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "facepalm",
+    "destino": null,
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 19,
+  "plano": "camara-set",
+  "sujeto": null,
+  "camara": "mesa-vecina",
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": "grillos",
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "rigido",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "junto-puerta",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "junto-puerta",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 20,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "pulsar-boton",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "quieto",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "junto-puerta",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "junto-puerta",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 21,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "puerta",
+    "animacion": "andar",
+    "destino": "enfrente-tu",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "junto-puerta",
+    "animacion": "andar",
+    "destino": "mesa-tu",
+    "miraA": null,
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 22,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "enfrente-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 23,
+  "plano": "primer-plano",
+  "sujeto": "tu",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "enfrente-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   }
+  ],
+  "segundoPlano": {
+   "desdePalabra": 4,
+   "plano": "medio",
+   "sujeto": "camarero",
+   "camara": null,
+   "movimiento": "acercarse",
+   "efecto": "ninguno",
+   "sonido": null,
+   "rotulo": null,
+   "pantalla": null,
+   "mecanismos": null,
+   "repite": null
+  }
+ },
+ {
+  "frase": 24,
+  "plano": "general",
+  "sujeto": null,
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "ninguno",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "enfrente-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": null
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 25,
+  "plano": "medio",
+  "sujeto": "camarero",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": null,
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "enfrente-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": "pollo-asado"
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camarero",
+    "objeto": null
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   }
+  ],
+  "segundoPlano": null
+ },
+ {
+  "frase": 26,
+  "plano": "primer-plano",
+  "sujeto": "tu",
+  "camara": null,
+  "movimiento": "fija",
+  "efecto": "golpe-zoom",
+  "sonido": "movil",
+  "rotulo": null,
+  "pantalla": null,
+  "mecanismos": null,
+  "repite": null,
+  "actores": [
+   {
+    "id": "camarero",
+    "marca": "enfrente-tu",
+    "animacion": "sentado-hablar",
+    "destino": null,
+    "miraA": "tu",
+    "objeto": "pollo-asado"
+   },
+   {
+    "id": "tu",
+    "marca": "mesa-tu",
+    "animacion": "sentado",
+    "destino": null,
+    "miraA": "camara",
+    "objeto": "movil"
+   },
+   {
+    "id": "senora",
+    "marca": "mesa-vecina-a",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   },
+   {
+    "id": "senor",
+    "marca": "mesa-vecina-b",
+    "animacion": "sentado-reirse-movil",
+    "destino": null,
+    "miraA": "abajo",
+    "objeto": "movil"
+   }
+  ],
+  "segundoPlano": null
+ }
+]
