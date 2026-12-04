@@ -619,7 +619,254 @@ const sillaMadera = (p: Params): PiezaHecha => {
   return { objeto: g };
 };
 
+// ───────────── Restaurante ─────────────
+
+const ocultarTodo = (g: THREE.Object3D) => g.traverse((o) => ((o as THREE.Mesh).isMesh ? (o.userData.ocultable = true) : null));
+
+/**
+ * Comedor de restaurante: suelo de tarima, paredes cálidas con zócalo alto de madera, techo liso y
+ * lámparas colgantes de pantalla (params: ancho, fondo, alto, colgantes [[x, z], …]). Las paredes
+ * son ocultables.
+ */
+const salaRestaurante = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 6;
+  const D = (p.fondo as number) ?? 6;
+  const H = (p.alto as number) ?? 2.9;
+  const Z = 1.05;
+  const pared = std({ map: pintura((p.color as string) ?? "#e7d3b3", [2, 2]), roughness: 0.92 });
+  const zocalo = std({ map: madera("#5e3b24", [1, 3]), roughness: 0.6 });
+  const moldura = std({ color: "#3f2717", roughness: 0.5 });
+  caja(g, [W, 0.05, D], [0, -0.025, 0], std({ map: madera("#9a6a42", [Math.max(1, Math.round(W / 3)), D]), roughness: 0.55 }), { sombra: false });
+  // Cuatro paredes: pintura arriba, zócalo de madera abajo y una moldura entre los dos.
+  for (const s of [1, -1]) {
+    // Fondo (s = -1) y frente (s = 1).
+    caja(g, [W, H, 0.08], [0, H / 2, s * (D / 2 + 0.04)], pared, { ocultable: true });
+    caja(g, [W, Z, 0.03], [0, Z / 2, s * (D / 2 - 0.015)], zocalo, { ocultable: true });
+    caja(g, [W, 0.05, 0.05], [0, Z, s * (D / 2 - 0.025)], moldura, { ocultable: true });
+    // Izquierda (s = -1) y derecha (s = 1).
+    caja(g, [0.08, H, D], [s * (W / 2 + 0.04), H / 2, 0], pared, { ocultable: true });
+    caja(g, [0.03, Z, D], [s * (W / 2 - 0.015), Z / 2, 0], zocalo, { ocultable: true });
+    caja(g, [0.05, 0.05, D], [s * (W / 2 - 0.025), Z, 0], moldura, { ocultable: true });
+  }
+  caja(g, [W, 0.05, D], [0, H + 0.025, 0], std({ color: "#efe3cf", roughness: 0.9 }), { ocultable: true, sombra: false });
+  // Lámparas colgantes: cable, pantalla verde oscura y bombilla encendida.
+  const pantalla = std({ color: "#1f3a2c", metalness: 0.3, roughness: 0.45, side: THREE.DoubleSide });
+  const colgantes = (p.colgantes as [number, number][]) ?? [[0, 0]];
+  for (const [x, z] of colgantes) {
+    const l = new THREE.Group();
+    cilindro(l, 0.006, 0.6, [x, H - 0.3, z], [0, 0, 0], std({ color: "#111" })).castShadow = false;
+    const cono = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.2, 0.18, 20, 1, true), pantalla);
+    cono.position.set(x, H - 0.68, z);
+    l.add(cono);
+    const bombilla = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), emisivo("#ffd9a0", 3));
+    bombilla.position.set(x, H - 0.74, z);
+    l.add(bombilla);
+    // No son ocultables: esconder la pantalla y dejar la bombilla suelta se ve peor que verlas.
+    g.add(l);
+  }
+  return { objeto: g };
+};
+
+/**
+ * Mesa cuadrada de restaurante con mantel blanco hasta media pata, pie central y, en los lados que
+ * diga params.platos ("+z", "-z", "+x", "-x"), plato, copa y cubiertos. Florero en el centro.
+ */
+const mesaMantel = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const L = (p.lado as number) ?? 0.8;
+  const H = 0.76;
+  const mantel = std({ color: (p.color as string) ?? "#f6f3ec", roughness: 0.85 });
+  const pie = std({ color: "#2b1c12", roughness: 0.5 });
+  caja(g, [L + 0.04, 0.02, L + 0.04], [0, H - 0.01, 0], mantel);
+  const caida = 0.26;
+  for (const s of [1, -1]) {
+    caja(g, [L + 0.06, caida, 0.012], [0, H - caida / 2, s * (L / 2 + 0.026)], mantel);
+    caja(g, [0.012, caida, L + 0.06], [s * (L / 2 + 0.026), H - caida / 2, 0], mantel);
+  }
+  cilindro(g, 0.045, H - 0.04, [0, (H - 0.04) / 2, 0], [0, 0, 0], pie);
+  caja(g, [0.55, 0.04, 0.07], [0, 0.02, 0], pie);
+  caja(g, [0.07, 0.04, 0.55], [0, 0.02, 0], pie);
+  // Servicio de cada comensal.
+  const loza = std({ color: "#ffffff", roughness: 0.25 });
+  const metal = std({ color: "#cfd2d4", metalness: 0.9, roughness: 0.25 });
+  const vidrio = std({ color: "#dfeef2", roughness: 0.05, transparent: true, opacity: 0.45 });
+  const lados = (p.platos as string[]) ?? ["+z", "-z"];
+  for (const lado of lados) {
+    const s = lado.startsWith("-") ? -1 : 1;
+    const enX = lado.endsWith("x");
+    const d = L / 2 - 0.17;
+    // a: distancia al centro hacia el comensal; b: de lado; y: altura.
+    const en = (a: number, b: number, y: number): [number, number, number] => (enX ? [s * a, y, b] : [b, y, s * a]);
+    cilindro(g, 0.12, 0.015, en(d, 0, H + 0.008), [0, 0, 0], loza);
+    for (const lat of [-0.16, 0.16]) caja(g, enX ? [0.17, 0.006, 0.018] : [0.018, 0.006, 0.17], en(d, lat, H + 0.004), metal, { sombra: false });
+    cilindro(g, 0.03, 0.12, en(d - 0.12, 0.17, H + 0.06), [0, 0, 0], vidrio);
+  }
+  // Florero con una flor roja.
+  cilindro(g, 0.03, 0.12, [0, H + 0.06, 0], [0, 0, 0], std({ color: "#3f6f8f", roughness: 0.2 }));
+  cilindro(g, 0.004, 0.12, [0, H + 0.17, 0], [0, 0, 0], std({ color: "#2e6b2e" }));
+  const flor = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), std({ color: "#c0262d", roughness: 0.6 }));
+  flor.position.set(0, H + 0.24, 0);
+  g.add(flor);
+  return { objeto: g };
+};
+
+/**
+ * Barra de bar de madera (el origen en el centro del mostrador, que mira a +Z) con su mueble de
+ * atrás contra la pared: aparador, dos estantes con botellas y pasillo entre los dos para el
+ * camarero (params: ancho, hueco = ancho del pasillo).
+ */
+const barraBar = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 2.4;
+  const hueco = (p.hueco as number) ?? 0.55;
+  const oscura = std({ map: madera((p.color as string) ?? "#5a3520", [Math.max(1, Math.round(W)), 1]), roughness: 0.55 });
+  const clara = std({ map: madera("#9b6a3e", [Math.max(1, Math.round(W)), 1]), roughness: 0.35 });
+  const laton = std({ color: "#c9a44c", metalness: 0.9, roughness: 0.25 });
+  // Mostrador: cuerpo con paneles, encimera que vuela y reposapiés de latón.
+  caja(g, [W, 1.02, 0.5], [0, 0.51, 0], oscura);
+  for (let i = 0; i < Math.round(W / 0.6); i++) {
+    const n = Math.round(W / 0.6);
+    caja(g, [W / n - 0.1, 0.62, 0.02], [-W / 2 + (W / n) * (i + 0.5), 0.52, 0.26], clara, { sombra: false });
+  }
+  caja(g, [W + 0.08, 0.05, 0.62], [0, 1.045, 0.03], clara);
+  cilindro(g, 0.022, W - 0.1, [0, 0.18, 0.36], [0, 0, Math.PI / 2], laton);
+  for (const x of [-W / 2 + 0.2, 0, W / 2 - 0.2]) caja(g, [0.03, 0.03, 0.12], [x, 0.18, 0.3], laton);
+  // Grifo de cerveza sobre la barra.
+  cilindro(g, 0.03, 0.3, [W / 2 - 0.45, 1.22, 0.05], [0, 0, 0], laton);
+  cilindro(g, 0.012, 0.12, [W / 2 - 0.45, 1.34, 0.1], [Math.PI / 2, 0, 0], laton);
+  // Mueble de atrás.
+  const z0 = -0.25 - hueco;
+  caja(g, [W, 0.9, 0.4], [0, 0.45, z0 - 0.2], oscura);
+  caja(g, [W + 0.04, 0.04, 0.44], [0, 0.92, z0 - 0.2], clara);
+  caja(g, [W, 1.2, 0.03], [0, 1.54, z0 - 0.415], oscura);
+  const estantes = [1.32, 1.72];
+  for (const y of estantes) caja(g, [W, 0.04, 0.24], [0, y, z0 - 0.3], clara);
+  caja(g, [W + 0.06, 0.08, 0.3], [0, 2.16, z0 - 0.27], oscura);
+  // Botellas en los estantes y sobre el aparador.
+  const colores = ["#2f5d34", "#6b3a1c", "#c9a25a", "#2b4a6b", "#7a1f2b", "#d8d2b8"];
+  const baldas = [0.94, ...estantes.map((y) => y + 0.02)];
+  for (const [b, y] of baldas.entries()) {
+    const n = Math.floor((W - 0.2) / 0.16);
+    for (let i = 0; i < n; i++) {
+      if (azar(b * 40 + i) < 0.22) continue;
+      const alto = 0.2 + azar(b * 40 + i + 7) * 0.1;
+      const x = -W / 2 + 0.15 + i * 0.16;
+      const vidrio = std({ color: colores[Math.floor(azar(b * 40 + i + 3) * colores.length)], roughness: 0.15, metalness: 0.1 });
+      cilindro(g, 0.035, alto, [x, y + alto / 2, z0 - 0.3], [0, 0, 0], vidrio);
+      cilindro(g, 0.012, 0.08, [x, y + alto + 0.04, z0 - 0.3], [0, 0, 0], vidrio);
+    }
+  }
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
+/** Puerta batiente de la cocina: hoja con ojo de buey iluminado y chapa abajo, marco y letrero. Mira a +Z. */
+const puertaBatiente = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = 0.9;
+  const H = 2.05;
+  const hoja = std({ map: madera((p.color as string) ?? "#7a5233", [1, 2]), roughness: 0.55 });
+  const marco = std({ color: "#3a2416", roughness: 0.5 });
+  const chapa = std({ map: aceroCepillado([1, 1]), color: "#ffffff", metalness: 0.8, roughness: 0.3 });
+  caja(g, [W, H, 0.05], [0, H / 2, 0.03], hoja);
+  caja(g, [0.07, H + 0.07, 0.08], [-W / 2 - 0.035, (H + 0.07) / 2, 0.04], marco);
+  caja(g, [0.07, H + 0.07, 0.08], [W / 2 + 0.035, (H + 0.07) / 2, 0.04], marco);
+  caja(g, [W + 0.14, 0.07, 0.08], [0, H + 0.035, 0.04], marco);
+  caja(g, [W - 0.06, 0.3, 0.01], [0, 0.2, 0.06], chapa, { sombra: false });
+  caja(g, [0.3, 0.04, 0.01], [0, 1.1, 0.06], chapa, { sombra: false });
+  // Ojo de buey: aro de acero y cristal con la luz de la cocina detrás.
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.025, 10, 28), chapa);
+  aro.position.set(0, 1.5, 0.065);
+  g.add(aro);
+  const cristal = new THREE.Mesh(new THREE.CircleGeometry(0.15, 28), emisivo("#fff1cf", 0.9));
+  cristal.position.set(0, 1.5, 0.058);
+  g.add(cristal);
+  const letrero = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.13), std({ map: textoTextura("COCINA", "#f3e6c8", "#2b1c12", 384, 100) }));
+  letrero.position.set(0, H + 0.17, 0.02);
+  g.add(letrero);
+  caja(g, [0.54, 0.17, 0.02], [0, H + 0.17, 0.005], marco);
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
+/**
+ * Puerta de entrada acristalada: marco de madera oscura, cristal grande con la calle de noche
+ * detrás, tirador de latón y cartel de ABIERTO colgado. Mira a +Z (se pega a una pared por dentro).
+ */
+const puertaCristal = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = 1.0;
+  const H = 2.2;
+  const marco = std({ map: madera((p.color as string) ?? "#3d2616", [1, 2]), roughness: 0.5 });
+  const laton = std({ color: "#c9a44c", metalness: 0.9, roughness: 0.25 });
+  // La calle detrás del cristal: azul de noche con el resplandor de una farola y una acera.
+  const calle = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ color: "#1d2838" }));
+  calle.position.set(0, H / 2, 0.006);
+  g.add(calle);
+  const farola = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: "#ffd48a" }));
+  farola.position.set(0.22, 1.75, 0.008);
+  g.add(farola);
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(0.3, 24), new THREE.MeshBasicMaterial({ color: "#ffcf80", transparent: true, opacity: 0.18 }));
+  halo.position.set(0.22, 1.75, 0.007);
+  g.add(halo);
+  const acera = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.35), new THREE.MeshBasicMaterial({ color: "#3a3d42" }));
+  acera.position.set(0, 0.32, 0.008);
+  g.add(acera);
+  const cristal = std({ color: "#bcd3df", roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.22 });
+  caja(g, [W - 0.2, H - 0.45, 0.01], [0, 0.35 + (H - 0.45) / 2, 0.035], cristal, { sombra: false });
+  // Marco y travesaños de la hoja.
+  caja(g, [0.12, H, 0.07], [-W / 2 + 0.06, H / 2, 0.035], marco);
+  caja(g, [0.12, H, 0.07], [W / 2 - 0.06, H / 2, 0.035], marco);
+  caja(g, [W, 0.12, 0.07], [0, H - 0.06, 0.035], marco);
+  caja(g, [W, 0.35, 0.07], [0, 0.175, 0.035], marco);
+  caja(g, [0.08, H + 0.08, 0.09], [-W / 2 - 0.04, (H + 0.08) / 2, 0.045], marco);
+  caja(g, [0.08, H + 0.08, 0.09], [W / 2 + 0.04, (H + 0.08) / 2, 0.045], marco);
+  caja(g, [W + 0.16, 0.08, 0.09], [0, H + 0.04, 0.045], marco);
+  cilindro(g, 0.015, 0.6, [-W / 2 + 0.2, 1.05, 0.11], [0, 0, 0], laton);
+  for (const y of [0.8, 1.3]) caja(g, [0.02, 0.02, 0.05], [-W / 2 + 0.2, y, 0.085], laton);
+  // Cartel de ABIERTO colgado de un cordel.
+  const cartelito = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.14), new THREE.MeshBasicMaterial({ map: textoTextura("ABIERTO", "#ffffff", "#b8322a", 320, 130) }));
+  cartelito.position.set(0, 1.55, 0.045);
+  g.add(cartelito);
+  for (const s of [1, -1]) cilindro(g, 0.003, 0.16, [s * 0.09, 1.68, 0.045], [0, 0, s * 0.9], std({ color: "#222" }));
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
+/** Perchero de pie con un abrigo y un sombrero colgados. */
+const perchero = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const m = std({ color: "#3a2416", roughness: 0.45 });
+  cilindro(g, 0.2, 0.03, [0, 0.015, 0], [0, 0, 0], m);
+  cilindro(g, 0.025, 1.75, [0, 0.875, 0], [0, 0, 0], m);
+  const pomo = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), m);
+  pomo.position.set(0, 1.77, 0);
+  g.add(pomo);
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+    cilindro(g, 0.012, 0.18, [Math.sin(a) * 0.07, 1.66, Math.cos(a) * 0.07], [Math.cos(a) * 0.7, 0, -Math.sin(a) * 0.7], m);
+  }
+  // Abrigo largo colgado hacia +Z y sombrero en otro gancho.
+  const abrigo = std({ color: (p.color as string) ?? "#5b4636", roughness: 0.9 });
+  caja(g, [0.34, 0.12, 0.12], [0, 1.57, 0.1], abrigo);
+  caja(g, [0.3, 0.6, 0.11], [0, 1.22, 0.1], abrigo);
+  caja(g, [0.36, 0.38, 0.12], [0, 0.74, 0.1], abrigo);
+  for (const s of [1, -1]) caja(g, [0.07, 0.6, 0.09], [s * 0.2, 1.24, 0.1], abrigo);
+  caja(g, [0.12, 0.08, 0.13], [0, 1.65, 0.09], std({ color: "#7a2e2e", roughness: 0.9 }));
+  const sombrero = std({ color: "#2b2b30", roughness: 0.7 });
+  cilindro(g, 0.15, 0.015, [-0.13, 1.72, -0.1], [0, 0, 0.3], sombrero);
+  cilindro(g, 0.09, 0.11, [-0.14, 1.77, -0.1], [0, 0, 0.3], sombrero);
+  return { objeto: g };
+};
+
 export const PIEZAS_PROPIAS: Record<string, (p: Params) => PiezaHecha> = {
+  "propias/sala-restaurante": salaRestaurante,
+  "propias/mesa-mantel": mesaMantel,
+  "propias/barra-bar": barraBar,
+  "propias/puerta-batiente": puertaBatiente,
+  "propias/puerta-cristal": puertaCristal,
+  "propias/perchero": perchero,
   "propias/sotano": sotano,
   "propias/tuberias": tuberias,
   "propias/puerta-metalica": puertaMetalica,

@@ -57,54 +57,6 @@
       ]
     }
   ],
-  "setsNuevos": [
-    {
-      "id": "restaurante",
-      "descripcion": "Comedor de un restaurante pequeño y acogedor: tres mesas cuadradas con mantel blanco y dos sillas cada una, una barra de madera al fondo con estantes y una puerta batiente a la cocina al lado. A la derecha, la puerta de entrada acristalada con un perchero.",
-      "interior": true,
-      "luces": [
-        "interior-calido",
-        "noche"
-      ],
-      "sitios": [
-        {
-          "id": "mesa-tu",
-          "descripcion": "Silla de la mesa principal, en primer plano, mirando a la sala",
-          "sentado": true
-        },
-        {
-          "id": "enfrente-tu",
-          "descripcion": "Silla de enfrente en la mesa principal",
-          "sentado": true
-        },
-        {
-          "id": "junto-mesa",
-          "descripcion": "De pie junto a la mesa principal, donde se para el camarero a servir",
-          "sentado": false
-        },
-        {
-          "id": "mesa-vecina-a",
-          "descripcion": "Silla de la mesa de al lado, mirando hacia la mesa principal",
-          "sentado": true
-        },
-        {
-          "id": "mesa-vecina-b",
-          "descripcion": "Otra silla de la mesa de al lado, de lado a la mesa principal",
-          "sentado": true
-        },
-        {
-          "id": "barra",
-          "descripcion": "De pie detrás de la barra del fondo, junto a la puerta de la cocina",
-          "sentado": false
-        },
-        {
-          "id": "puerta",
-          "descripcion": "De pie junto a la puerta de entrada acristalada, por dentro",
-          "sentado": false
-        }
-      ]
-    }
-  ],
   "sets": [
     "restaurante"
   ],

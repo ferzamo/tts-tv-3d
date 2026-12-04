@@ -1,0 +1,52 @@
+{
+  "id": "restaurante",
+  "descripcion": "Comedor de un restaurante pequeño y acogedor: tres mesas cuadradas con mantel blanco y dos sillas cada una, una barra de madera al fondo con estantes de botellas y una puerta batiente a la cocina al lado; a la derecha, la puerta de entrada acristalada con un perchero",
+  "luces": ["interior-calido", "noche"],
+  "interior": true,
+  "piezas": [
+    { "pieza": "propias/sala-restaurante", "pos": [0, 0, 0], "params": { "ancho": 5.6, "fondo": 6.4, "alto": 2.9, "colgantes": [[-1.0, 1.2], [1.4, 1.0], [1.6, 2.55], [0.35, -1.75], [1.45, -1.75]] } },
+    { "id": "barra", "pieza": "propias/barra-bar", "pos": [0.9, 0, -1.94], "params": { "ancho": 2.2, "hueco": 0.55 } },
+    { "id": "cocina", "pieza": "propias/puerta-batiente", "pos": [-1.05, 0, -3.17], "params": { "ocultable": true } },
+    { "pieza": "propias/cartel", "pos": [0.9, 2.52, -3.16], "color": "#f3e6c8", "params": { "ancho": 1.3, "alto": 0.34, "texto": "CASA LOLA", "ocultable": true } },
+    { "id": "entrada", "pieza": "propias/puerta-cristal", "pos": [2.77, 0, -1.4], "rot": [0, -90, 0], "params": { "ocultable": true } },
+    { "pieza": "propias/perchero", "pos": [2.52, 0, -2.55], "rot": [0, -90, 0] },
+    { "pieza": "propias/cartel", "pos": [2.78, 1.75, 1.0], "rot": [0, -90, 0], "color": "#efe2c4", "params": { "ancho": 0.5, "alto": 0.65, "texto": "MENÚ", "ocultable": true } },
+    { "pieza": "propias/cartel", "pos": [-2.78, 1.7, 1.2], "rot": [0, 90, 0], "color": "#b5653a", "params": { "ancho": 0.75, "alto": 0.55, "ocultable": true } },
+
+    { "id": "mesa-principal", "pieza": "propias/mesa-mantel", "pos": [-1.0, 0, 1.2], "params": { "platos": ["+z", "-z"] } },
+    { "id": "silla-tu", "pieza": "propias/silla-madera", "pos": [-1.0, 0, 0.42] },
+    { "id": "silla-enfrente", "pieza": "propias/silla-madera", "pos": [-1.0, 0, 1.98], "rot": [0, 180, 0] },
+
+    { "id": "mesa-vecina", "pieza": "propias/mesa-mantel", "pos": [1.4, 0, 1.0], "params": { "platos": ["+x", "-z"] } },
+    { "id": "silla-vecina-a", "pieza": "propias/silla-madera", "pos": [2.18, 0, 1.0], "rot": [0, -90, 0] },
+    { "id": "silla-vecina-b", "pieza": "propias/silla-madera", "pos": [1.4, 0, 0.22] },
+
+    { "pieza": "propias/mesa-mantel", "pos": [1.6, 0, 2.55], "params": { "platos": ["+x", "-x"] } },
+    { "pieza": "propias/silla-madera", "pos": [0.82, 0, 2.55], "rot": [0, 90, 0] },
+    { "pieza": "propias/silla-madera", "pos": [2.38, 0, 2.55], "rot": [0, -90, 0] }
+  ],
+  "marcas": {
+    "junto-mesa": { "pos": [-0.15, 0, 1.2], "mira": [-1, 0, 0] },
+    "barra": { "pos": [-0.5, 0, -2.47], "mira": [0, 0, 1] },
+    "puerta": { "pos": [2.2, 0, -1.4], "mira": [-1, 0, 0] },
+    "junto-puerta": { "pos": [2.1, 0, -0.72], "mira": [-1, 0, -0.5] },
+    "mesa-tu": { "pos": [-1.0, 0, 0.58], "mira": [0, 0, 1], "postura": "sentado", "necesita": "silla" },
+    "enfrente-tu": { "pos": [-1.0, 0, 1.82], "mira": [0, 0, -1], "postura": "sentado", "necesita": "silla" },
+    "mesa-vecina-a": { "pos": [2.02, 0, 1.0], "mira": [-1, 0, 0], "postura": "sentado", "necesita": "silla" },
+    "mesa-vecina-b": { "pos": [1.4, 0, 0.38], "mira": [0, 0, 1], "postura": "sentado", "necesita": "silla" }
+  },
+  "camaras": {
+    "general": { "pos": [-2.5, 2.6, 3.0], "mira": [1.2, 0.3, -0.97], "fov": 80 },
+    "mesa": { "pos": [-2.4, 1.6, 2.7], "mira": [-0.6, 0.95, 0.9], "fov": 52 },
+    "mesa-tu": { "pos": [-0.72, 1.35, 2.5], "mira": [-1.0, 0.95, 0.58], "fov": 38 },
+    "mesa-vecina": { "pos": [-0.45, 1.5, 1.95], "mira": [1.7, 1.05, 0.7], "fov": 56 },
+    "puerta": { "pos": [0.0, 1.55, -0.2], "mira": [2.15, 1.15, -1.05], "fov": 54 }
+  },
+  "lamparas": [
+    { "pos": [-1.0, 2.1, 1.2] },
+    { "pos": [1.4, 2.1, 1.0] },
+    { "pos": [0.9, 2.1, -1.75] },
+    { "pos": [1.6, 2.1, 2.55] }
+  ],
+  "paseantes": null
+}
