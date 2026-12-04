@@ -41,6 +41,25 @@
         "run": "https://github.com/ferzamo/tts-tv-3d/actions/runs/46929097170",
         "telegram": true
       }
+    },
+    {
+      "id": "2026-12-04-que-hacer-cuando-le-dices-tu-tambien",
+      "tema": "sin-que-te-pillen",
+      "titulo": "Qué hacer cuando le dices «tú también» al camarero",
+      "premisa": "Le respondes «tú también» al camarero que te dice «que aproveche», y cada intento de arreglarlo provoca otra respuesta automática peor, hasta que la cena se tuerce del todo.",
+      "famosos": [],
+      "sets": [
+        "restaurante"
+      ],
+      "protagonista": "protagonista-mujer",
+      "created": "2026-12-04",
+      "published": {
+        "date": "2026-12-04",
+        "hora": 8,
+        "at": "2026-12-04T08:13:11.673Z",
+        "run": "https://github.com/ferzamo/tts-tv-3d/actions/runs/47295553899",
+        "telegram": true
+      }
     }
   ],
   "avisos": {
