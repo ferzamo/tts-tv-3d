@@ -1,0 +1,271 @@
+{
+  "id": "2026-12-04-que-hacer-cuando-le-dices-tu-tambien",
+  "tema": "sin-que-te-pillen",
+  "titulo": "Qué hacer cuando le dices «tú también» al camarero",
+  "premisa": "Le respondes «tú también» al camarero que te dice «que aproveche», y cada intento de arreglarlo provoca otra respuesta automática peor, hasta que la cena se tuerce del todo.",
+  "resumen": "Tras contestarle «tú también» al camarero, la protagonista intenta salvar la cena paso a paso, pero cada momento le arranca otra respuesta automática: «igualmente» cuando le pregunta si todo va bien, «salud» cuando le sirve agua, la cuenta devuelta con dedicatoria y un «te quiero» al despedirse. Remate: el camarero se quita el delantal, se sienta a su mesa y pide lo mismo, porque se tomó en serio el «tú también»; ahora cenan juntos cada viernes: él come y ella paga.",
+  "famosos": [],
+  "datos": [],
+  "hook": "El camarero te dice «que aproveche». Y tú respondes: «Tú también».",
+  "caption": "Una respuesta automática y la cena entera se te va de las manos. Guía de supervivencia para restaurantes. #humor #consejos #paridas #camareros #restaurante",
+  "musica": "patron-saint-of-heists",
+  "reparto": [
+    {
+      "id": "tu",
+      "nombre": null,
+      "actor": "protagonista-mujer",
+      "vestuario": "casual",
+      "colores": {
+        "arriba": "#d9a12b",
+        "abajo": "#2f4a6d"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "camarero",
+      "nombre": "el camarero",
+      "actor": "bajito",
+      "vestuario": "uniforme",
+      "colores": {
+        "arriba": "#f2f2ee",
+        "abajo": "#1c1c1f"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "senora",
+      "nombre": "la señora de la mesa de al lado",
+      "actor": "elegante",
+      "vestuario": "traje",
+      "colores": {
+        "arriba": "#6b1e3a",
+        "abajo": "#6b1e3a"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "senor",
+      "nombre": "el señor de la mesa de al lado",
+      "actor": "oficinista",
+      "vestuario": "oficina",
+      "colores": {
+        "arriba": "#9cc3e0",
+        "abajo": "#4a4a52"
+      },
+      "accesorios": [
+        "gafas"
+      ]
+    }
+  ],
+  "setsNuevos": [
+    {
+      "id": "restaurante",
+      "descripcion": "Comedor de un restaurante pequeño y acogedor: tres mesas cuadradas con mantel blanco y dos sillas cada una, una barra de madera al fondo con estantes y una puerta batiente a la cocina al lado. A la derecha, la puerta de entrada acristalada con un perchero.",
+      "interior": true,
+      "luces": [
+        "interior-calido",
+        "noche"
+      ],
+      "sitios": [
+        {
+          "id": "mesa-tu",
+          "descripcion": "Silla de la mesa principal, en primer plano, mirando a la sala",
+          "sentado": true
+        },
+        {
+          "id": "enfrente-tu",
+          "descripcion": "Silla de enfrente en la mesa principal",
+          "sentado": true
+        },
+        {
+          "id": "junto-mesa",
+          "descripcion": "De pie junto a la mesa principal, donde se para el camarero a servir",
+          "sentado": false
+        },
+        {
+          "id": "mesa-vecina-a",
+          "descripcion": "Silla de la mesa de al lado, mirando hacia la mesa principal",
+          "sentado": true
+        },
+        {
+          "id": "mesa-vecina-b",
+          "descripcion": "Otra silla de la mesa de al lado, de lado a la mesa principal",
+          "sentado": true
+        },
+        {
+          "id": "barra",
+          "descripcion": "De pie detrás de la barra del fondo, junto a la puerta de la cocina",
+          "sentado": false
+        },
+        {
+          "id": "puerta",
+          "descripcion": "De pie junto a la puerta de entrada acristalada, por dentro",
+          "sentado": false
+        }
+      ]
+    }
+  ],
+  "sets": [
+    "restaurante"
+  ],
+  "frases": [
+    {
+      "texto": "Él no va a comer. Lo sabes. Él lo sabe.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano corto: camarero, en junto-mesa, rigido, mira a tu, sentada en mesa-tu; tu mira-techo, muy quieta."
+    },
+    {
+      "texto": "La mayoría intenta explicarse.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "tu, en mesa-tu, sentado-hablar hacia camarero, gesticulando sin parar."
+    },
+    {
+      "texto": "Error.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Corte a camarero en junto-mesa: negar-cabeza despacio."
+    },
+    {
+      "texto": "Cada explicación es otra respuesta automática esperando salir.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano general: camarero andar hacia barra; tu, sentada en mesa-tu, se tapa la boca con facepalm."
+    },
+    {
+      "texto": "Paso uno: no vuelvas a hablar en toda la cena.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "tu, sentada en mesa-tu, rigida, comer pizza con la mirada fija en el plato."
+    },
+    {
+      "texto": "Vuelve a la mesa: «¿Todo bien?».",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "camarero andar desde barra hasta junto-mesa y hablar, inclinándose hacia tu."
+    },
+    {
+      "texto": "Tú contestas: «Igualmente».",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano corto de tu en mesa-tu: asentir con una sonrisa congelada."
+    },
+    {
+      "texto": "Paso dos: compensa con algo amable.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "camarero vuelve a barra con andar; tu, sentada, quieto-nervioso, mira a un lado y a otro."
+    },
+    {
+      "texto": "Te rellena el agua. Le dices «salud».",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "camarero en junto-mesa hace pulsar-boton sobre la mesa, sirviendo; tu levanta el brazo con comer, como brindando."
+    },
+    {
+      "texto": "La mesa de al lado deja de masticar.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Corte a mesa-vecina-a y mesa-vecina-b: senora y senor, sentados, giran la cabeza hacia tu, inmóviles."
+    },
+    {
+      "texto": "Paso tres: pide la cuenta y vete.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "tu, en mesa-tu, llamar-a-alguien hacia barra con la mano en alto."
+    },
+    {
+      "texto": "«Aquí tiene».",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "camarero andar-elegante hasta junto-mesa y dejar la cuenta con coger-objeto."
+    },
+    {
+      "texto": "«Aquí tienes tú».",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano corto: tu, sentada, señalar a camarero muy seria."
+    },
+    {
+      "texto": "Se la devuelves firmada. Con dedicatoria.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "tu hace pulsar-boton sobre la mesa, escribiendo, y se la tiende; camarero recibe y hace facepalm."
+    },
+    {
+      "texto": "Paso cuatro: la salida. Sin mirar atrás.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "tu levantarse de mesa-tu y andar-sigiloso hacia puerta; senora y senor la siguen con la mirada."
+    },
+    {
+      "texto": "Él, en la puerta: «Buenas noches».",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "camarero en puerta hace usted-primero; tu llega a su lado."
+    },
+    {
+      "texto": "Tú: «Te quiero».",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "Plano corto de tu en puerta: quieto, con la mano a medio despedirse."
+    },
+    {
+      "texto": "Como cuando cuelgas a tu madre.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "tu en puerta con movil, hablar-movil un segundo, por reflejo; camarero rigido a su lado."
+    },
+    {
+      "texto": "[whispers] Silencio absoluto.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "Plano general: senora en mesa-vecina-a se tapa la boca con abanicar; senor en mesa-vecina-b deja de comer, quieto."
+    },
+    {
+      "texto": "Él se quita el delantal.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "camarero en puerta mira a tu, asentir despacio, solemne."
+    },
+    {
+      "texto": "Te acompaña de vuelta a la mesa.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "camarero y tu andar juntos desde puerta hasta la mesa; tu se sienta en mesa-tu, camarero se sienta en enfrente-tu."
+    },
+    {
+      "texto": "Y pide lo mismo que tú.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "camarero, sentado en enfrente-tu, sentado-hablar señalando el plato de tu."
+    },
+    {
+      "texto": "Le dijiste «tú también». Se lo tomó en serio.",
+      "set": "restaurante",
+      "luz": "noche",
+      "queSeVe": "Plano corto: camarero comer pizza, feliz; tu, sentada enfrente, mira-techo."
+    },
+    {
+      "texto": "Ahora cenan juntos todos los viernes.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano general: tu y camarero sentados en mesa-tu y enfrente-tu; senora y senor, en la mesa vecina, sentado-reirse-movil."
+    },
+    {
+      "texto": "Él come.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano corto de camarero, sentado en enfrente-tu, comer pollo-asado con ganas."
+    },
+    {
+      "texto": "Tú pagas.",
+      "set": "restaurante",
+      "luz": "interior-calido",
+      "queSeVe": "Plano corto de tu en mesa-tu, sentado-mirar-movil, pagando; luego encogerse-hombros."
+    }
+  ],
+  "created": "2026-12-04",
+  "queued": "2026-12-04T07:18:46.550Z"
+}
