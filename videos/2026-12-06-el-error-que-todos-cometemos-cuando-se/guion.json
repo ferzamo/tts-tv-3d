@@ -1,0 +1,269 @@
+{
+  "id": "2026-12-06-el-error-que-todos-cometemos-cuando-se",
+  "tema": "el-error-que-todos-cometemos",
+  "titulo": "El error que todos cometemos cuando se nos cae el de leche",
+  "premisa": "A los hombres adultos se les cae el «pito de leche» y luego sale el definitivo; una guía documental y muy seria sobre lo que todos hacemos mal ese día y la manera científicamente correcta.",
+  "resumen": "El narrador explica, como biología masculina sabida, que a los treinta y tantos se cae el de leche, y repasa los errores de siempre: guardarlo en una cajita (tu madre la abre buscando pendientes), ponerlo bajo la almohada (el Pitoncito Pérez lo deja ahí con una nota: «Este no lo aceptamos») y avisar en el grupo de la familia (tu madre lo fija arriba y en Navidad te regalan un babero). Luego llega el método científico: calma, pañuelo, declararlo al vigilante y cuarenta días sin saltar. Al final sale el definitivo y es más pequeño: por eso los veteranos guardan el de leche, y el vigilante tiene el suyo en una cajita en el archivador desde 1986.",
+  "famosos": [],
+  "datos": [],
+  "hook": "A los treinta y ocho, se te cae el pito de leche.",
+  "caption": "Nadie te prepara para el día en que se te cae el de leche. El que no es un diente. #humor #errores #paridas",
+  "musica": "mysterious-lights",
+  "reparto": [
+    {
+      "id": "tu",
+      "nombre": null,
+      "actor": "protagonista",
+      "vestuario": "oficina",
+      "colores": {
+        "arriba": "#8fb3d9",
+        "abajo": "#2b2f3a"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "madre",
+      "nombre": "tu madre",
+      "actor": "abuela",
+      "vestuario": "traje",
+      "colores": {
+        "arriba": "#6b3a55",
+        "abajo": "#6b3a55"
+      },
+      "accesorios": []
+    },
+    {
+      "id": "padre",
+      "nombre": "tu padre",
+      "actor": "oficinista",
+      "vestuario": "casual",
+      "colores": {
+        "arriba": "#c9a227",
+        "abajo": "#3d4a5c"
+      },
+      "accesorios": [
+        "gafas"
+      ]
+    },
+    {
+      "id": "vigilante",
+      "nombre": "el vigilante",
+      "actor": "abuelo",
+      "vestuario": "uniforme",
+      "colores": {
+        "arriba": "#2f3e5c",
+        "abajo": "#23283a"
+      },
+      "accesorios": [
+        "gorra"
+      ]
+    }
+  ],
+  "setsNuevos": [
+    {
+      "id": "dormitorio",
+      "descripcion": "Dormitorio de un piso normal: cama de matrimonio con edredón y una almohada grande y blanca, mesilla de noche con lámpara y una cajita de madera encima, armario ropero de dos puertas al fondo y puerta de madera a la derecha. Ventana con cortina en la pared del fondo.",
+      "interior": true,
+      "luces": [
+        "interior-calido",
+        "interior-frio"
+      ],
+      "sitios": [
+        {
+          "id": "cama",
+          "descripcion": "Sentado en el borde de la cama, de cara a cámara",
+          "sentado": true
+        },
+        {
+          "id": "junto-cama",
+          "descripcion": "De pie junto a la cabecera, al lado de la almohada",
+          "sentado": false
+        },
+        {
+          "id": "mesilla",
+          "descripcion": "De pie delante de la mesilla con la cajita de madera",
+          "sentado": false
+        },
+        {
+          "id": "puerta",
+          "descripcion": "En el umbral de la puerta del dormitorio",
+          "sentado": false
+        },
+        {
+          "id": "centro",
+          "descripcion": "De pie en el centro de la habitación, a los pies de la cama",
+          "sentado": false
+        },
+        {
+          "id": "armario",
+          "descripcion": "De pie delante del armario ropero",
+          "sentado": false
+        }
+      ]
+    }
+  ],
+  "sets": [
+    "dormitorio",
+    "cuarto-seguridad"
+  ],
+  "frases": [
+    {
+      "texto": "Es normal. Les pasa a todos.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "Mañana. tu está sentado en la cama (cama), quieto, mirando de reojo la almohada que tiene al lado."
+    },
+    {
+      "texto": "Una mañana, aparece en la almohada.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu se levanta de golpe de la cama y señala la almohada con el brazo estirado; plano de la almohada, lo que hay encima queda fuera de cuadro."
+    },
+    {
+      "texto": "Error uno: guardarlo en una cajita.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu va con andar sigiloso hasta la mesilla y manipula la cajita de madera (pulsar-boton), cerrándola con cuidado."
+    },
+    {
+      "texto": "El domingo, tu madre busca sus pendientes.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "madre entra por la puerta andando y se planta en la mesilla, mirando a un lado y a otro (quieto-nervioso)."
+    },
+    {
+      "texto": "Abre la cajita.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "Primer plano: madre, en la mesilla, se agacha y abre la cajita (abrir-cofre). Silencio."
+    },
+    {
+      "texto": "Ya no viene los domingos.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "madre se abanica la cara y sale andando rápido por la puerta; tu, en el centro, se lleva la mano a la frente (facepalm)."
+    },
+    {
+      "texto": "Error dos: ponerlo bajo la almohada.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "Noche, luz de lámpara. tu, junto a la cama, mete algo bajo la almohada con cuidado (pulsar-boton)."
+    },
+    {
+      "texto": "Esa noche pasa el Pitoncito Pérez.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "Plano de la puerta del dormitorio entreabierta; tu, sentado en la cama, mira al techo muy quieto, disimulando (mirar-techo)."
+    },
+    {
+      "texto": "Por la mañana sigue ahí. Con una nota.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "Mañana. tu, junto a la cama, coge un papel de debajo de la almohada (coger-objeto, objeto periodico) y lo abre."
+    },
+    {
+      "texto": "«Este no lo aceptamos.»",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "Primer plano de tu con el papel en la mano: se lleva la otra mano a la frente (facepalm)."
+    },
+    {
+      "texto": "Error tres: avisar en el grupo de la familia.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu sentado en la cama escribe en el móvil muy concentrado (sentado-mirar-movil, objeto movil)."
+    },
+    {
+      "texto": "Tu madre lo fija arriba.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "En su casa: madre, de pie delante del armario, mira el móvil (mirar-movil, objeto movil) y asiente despacio."
+    },
+    {
+      "texto": "Tu padre responde con un pulgar.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "padre, de pie en el centro junto a madre, mira su móvil (mirar-movil, objeto movil) y se encoge de hombros."
+    },
+    {
+      "texto": "En Navidad, te regalan un babero.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "madre, en el centro, le da a tu una toalla doblada como babero; tu la sujeta (toalla) y niega con la cabeza; padre asiente detrás."
+    },
+    {
+      "texto": "Lo correcto, según la ciencia:",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu de pie en el centro del dormitorio asiente despacio, muy serio."
+    },
+    {
+      "texto": "Mantener la calma.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu rígido junto a la cama, brazos pegados al cuerpo, respirando hondo."
+    },
+    {
+      "texto": "Envolverlo en un pañuelo. Nunca en papel higiénico.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu arrodillado junto a la cama con una toalla en la mano como pañuelo, doblándola con mimo sobre el suelo; luego levanta un rollo de papel higiénico y niega con la cabeza."
+    },
+    {
+      "texto": "Declararlo al vigilante del edificio.",
+      "set": "cuarto-seguridad",
+      "luz": "fluorescente",
+      "queSeVe": "tu entra andando por la puerta del cuarto de seguridad; vigilante está sentado en la silla frente a los monitores."
+    },
+    {
+      "texto": "Lo registra. Le pone fecha. No pregunta.",
+      "set": "cuarto-seguridad",
+      "luz": "fluorescente",
+      "queSeVe": "vigilante, sentado, asiente sin mirarlo y teclea en la mesa del monitor (pulsar-boton); tu rígido en el centro."
+    },
+    {
+      "texto": "Luego, cuarenta días sin correr ni saltar.",
+      "set": "dormitorio",
+      "luz": "interior-calido",
+      "queSeVe": "tu cruza el dormitorio desde la puerta hasta el armario con andar elegante, estirado y lentísimo."
+    },
+    {
+      "texto": "Y entonces sale el definitivo.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "Mañana. tu sentado en la cama se levanta despacio y se queda quieto, mirando hacia abajo, fuera de plano."
+    },
+    {
+      "texto": "Nadie te avisa.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "Primer plano de tu en el centro, mirando a un lado y a otro a saltos (quieto-nervioso)."
+    },
+    {
+      "texto": "Es más pequeño.",
+      "set": "dormitorio",
+      "luz": "interior-frio",
+      "queSeVe": "tu se cae de espaldas, derrotado (caerse), a los pies de la cama."
+    },
+    {
+      "texto": "[sighs] Por eso los veteranos lo guardan.",
+      "set": "cuarto-seguridad",
+      "luz": "fluorescente",
+      "queSeVe": "vigilante se levanta de la silla con calma y asiente mirando a tu, que espera en la puerta."
+    },
+    {
+      "texto": "El vigilante abre el archivador.",
+      "set": "cuarto-seguridad",
+      "luz": "fluorescente",
+      "queSeVe": "vigilante va andando al centro, junto al archivador, y se agacha a abrir el cajón de abajo (abrir-cofre)."
+    },
+    {
+      "texto": "Dentro, una cajita. Desde 1986.",
+      "set": "cuarto-seguridad",
+      "luz": "fluorescente",
+      "queSeVe": "vigilante se incorpora y asiente con orgullo mirando el cajón; tu, en la puerta, asiente despacio con respeto."
+    }
+  ],
+  "created": "2026-12-06",
+  "queued": "2026-12-06T07:42:03.641Z"
+}
