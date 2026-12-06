@@ -5,7 +5,7 @@ import { Escena3D } from "./Escena3D";
 import { MONTSERRAT } from "./fuentes";
 import { montar } from "./montaje";
 import { Flash, Hook, RotuloPlano, Vigilancia } from "./Rotulos";
-import { Sonidos } from "./Sonidos";
+import { Pitidos, Sonidos, volumenVoz } from "./Sonidos";
 import { Subtitulos } from "./Subtitulos";
 import type { DatosVideo } from "./tipos";
 
@@ -81,12 +81,13 @@ export const Video3D: React.FC<PropsVideo3D> = ({ datos }) => {
       {tiempos.lines.map((l, i) =>
         l.file ? (
           <Sequence key={`a${i}`} from={Math.round(l.start * fps)} name={`Narrador: ${l.text.slice(0, 30)}`}>
-            <Html5Audio src={staticFile(`audio/${l.file}`)} />
+            <Html5Audio src={staticFile(`audio/${l.file}`)} volume={volumenVoz(l, fps)} />
           </Sequence>
         ) : null,
       )}
       <Musica datos={datos} />
       <Sonidos datos={datos} planos={planos} />
+      <Pitidos datos={datos} />
       <Flash planos={planos} />
       <Vigilancia planos={planos} fps={fps} />
       <RotuloPlano planos={planos} fps={fps} />

@@ -24,3 +24,19 @@ test("los tiempos simulados del ejemplo pasan del minuto", () => {
   assert.equal(t.lines.length, guionDePrueba().frases.length + 1);
   assert.ok(t.lines.every((l) => !/\[/.test(l.text)), "sin etiquetas en el texto");
 });
+
+test("las palabras censuradas salen tapadas y marcadas, con su puntuación", () => {
+  const words = [
+    { text: "Se", start: 0, end: 0.2 },
+    { text: "cae", start: 0.25, end: 0.5 },
+    { text: "el", start: 0.55, end: 0.65 },
+    { text: "Pito,", start: 0.7, end: 1.0 },
+    { text: "¿pitos?", start: 1.1, end: 1.4 },
+    { text: "pitillo", start: 1.5, end: 1.9 },
+  ];
+  const t = montarTiempos([{ kind: "hook", frase: 0, text: "Se cae el Pito, ¿pitos? pitillo", file: "0.mp3", duracion: 2, words }]);
+  const [l] = t.lines;
+  assert.equal(l.text, "Se cae el ****, ¿*****? pitillo");
+  assert.deepEqual(l.words.map((w) => w.text), ["Se", "cae", "el", "****,", "¿*****?", "pitillo"]);
+  assert.deepEqual(l.words.map((w) => !!w.censurada), [false, false, false, true, true, false]);
+});

@@ -106,5 +106,15 @@
     "volumen": 0.3,
     "licencia": "propio",
     "fuente": "scripts/efectos-propios.mjs"
+  },
+  {
+    "id": "pitido",
+    "description": "Pitido de censura (1 kHz) que tapa una palabra. Lo pone solo el montaje sobre las palabras censuradas.",
+    "prompt": "TV censor bleep, pure 1 kHz sine tone, no voice",
+    "duracion": 2,
+    "volumen": 0.2,
+    "soloMontaje": true,
+    "licencia": "propio",
+    "fuente": "scripts/efectos-propios.mjs"
   }
 ]

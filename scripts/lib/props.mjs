@@ -5,6 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { existe, leerJSON } from "./archivos.mjs";
 import { cargarBiblioteca } from "./catalogo3d.mjs";
+import { tapar } from "./censura.mjs";
 import { quitarEtiquetas } from "./etiquetas.mjs";
 import {
   CATALOGO_EFECTOS,
@@ -150,7 +151,7 @@ export const construirProps = async ({ guion, direccion, tiempos, bib: dada }) =
   return {
     id: guion.id,
     titulo: guion.titulo,
-    hook: quitarEtiquetas(guion.hook),
+    hook: tapar(quitarEtiquetas(guion.hook)),
     semilla: semillaDe(guion.id),
     calidad: calidadRender(),
     frases: guion.frases,
@@ -159,7 +160,7 @@ export const construirProps = async ({ guion, direccion, tiempos, bib: dada }) =
     luces: Object.fromEntries(bib.luces.map((l) => [l.id, l])),
     animaciones: Object.fromEntries(bib.animaciones.map((a) => [a.id, a])),
     objetos: Object.fromEntries(bib.objetos.map((o) => [o.id, o])),
-    direccion: direccion ?? [],
+    direccion: (direccion ?? []).map((p) => (p.rotulo ? { ...p, rotulo: tapar(p.rotulo) } : p)),
     tiempos,
     musica,
     efectos: await prepararEfectos(),

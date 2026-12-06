@@ -292,6 +292,17 @@ const EFECTOS = {
       return sala(mezclar(n, [golpe, 1], [ropa, 0.6]), 0.2);
     },
   },
+  pitido: {
+    descripcion: "Pitido de censura (1 kHz) que tapa una palabra. Lo pone solo el montaje sobre las palabras censuradas.",
+    prompt: "TV censor bleep, pure 1 kHz sine tone, no voice",
+    volumen: 0.2,
+    soloMontaje: true,
+    generar: () => {
+      // Largo de sobra: el montaje lo corta al final de cada palabra.
+      const d = 2;
+      return envolvente(oscilador(Math.round(d * SR), () => 1000), (t) => Math.min(1, t / 0.005, (d - t) / 0.005));
+    },
+  },
   destello: {
     descripcion: "Destello brillante: un platillo al revés que acaba en chispa.",
     prompt: "Bright camera flash sparkle with a short reverse cymbal swell ending in a soft hit, no voice",
@@ -339,7 +350,7 @@ export const generarEfectosPropios = async (ids = Object.keys(EFECTOS)) => {
     const e = EFECTOS[id];
     if (!e) throw new Error(`No sé sintetizar «${id}» (hay: ${Object.keys(EFECTOS).join(", ")})`);
     const duracion = await guardar(id, e.generar());
-    const entrada = { id, description: e.descripcion, prompt: e.prompt, duracion: Math.round(duracion * 100) / 100, volumen: e.volumen, licencia: "propio", fuente: "scripts/efectos-propios.mjs" };
+    const entrada = { id, description: e.descripcion, prompt: e.prompt, duracion: Math.round(duracion * 100) / 100, volumen: e.volumen, ...(e.soloMontaje ? { soloMontaje: true } : {}), licencia: "propio", fuente: "scripts/efectos-propios.mjs" };
     const i = catalogo.findIndex((c) => c.id === id);
     if (i >= 0) catalogo[i] = { ...catalogo[i], ...entrada };
     else catalogo.push(entrada);

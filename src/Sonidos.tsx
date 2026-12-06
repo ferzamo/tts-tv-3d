@@ -2,6 +2,8 @@
 // cambiar de set, el sonido del objeto que se saca, `caida` al caerse, el `ding` al abrirse las
 // puertas del ascensor. El resto los pide la dirección (`sonido` de cada plano). Reglas para no
 // saturar: 0,6 s entre efectos y 3 s entre golpes fuertes; gana el más importante.
+// Aparte, el `pitido` de censura tapa las palabras censuradas (scripts/lib/censura.mjs), con la voz
+// silenciada debajo.
 import React, { useMemo } from "react";
 import { Html5Audio, Sequence, staticFile } from "remotion";
 import type { PlanoMontado } from "./montaje";
@@ -44,6 +46,44 @@ export const sonidosVideo = (datos: DatosVideo, planos: PlanoMontado[], disponib
     if (choques.every((r) => s.prioridad > r.prioridad)) res = [...res.filter((r) => !choques.includes(r)), s];
   }
   return res.map(({ id, t }) => ({ id, t }));
+};
+
+/** Margen alrededor de cada palabra censurada: la voz se calla y el pitido suena un poco antes y después. */
+const CENSURA_ANTES = 0.04;
+const CENSURA_DESPUES = 0.06;
+
+/** Los tramos (en segundos del vídeo) de las palabras censuradas de una línea, o de todas. */
+export const tramosCensurados = (lineas: DatosVideo["tiempos"]["lines"]) =>
+  lineas.flatMap((l) => l.words.filter((w) => w.censurada).map((w) => ({ desde: w.start - CENSURA_ANTES, hasta: w.end + CENSURA_DESPUES })));
+
+/** Volumen de la voz de una línea: 0 en sus palabras censuradas (undefined si no tiene ninguna). */
+export const volumenVoz = (linea: DatosVideo["tiempos"]["lines"][number], fps: number) => {
+  const tramos = tramosCensurados([linea]);
+  if (!tramos.length) return undefined;
+  return (f: number) => {
+    const t = linea.start + f / fps;
+    return tramos.some((c) => t >= c.desde && t < c.hasta) ? 0 : 1;
+  };
+};
+
+/** El pitido sobre cada palabra censurada (scripts/lib/censura.mjs). */
+export const Pitidos: React.FC<{ datos: DatosVideo }> = ({ datos }) => {
+  const pitido = datos.efectos?.pitido;
+  const fps = datos.tiempos.fps;
+  const tramos = useMemo(() => tramosCensurados(datos.tiempos.lines), [datos.tiempos.lines]);
+  if (!pitido) return null;
+  return (
+    <>
+      {tramos.map((c, i) => {
+        const desde = Math.max(0, Math.round(c.desde * fps));
+        return (
+          <Sequence key={i} from={desde} durationInFrames={Math.max(1, Math.round(c.hasta * fps) - desde)} name="Pitido">
+            <Html5Audio src={staticFile(pitido.archivo)} volume={pitido.volumen} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
 };
 
 export const Sonidos: React.FC<{ datos: DatosVideo; planos: PlanoMontado[] }> = ({ datos, planos }) => {

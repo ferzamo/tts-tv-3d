@@ -525,6 +525,11 @@ schema, como ahora):
 - Si el audio no llega a 60 s: encargo `alargar` (añadir 1-3 frases sin cambiar el remate) y otra vez
   el audio de las frases nuevas (la caché de ElevenLabs no repite las demás). Máximo 2 intentos;
   nunca se publica un vídeo de menos de 60 s.
+- **Censura** (`lib/censura`): las palabras de `PALABRAS_CENSURADAS` («pito», «pitos»…) se tapan
+  solas en el montaje, como en la tele. El narrador las dice, pero ahí la voz se silencia y suena el
+  efecto `pitido` (1 kHz, sintetizado, `soloMontaje`: la dirección no lo puede pedir); en pantalla
+  (subtítulos, hook y rótulos) salen con asteriscos. El guion las guarda tal cual; el título, el
+  caption y los hashtags no deberían llevarlas.
 
 ---
 

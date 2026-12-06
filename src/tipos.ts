@@ -3,7 +3,8 @@
 
 export type Vec3 = [number, number, number];
 
-export type Palabra = { text: string; start: number; end: number };
+/** `censurada`: tapada en el texto; ahí se silencia la voz y suena el pitido (scripts/lib/censura.mjs). */
+export type Palabra = { text: string; start: number; end: number; censurada?: boolean };
 
 /** Lo que se oye, en orden: el hook (frase 0) y las frases del guion (1…N). */
 export type LineaTiempo = {

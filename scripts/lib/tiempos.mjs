@@ -1,5 +1,6 @@
 // Línea de tiempo del vídeo: el hook y las frases una detrás de otra, con sus palabras en
-// tiempo global.
+// tiempo global. Las palabras censuradas (scripts/lib/censura.mjs) llegan tapadas y marcadas.
+import { censurada, tapar } from "./censura.mjs";
 import { quitarEtiquetas } from "./etiquetas.mjs";
 import { lineasDeGuion } from "./guion.mjs";
 
@@ -66,11 +67,17 @@ export const montarTiempos = (items, { fps = FPS, simulado = false } = {}) => {
     lines.push({
       kind: it.kind,
       frase: it.frase,
-      text: quitarEtiquetas(it.text),
+      text: tapar(quitarEtiquetas(it.text)),
       file: it.file ?? null,
       start: r3(start),
       end: r3(end),
-      words: it.words.map((w) => ({ text: w.text, start: r3(start + w.start), end: r3(start + w.end) })),
+      // Las censuradas (scripts/lib/censura.mjs) salen tapadas y marcadas: ahí se silencia la voz y suena el pitido.
+      words: it.words.map((w) => ({
+        text: tapar(w.text),
+        start: r3(start + w.start),
+        end: r3(start + w.end),
+        ...(censurada(w.text) ? { censurada: true } : {}),
+      })),
     });
     if (!items[i + 1]) return;
     if (it.kind === "hook") t = Math.max(end + 0.3, HOOK_MIN);
