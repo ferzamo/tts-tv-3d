@@ -59,49 +59,6 @@
       ]
     }
   ],
-  "setsNuevos": [
-    {
-      "id": "dormitorio",
-      "descripcion": "Dormitorio de un piso normal: cama de matrimonio con edredón y una almohada grande y blanca, mesilla de noche con lámpara y una cajita de madera encima, armario ropero de dos puertas al fondo y puerta de madera a la derecha. Ventana con cortina en la pared del fondo.",
-      "interior": true,
-      "luces": [
-        "interior-calido",
-        "interior-frio"
-      ],
-      "sitios": [
-        {
-          "id": "cama",
-          "descripcion": "Sentado en el borde de la cama, de cara a cámara",
-          "sentado": true
-        },
-        {
-          "id": "junto-cama",
-          "descripcion": "De pie junto a la cabecera, al lado de la almohada",
-          "sentado": false
-        },
-        {
-          "id": "mesilla",
-          "descripcion": "De pie delante de la mesilla con la cajita de madera",
-          "sentado": false
-        },
-        {
-          "id": "puerta",
-          "descripcion": "En el umbral de la puerta del dormitorio",
-          "sentado": false
-        },
-        {
-          "id": "centro",
-          "descripcion": "De pie en el centro de la habitación, a los pies de la cama",
-          "sentado": false
-        },
-        {
-          "id": "armario",
-          "descripcion": "De pie delante del armario ropero",
-          "sentado": false
-        }
-      ]
-    }
-  ],
   "sets": [
     "dormitorio",
     "cuarto-seguridad"

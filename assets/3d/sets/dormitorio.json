@@ -1,0 +1,39 @@
+{
+  "id": "dormitorio",
+  "descripcion": "Dormitorio de un piso normal: cama de matrimonio con edredón y una almohada grande y blanca, mesilla de noche con lámpara y una cajita de madera encima, armario ropero de dos puertas al fondo y puerta de madera a la derecha; ventana con cortina en la pared del fondo",
+  "luces": ["interior-calido", "interior-frio"],
+  "interior": true,
+  "piezas": [
+    { "pieza": "propias/cuarto-casa", "pos": [0, 0, 0.9], "color": "#dfe5d8", "params": { "ancho": 4.6, "fondo": 6.2, "alto": 2.6, "plafones": [[-0.2, -1.5]], "alfombra": [-0.4, -0.35, 2.0, 1.1] } },
+    { "id": "cama", "pieza": "propias/cama-matrimonio", "pos": [-0.4, 0, -1.165], "color": "#3f6c9e" },
+    { "id": "mesilla", "pieza": "propias/mesilla-noche", "pos": [0.76, 0, -1.98] },
+    { "id": "armario", "pieza": "propias/armario-ropero", "pos": [1.74, 0, -1.9] },
+    { "id": "ventana", "pieza": "propias/ventana-cortina", "pos": [-0.4, 0, -2.2], "color": "#c98a4b", "params": { "ancho": 1.0, "alto": 1.0, "desde": 1.2, "cortas": true } },
+    { "id": "puerta", "pieza": "propias/puerta-casa", "pos": [2.3, 0, -0.45], "rot": [0, -90, 0], "params": { "bisagra": "derecha" } },
+    { "pieza": "propias/cartel", "pos": [-2.29, 1.45, -0.75], "rot": [0, 90, 0], "color": "#d8b47a", "params": { "ancho": 0.6, "alto": 0.8 } }
+  ],
+  "marcas": {
+    "cama": { "pos": [-1.25, 0, -0.75], "mira": [-0.5, 0, 1], "postura": "sentado", "necesita": "silla" },
+    "junto-cama": { "pos": [-1.75, 0, -1.6], "mira": [0.3, 0, 1] },
+    "mesilla": { "pos": [0.78, 0, -1.3], "mira": [0, 0, -1] },
+    "centro": { "pos": [0.95, 0, 0.35], "mira": [-0.2, 0, 1] },
+    "puerta": { "pos": [1.95, 0, -0.45], "mira": [-1, 0, 0.3] },
+    "armario": { "pos": [1.5, 0, -1.05], "mira": [-0.2, 0, 1] }
+  },
+  "camaras": {
+    "general": { "pos": [0.75, 2.3, 3.8], "mira": [0.25, 1.0, -1.0], "fov": 80 },
+    "cama": { "pos": [-2.1, 1.25, 1.1], "mira": [-1.3, 0.75, -0.85], "fov": 52 },
+    "almohada": { "pos": [0.55, 1.45, 0.0], "mira": [-0.5, 0.6, -1.55], "fov": 55 },
+    "mesilla": { "pos": [1.15, 1.85, -2.85], "mira": [0.8, 0.85, -1.4], "fov": 50 },
+    "puerta": { "pos": [0.3, 1.5, -0.3], "mira": [2.25, 1.05, -0.45], "fov": 60 }
+  },
+  "mecanismos": {
+    "puerta": { "pieza": "puerta", "estados": ["cerrada", "entreabierta", "abierta"], "inicial": "cerrada" },
+    "cajita": { "pieza": "mesilla", "estados": ["cerrada", "abierta"], "inicial": "cerrada" }
+  },
+  "lamparas": [
+    { "pos": [-0.2, 2.55, -0.6] },
+    { "pos": [0.66, 2.2, -1.75] }
+  ],
+  "paseantes": null
+}

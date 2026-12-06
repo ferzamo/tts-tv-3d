@@ -860,7 +860,296 @@ const perchero = (p: Params): PiezaHecha => {
   return { objeto: g };
 };
 
+// ───────────── Dormitorio ─────────────
+
+const suave = (k: number) => k * k * (3 - 2 * k);
+
+/**
+ * Cuarto de un piso: suelo de tarima, paredes pintadas con rodapié blanco, techo liso con plafones
+ * redondos encendidos y, si se pide, una alfombra (params: ancho, fondo, alto, plafones [[x, z], …],
+ * alfombra [x, z, ancho, fondo], colorAlfombra). Paredes y techo ocultables.
+ */
+const cuartoCasa = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 4.6;
+  const D = (p.fondo as number) ?? 4.4;
+  const H = (p.alto as number) ?? 2.6;
+  const pared = std({ map: pintura((p.color as string) ?? "#dfe5d8", [2, 2]), roughness: 0.92 });
+  const rodapie = std({ color: "#f3f0e9", roughness: 0.5 });
+  const tarima = std({ map: madera("#b98c5e", [Math.max(1, Math.round(W / 2)), Math.max(1, Math.round(D * 1.5))]), roughness: 0.5 });
+  caja(g, [W, 0.05, D], [0, -0.025, 0], tarima, { sombra: false });
+  for (const s of [1, -1]) {
+    caja(g, [W, H, 0.08], [0, H / 2, s * (D / 2 + 0.04)], pared, { ocultable: true });
+    caja(g, [W, 0.09, 0.015], [0, 0.045, s * (D / 2 - 0.0075)], rodapie, { ocultable: true, sombra: false });
+    caja(g, [0.08, H, D], [s * (W / 2 + 0.04), H / 2, 0], pared, { ocultable: true });
+    caja(g, [0.015, 0.09, D], [s * (W / 2 - 0.0075), 0.045, 0], rodapie, { ocultable: true, sombra: false });
+  }
+  const techo = caja(g, [W, 0.05, D], [0, H + 0.025, 0], std({ color: "#f4f2ec", roughness: 0.9 }), { ocultable: true, sombra: false });
+  // Plafones redondos de cristal blanco, encendidos (la luz la ponen las lamparas del set). Cuelgan
+  // del techo para esconderse con él cuando la cámara mira desde arriba.
+  for (const [x, z] of (p.plafones as [number, number][]) ?? [[0, 0]]) {
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.07, 28), emisivo("#fff3da", 1.3));
+    pl.position.set(x, -0.06, z);
+    techo.add(pl);
+  }
+  const alfombra = p.alfombra as [number, number, number, number] | undefined;
+  if (alfombra) {
+    const [x, z, a, f] = alfombra;
+    caja(g, [a, 0.01, f], [x, 0.005, z], std({ color: "#ece4d4", roughness: 1 }), { sombra: false });
+    caja(g, [a - 0.12, 0.012, f - 0.12], [x, 0.006, z], std({ map: moqueta((p.colorAlfombra as string) ?? "#a0524a", [2, 2]), roughness: 1 }), { sombra: false });
+  }
+  return { objeto: g };
+};
+
+/**
+ * Cama de matrimonio: cabecero de madera en -Z (contra la pared), los pies hacia +Z, colchón con
+ * sábana blanca, edredón de color (params.color) que cae por los lados y los pies, y una almohada
+ * larga, grande y blanca a lo ancho. El borde para sentarse queda a 0,48 m. Params: ancho, largo.
+ */
+const camaMatrimonio = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 1.6;
+  const L = (p.largo as number) ?? 2.0;
+  const T = L + 0.06;
+  const zc = -T / 2 + 0.06 + L / 2; // centro del colchón
+  const maderaM = std({ map: madera((p.madera as string) ?? "#7a5234", [1, 1]), roughness: 0.55 });
+  const sabana = std({ color: "#e9e3d6", roughness: 0.85 });
+  const edredon = std({ color: (p.color as string) ?? "#3f6c9e", roughness: 0.95 });
+  // Somier de madera sobre cuatro patas y colchón.
+  caja(g, [W + 0.04, 0.2, L], [0, 0.2, zc], maderaM);
+  for (const x of [-1, 1]) for (const z of [-1, 1]) caja(g, [0.07, 0.1, 0.07], [x * (W / 2 - 0.03), 0.05, zc + z * (L / 2 - 0.05)], maderaM);
+  caja(g, [W, 0.14, L - 0.02], [0, 0.37, zc], sabana);
+  // Edredón: de la almohada a los pies, con caídas por los lados y los pies y el embozo blanco.
+  const z0 = -T / 2 + 0.06 + 0.55;
+  const z1 = T / 2 + 0.01;
+  caja(g, [W + 0.06, 0.05, z1 - z0], [0, 0.465, (z0 + z1) / 2], edredon);
+  for (const s of [1, -1]) caja(g, [0.025, 0.3, z1 - z0], [s * (W / 2 + 0.04), 0.34, (z0 + z1) / 2], edredon);
+  caja(g, [W + 0.105, 0.3, 0.025], [0, 0.34, z1 + 0.012], edredon);
+  cilindro(g, 0.035, W + 0.05, [0, 0.49, z0 + 0.02], [0, 0, Math.PI / 2], sabana);
+  // Almohada grande y blanca, mullida (un cilindro aplastado) a lo ancho del cabecero.
+  const almohada = cilindro(g, 0.21, W - 0.12, [0, 0.53, -T / 2 + 0.06 + 0.27], [0, 0, Math.PI / 2], std({ color: "#ffffff", roughness: 0.8 }));
+  almohada.scale.set(0.52, 1, 1);
+  // Los extremos redondeados, para que se lea como almohada y no como un tablón.
+  for (const s of [1, -1]) {
+    const punta = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 10), almohada.material);
+    punta.scale.set(0.35, 0.52, 1);
+    punta.position.set(s * ((W - 0.12) / 2), 0.53, -T / 2 + 0.06 + 0.27);
+    punta.castShadow = true;
+    g.add(punta);
+  }
+  almohada.receiveShadow = true;
+  // Cabecero con dos paneles más claros.
+  caja(g, [W + 0.16, 1.05, 0.06], [0, 0.525, -T / 2 + 0.03], maderaM);
+  caja(g, [W + 0.22, 0.05, 0.1], [0, 1.075, -T / 2 + 0.04], maderaM);
+  const panel = std({ map: madera("#9a6c45", [1, 1]), roughness: 0.5 });
+  for (const s of [1, -1]) caja(g, [W / 2 - 0.12, 0.3, 0.015], [s * (W / 4 + 0.02), 0.86, -T / 2 + 0.065], panel, { sombra: false });
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
+/**
+ * Mesilla de noche de madera con dos cajones (encimera a 0,55 m, mira a +Z) y, encima, una lámpara
+ * de pantalla encendida a la izquierda y una cajita de madera a la derecha cuya tapa se abre
+ * (mecanismo: «cerrada» o «abierta»).
+ */
+const mesillaNoche = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const maderaM = std({ map: madera((p.color as string) ?? "#7a5234", [1, 1]), roughness: 0.55 });
+  const clara = std({ map: madera("#a27650", [1, 1]), roughness: 0.5 });
+  const laton = std({ color: "#c9a44c", metalness: 0.9, roughness: 0.25 });
+  const W = 0.48;
+  const H = 0.55;
+  const F = 0.4;
+  caja(g, [W, H - 0.1, F], [0, 0.08 + (H - 0.1) / 2, 0], maderaM);
+  for (const x of [-1, 1]) for (const z of [-1, 1]) caja(g, [0.04, 0.08, 0.04], [x * (W / 2 - 0.03), 0.04, z * (F / 2 - 0.03)], maderaM);
+  caja(g, [W + 0.03, 0.03, F + 0.02], [0, H - 0.015, 0.005], clara);
+  for (const [y, alto] of [
+    [H - 0.12, 0.15],
+    [0.24, 0.24],
+  ] as const) {
+    caja(g, [W - 0.05, alto, 0.02], [0, y, F / 2 + 0.01], clara, { sombra: false });
+    const pomo = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), laton);
+    pomo.position.set(0, y, F / 2 + 0.03);
+    g.add(pomo);
+  }
+  // Lámpara: pie de cerámica y pantalla de tela encendida.
+  const lx = -0.1;
+  const lz = -0.05;
+  const ceramica = std({ color: "#d9cdb4", roughness: 0.35 });
+  cilindro(g, 0.07, 0.025, [lx, H + 0.012, lz], [0, 0, 0], ceramica);
+  cilindro(g, 0.055, 0.2, [lx, H + 0.125, lz], [0, 0, 0], ceramica);
+  const pantalla = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.14, 0.19, 24, 1, true),
+    new THREE.MeshStandardMaterial({ color: "#f6e7c8", emissive: new THREE.Color("#ffd99a"), emissiveIntensity: 0.9, roughness: 0.9, side: THREE.DoubleSide }),
+  );
+  pantalla.position.set(lx, H + 0.32, lz);
+  g.add(pantalla);
+  const bombilla = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), emisivo("#ffe3b0", 3));
+  bombilla.position.set(lx, H + 0.28, lz);
+  g.add(bombilla);
+  // Cajita de madera con la tapa en bisagra por detrás.
+  const cajita = new THREE.Group();
+  cajita.position.set(0.12, H, 0.06);
+  const caoba = std({ map: madera("#8a4528", [1, 1]), roughness: 0.4 });
+  caja(cajita, [0.2, 0.07, 0.13], [0, 0.035, 0], caoba);
+  caja(cajita, [0.18, 0.004, 0.11], [0, 0.071, 0], std({ color: "#7a1626", roughness: 1 }), { sombra: false });
+  const tapa = new THREE.Group();
+  tapa.position.set(0, 0.07, -0.065);
+  caja(tapa, [0.205, 0.028, 0.135], [0, 0.014, 0.0675], caoba);
+  caja(tapa, [0.03, 0.02, 0.008], [0, -0.006, 0.137], laton, { sombra: false });
+  cajita.add(tapa);
+  g.add(cajita);
+  const abrir = (k: number) => (tapa.rotation.x = -1.9 * k);
+  if (p.ocultable) ocultarTodo(g);
+  return {
+    objeto: g,
+    mecanismo: (estado, previo, progreso) => {
+      const a = estado === "abierta" ? 1 : 0;
+      const b = previo === "abierta" ? 1 : 0;
+      abrir(b + (a - b) * suave(progreso));
+    },
+  };
+};
+
+/** Armario ropero de dos puertas con cuarterones, zócalo, cornisa y tiradores largos; mira a +Z. Params: ancho, alto. */
+const armarioRopero = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 1.1;
+  const H = (p.alto as number) ?? 2.1;
+  const F = 0.6;
+  const cuerpo = std({ map: madera((p.color as string) ?? "#7a5234", [1, 2]), roughness: 0.55 });
+  const hoja = std({ map: madera("#a27650", [1, 2]), roughness: 0.5 });
+  const oscura = std({ color: "#3b2617", roughness: 0.6 });
+  const metal = std({ color: "#c9c4b8", metalness: 0.9, roughness: 0.25 });
+  caja(g, [W - 0.04, 0.08, F - 0.04], [0, 0.04, -0.01], oscura);
+  caja(g, [W, H - 0.08, F], [0, 0.08 + (H - 0.08) / 2, 0], cuerpo);
+  caja(g, [W + 0.05, 0.05, F + 0.04], [0, H + 0.025, 0.01], cuerpo);
+  const ancho = W / 2 - 0.03;
+  const alto = H - 0.16;
+  for (const s of [1, -1]) {
+    const x = s * (W / 4);
+    caja(g, [ancho, alto, 0.02], [x, 0.12 + alto / 2, F / 2 + 0.01], hoja);
+    // Cuarterones: uno alto arriba y uno más bajo abajo.
+    caja(g, [ancho - 0.12, alto * 0.55, 0.012], [x, 0.12 + alto * 0.68, F / 2 + 0.026], cuerpo, { sombra: false });
+    caja(g, [ancho - 0.12, alto * 0.28, 0.012], [x, 0.12 + alto * 0.2, F / 2 + 0.026], cuerpo, { sombra: false });
+    cilindro(g, 0.009, 0.3, [s * 0.05, 1.1, F / 2 + 0.05], [0, 0, 0], metal);
+    for (const y of [0.97, 1.23]) caja(g, [0.015, 0.015, 0.035], [s * 0.05, y, F / 2 + 0.035], metal, { sombra: false });
+  }
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
+/**
+ * Puerta de madera de una habitación, con su marco, pegada por dentro a la pared (mira a +Z), y el
+ * pasillo en penumbra detrás. La hoja gira sobre las bisagras de la izquierda (según se mira) hacia
+ * dentro del cuarto: mecanismo «cerrada», «entreabierta» o «abierta».
+ */
+const puertaCasa = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = 0.82;
+  const H = 2.03;
+  const marco = std({ color: (p.marco as string) ?? "#efebe2", roughness: 0.5 });
+  const maderaM = std({ map: madera((p.color as string) ?? "#8a5d3b", [1, 2]), roughness: 0.55 });
+  const laton = std({ color: "#c9a44c", metalness: 0.9, roughness: 0.25 });
+  // El pasillo: oscuro, con la pared de enfrente algo iluminada.
+  const pasillo = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ color: "#2a2622" }));
+  pasillo.position.set(0, H / 2, 0.004);
+  g.add(pasillo);
+  const fondo = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.45, H * 0.85), new THREE.MeshBasicMaterial({ color: "#6b6052" }));
+  fondo.position.set(W * 0.18, H * 0.45, 0.006);
+  g.add(fondo);
+  // Marco con tapajuntas.
+  for (const s of [1, -1]) caja(g, [0.08, H + 0.08, 0.05], [s * (W / 2 + 0.04), (H + 0.08) / 2, 0.025], marco);
+  caja(g, [W + 0.16, 0.08, 0.05], [0, H + 0.04, 0.025], marco);
+  // Hoja con dos cuarterones y manilla a los dos lados, girando sobre la bisagra (a la izquierda
+  // según se mira o, con params.bisagra = "derecha", a la derecha).
+  const lado = p.bisagra === "derecha" ? -1 : 1;
+  const bisagra = new THREE.Group();
+  bisagra.position.set((-lado * W) / 2, 0, 0.03);
+  const hojaM = caja(bisagra, [W - 0.01, H - 0.01, 0.04], [(lado * W) / 2, H / 2, 0], maderaM);
+  hojaM.name = "hoja";
+  const panel = std({ map: madera("#6e472b", [1, 1]), roughness: 0.6 });
+  for (const y of [1.45, 0.55]) for (const z of [0.024, -0.024]) caja(bisagra, [W - 0.22, 0.7, 0.01], [(lado * W) / 2, y, z], panel, { sombra: false });
+  for (const s of [1, -1]) {
+    cilindro(bisagra, 0.03, 0.01, [lado * (W - 0.09), 1.0, s * 0.026], [Math.PI / 2, 0, 0], laton);
+    caja(bisagra, [0.12, 0.022, 0.022], [lado * (W - 0.13), 1.0, s * 0.045], laton, { sombra: false });
+  }
+  g.add(bisagra);
+  const angulo = (e: string) => (e === "abierta" ? 1.45 : e === "entreabierta" ? 0.42 : 0);
+  bisagra.rotation.y = -lado * angulo((p.estado as string) ?? "cerrada");
+  if (p.ocultable) ocultarTodo(g);
+  return {
+    objeto: g,
+    mecanismo: (estado, previo, progreso) => {
+      const a = angulo(estado);
+      const b = angulo(previo);
+      bisagra.rotation.y = -lado * (b + (a - b) * suave(progreso));
+    },
+  };
+};
+
+/**
+ * Ventana de dos hojas con marco blanco y alféizar, cortinas largas recogidas a los lados de una
+ * barra y, detrás del cristal, cielo claro con los tejados de enfrente. La base en el suelo bajo la
+ * ventana, pegada por dentro a la pared, mirando a +Z (params: ancho, alto, desde = altura del
+ * alféizar, color = el de las cortinas).
+ */
+const ventanaCortina = (p: Params): PiezaHecha => {
+  const g = new THREE.Group();
+  const W = (p.ancho as number) ?? 1.0;
+  const H = (p.alto as number) ?? 1.2;
+  const y0 = (p.desde as number) ?? 0.95;
+  const blanco = std({ color: "#f3f1ea", roughness: 0.45 });
+  const cielo = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ color: "#b9d6ec" }));
+  cielo.position.set(0, y0 + H / 2, 0.004);
+  g.add(cielo);
+  // Tejados y fachadas de enfrente, en la mitad de abajo del cristal.
+  const edificios: [number, number, number, string][] = [
+    [-0.3, 0.32, 0.45, "#c7b49c"],
+    [0.05, 0.42, 0.3, "#a99a8a"],
+    [0.32, 0.26, 0.4, "#d2c2ae"],
+  ];
+  for (const [x, alto, ancho, color] of edificios) {
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(ancho * W, alto * H), new THREE.MeshBasicMaterial({ color }));
+    e.position.set(x * W, y0 + (alto * H) / 2, 0.006);
+    g.add(e);
+  }
+  const vidrio = std({ color: "#d7e6ef", roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.18 });
+  caja(g, [W - 0.08, H - 0.08, 0.006], [0, y0 + H / 2, 0.03], vidrio, { sombra: false });
+  for (const s of [1, -1]) caja(g, [0.06, H + 0.06, 0.07], [s * (W / 2 + 0.0), y0 + H / 2, 0.035], blanco);
+  for (const y of [y0, y0 + H]) caja(g, [W + 0.06, 0.06, 0.07], [0, y, 0.035], blanco);
+  caja(g, [0.05, H, 0.06], [0, y0 + H / 2, 0.035], blanco);
+  caja(g, [W + 0.2, 0.04, 0.17], [0, y0 - 0.04, 0.085], blanco);
+  // Barra y cortinas largas recogidas a los lados, en pliegues.
+  const yb = y0 + H + 0.2;
+  const barra = std({ color: "#3a2a1e", roughness: 0.4, metalness: 0.3 });
+  cilindro(g, 0.015, W + 0.75, [0, yb, 0.13], [0, 0, Math.PI / 2], barra);
+  for (const s of [1, -1]) {
+    const pomo = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), barra);
+    pomo.position.set(s * (W / 2 + 0.38), yb, 0.13);
+    g.add(pomo);
+  }
+  const tela = std({ color: (p.color as string) ?? "#c98a4b", roughness: 0.95 });
+  const tela2 = std({ color: new THREE.Color((p.color as string) ?? "#c98a4b").multiplyScalar(0.82).getStyle(), roughness: 0.95 });
+  // Hasta el suelo o, con params.cortas, un palmo por debajo del alféizar.
+  const abajo = p.cortas ? y0 - 0.15 : 0.04;
+  const largo = yb - 0.04 - abajo;
+  for (const s of [1, -1])
+    for (let i = 0; i < 5; i++) {
+      const x = s * (W / 2 - 0.08 + i * 0.065);
+      cilindro(g, 0.042, largo, [x, abajo + largo / 2, 0.13 - (i % 2) * 0.025], [0, 0, 0], i % 2 ? tela2 : tela);
+    }
+  if (p.ocultable) ocultarTodo(g);
+  return { objeto: g };
+};
+
 export const PIEZAS_PROPIAS: Record<string, (p: Params) => PiezaHecha> = {
+  "propias/cuarto-casa": cuartoCasa,
+  "propias/cama-matrimonio": camaMatrimonio,
+  "propias/mesilla-noche": mesillaNoche,
+  "propias/armario-ropero": armarioRopero,
+  "propias/puerta-casa": puertaCasa,
+  "propias/ventana-cortina": ventanaCortina,
   "propias/sala-restaurante": salaRestaurante,
   "propias/mesa-mantel": mesaMantel,
   "propias/barra-bar": barraBar,
