@@ -1,0 +1,846 @@
+[
+  {
+    "frase": 0,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "cama",
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "padre",
+        "marca": "armario",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 1,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 2,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "almohada",
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 3,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "mesilla",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "ERROR 1",
+    "pantalla": null,
+    "mecanismos": {
+      "cajita": "abierta"
+    },
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "mesilla",
+        "animacion": "coger-objeto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 4,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "puerta",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": {
+      "cajita": "cerrada"
+    },
+    "repite": null,
+    "actores": [
+      {
+        "id": "madre",
+        "marca": "puerta",
+        "animacion": "hablar",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 5,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "mesilla",
+    "movimiento": "fija",
+    "efecto": "golpe-zoom",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": {
+      "cajita": "abierta"
+    },
+    "repite": null,
+    "actores": [
+      {
+        "id": "madre",
+        "marca": "mesilla",
+        "animacion": "abrir-cofre",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 6,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "cama",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": {
+      "cajita": "cerrada"
+    },
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "madre",
+        "marca": "mesilla",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 7,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "almohada",
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "ERROR 2",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 8,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 9,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "almohada",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 5,
+      "plano": "medio",
+      "sujeto": "tu",
+      "camara": null,
+      "movimiento": "fija",
+      "efecto": "ninguno",
+      "sonido": null,
+      "rotulo": null,
+      "pantalla": null,
+      "mecanismos": null,
+      "repite": null,
+      "actores": [
+        {
+          "id": "tu",
+          "marca": "junto-cama",
+          "animacion": "quieto",
+          "destino": null,
+          "miraA": "camara",
+          "objeto": "pergamino"
+        }
+      ]
+    }
+  },
+  {
+    "frase": 10,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "junto-cama",
+        "animacion": "negar-cabeza",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 11,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "cama",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "ERROR 3",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado-mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 12,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "mesilla",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "madre",
+        "marca": "mesilla",
+        "animacion": "mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      },
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado-mirar-movil",
+        "destino": null,
+        "miraA": null,
+        "objeto": "movil"
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 13,
+    "plano": "primer-plano",
+    "sujeto": "padre",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "padre",
+        "marca": "armario",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 14,
+    "plano": "general",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "centro",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": "toalla"
+      },
+      {
+        "id": "madre",
+        "marca": "mesilla",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "padre",
+        "marca": "armario",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 15,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "acercarse",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "LO CORRECTO",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "junto-cama",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 16,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "golpe-zoom",
+    "sonido": null,
+    "rotulo": "PASO 1",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "junto-cama",
+        "animacion": "rigido",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 17,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "PASO 2",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "junto-cama",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": "toalla"
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 4,
+      "plano": "medio",
+      "sujeto": "tu",
+      "camara": null,
+      "movimiento": "acercarse",
+      "efecto": "ninguno",
+      "sonido": null,
+      "rotulo": null,
+      "pantalla": null,
+      "mecanismos": null,
+      "repite": null,
+      "actores": [
+        {
+          "id": "tu",
+          "marca": "junto-cama",
+          "animacion": "negar-cabeza",
+          "destino": null,
+          "miraA": "camara",
+          "objeto": "papel-higienico"
+        }
+      ]
+    }
+  },
+  {
+    "frase": 18,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "general",
+    "movimiento": "fija",
+    "efecto": "camara-seguridad",
+    "sonido": null,
+    "rotulo": "PASO 3",
+    "pantalla": {
+      "donde": "monitor",
+      "muestra": "almohada",
+      "set": "dormitorio"
+    },
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "vigilante",
+        "marca": "silla",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": "monitor",
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "puerta",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 19,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "sobre-hombro",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "vigilante",
+        "marca": "silla",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": "monitor",
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "puerta",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 5,
+      "plano": "primer-plano",
+      "sujeto": "tu",
+      "camara": null,
+      "movimiento": "fija",
+      "efecto": "ninguno",
+      "sonido": null,
+      "rotulo": null,
+      "pantalla": null,
+      "mecanismos": null,
+      "repite": null,
+      "actores": [
+        {
+          "id": "tu",
+          "marca": "puerta",
+          "animacion": "rigido",
+          "destino": null,
+          "miraA": null,
+          "objeto": null
+        }
+      ]
+    }
+  },
+  {
+    "frase": 20,
+    "plano": "medio",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": "PASO 4",
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "junto-cama",
+        "animacion": "quieto-nervioso",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 21,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "flash",
+    "sonido": "destello",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 22,
+    "plano": "camara-set",
+    "sujeto": null,
+    "camara": "cama",
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 23,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "golpe-zoom",
+    "sonido": "grillos",
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "cama",
+        "animacion": "sentado",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 24,
+    "plano": "primer-plano",
+    "sujeto": "vigilante",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "vigilante",
+        "marca": "centro",
+        "animacion": "asentir",
+        "destino": null,
+        "miraA": "camara",
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "puerta",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 25,
+    "plano": "medio",
+    "sujeto": "vigilante",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "vigilante",
+        "marca": "centro",
+        "animacion": "abrir-cofre",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "tu",
+        "marca": "puerta",
+        "animacion": "quieto",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": null
+  },
+  {
+    "frase": 26,
+    "plano": "primer-plano",
+    "sujeto": "tu",
+    "camara": null,
+    "movimiento": "fija",
+    "efecto": "ninguno",
+    "sonido": null,
+    "rotulo": null,
+    "pantalla": null,
+    "mecanismos": null,
+    "repite": null,
+    "actores": [
+      {
+        "id": "tu",
+        "marca": "puerta",
+        "animacion": "rigido",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      },
+      {
+        "id": "vigilante",
+        "marca": "centro",
+        "animacion": "abrir-cofre",
+        "destino": null,
+        "miraA": null,
+        "objeto": null
+      }
+    ],
+    "segundoPlano": {
+      "desdePalabra": 3,
+      "plano": "primer-plano",
+      "sujeto": "vigilante",
+      "camara": null,
+      "movimiento": "fija",
+      "efecto": "golpe-zoom",
+      "sonido": null,
+      "rotulo": "DESDE 1986",
+      "pantalla": null,
+      "mecanismos": null,
+      "repite": null,
+      "actores": [
+        {
+          "id": "vigilante",
+          "marca": "centro",
+          "animacion": "asentir",
+          "destino": null,
+          "miraA": "camara",
+          "objeto": null
+        }
+      ]
+    }
+  }
+]
